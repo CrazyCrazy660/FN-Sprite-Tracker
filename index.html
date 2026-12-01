@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sprite Log</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<div class="wrap" id="mainView">
+  <header class="head">
+    <div>
+      <h1>Sprite Log</h1>
+      <p class="sub">Track every Sprite and variant you own, and which ones you've mastered.</p>
+    </div>
+    <a class="chip" id="rwBtn" href="#rewards">Mastery Rewards</a>
+  </header>
+
+  <section class="summary" id="summary" aria-label="Progress"></section>
+
+  <section class="toolbar" aria-label="Filters">
+    <div class="season" id="season">
+      <button class="chip seasonbtn" id="seasonBtn" type="button" aria-haspopup="true" aria-expanded="false"></button>
+      <div class="seasonmenu" id="seasonMenu" role="menu" hidden></div>
+    </div>
+    <div class="search"><input id="q" type="search" placeholder="Search Sprites" aria-label="Search Sprites" autocomplete="off"></div>
+    <div class="chips" id="viewChips" role="group" aria-label="Show"></div>
+  </section>
+
+  <p class="legend" id="legend"></p>
+
+  <div class="bulkbar" id="bulkbar" role="group" aria-label="Change every Sprite shown">
+    <button type="button" id="bulkMaster">Master All</button>
+    <button type="button" id="bulkCollect">Collected All</button>
+    <button type="button" id="bulkMissing">Missing All</button>
+  </div>
+
+  <section class="grid" id="grid" aria-label="Sprites"></section>
+
+</div>
+
+<div class="wrap" id="rewardsView" hidden>
+  <header class="head">
+    <div>
+      <h1>Mastery Rewards</h1>
+      <p class="sub" id="rwSub"></p>
+    </div>
+    <a class="chip" id="rwBack" href="#">&larr; Sprite Log</a>
+  </header>
+  <section class="rwtop">
+    <div class="season" id="rwSeason">
+      <button class="chip seasonbtn" id="rwSeasonBtn" type="button" aria-haspopup="true" aria-expanded="false"></button>
+      <div class="seasonmenu" id="rwSeasonMenu" role="menu" hidden></div>
+    </div>
+  </section>
+  <section class="summary" id="rwSummary" aria-label="Mastery progress"></section>
+  <ol class="rwlist" id="rwList"></ol>
+  <p class="rwnote" id="rwNote"></p>
+</div>
+
+<script src="script.js"></script>
+
+</body></html>
