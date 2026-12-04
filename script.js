@@ -682,7 +682,7 @@
   var DEV_HASH = "17c1c8a24380303dfe56c54d7e5f055e943b5516066d6d719d810857707017ad";
   var DEV_SPRITES = []; /* unreleased Sprites go here when they are added */
   var devUnlocked = false;
-  try { devUnlocked = sessionStorage.getItem("sprite-log-dev") === "1"; } catch (e) {}
+  devUnlocked = false; /* Developer view hides again on every reload */
   window.devUnlockedFlag = devUnlocked;
   function renderDev() {
     var old = document.getElementById("devView");
@@ -717,7 +717,7 @@
       checkDevPassword(input.value).then(function (ok) {
         if (ok) {
           devUnlocked = true; window.devUnlockedFlag = true;
-          try { sessionStorage.setItem("sprite-log-dev", "1"); } catch (err) {}
+          /* unlock lasts until reload */
           form.remove();
           renderDev();
           buildSeason();
