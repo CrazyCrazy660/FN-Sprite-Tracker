@@ -82,12 +82,12 @@
     { id: "ru-fire", name: "Fire", rarity: "rare", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO_CUBE_QUACK, power: "Creates a fiery burst when you deal enough damage to an enemy!" },
     { id: "ru-duck", name: "Duck", rarity: "epic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_GEM, power: "Emoting or Jamming replenishes shields." },
     { id: "ru-ghost", name: "Ghost", rarity: "epic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO, power: "Grants cloak for a duration upon reloading." },
-    { id: "ru-dream", name: "Dream", rarity: "unknown", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_CUBE, power: "Grants a random item at each level, exploding with legendary loot at Max Level." },
+    { id: "ru-dream", name: "Dream", rarity: "legendary", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_CUBE, power: "Grants a random item at each level, exploding with legendary loot at Max Level." },
     { id: "ru-demon", name: "Demon", rarity: "epic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_GEM, power: "Siphon some health and shields when you eliminate an opponent." },
     { id: "ru-punk", name: "Punk", rarity: "legendary", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_CUBE, power: "Possibly nothing... or infinitely something." },
     { id: "ru-king", name: "King", rarity: "epic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO, power: "Your pickaxe deals more damage." },
     { id: "ru-burntpeanut", name: "Burnt Peanut", rarity: "mythic", v: false, power: "Goop! When eliminating players, you may find more loot. Sometimes mythic!" },
-    { id: "ru-vinijr", name: "Vini Jr.", rarity: "mythic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO, power: "Sprinting for a short time makes your slide destructive. Slidekicking enemies increases rate of fire and reload speed." },
+    { id: "ru-vinijr", name: "Vini Jr.", rarity: "mythic", v: false, power: "Sprinting for a short time makes your slide destructive. Slidekicking enemies increases rate of fire and reload speed." },
     { id: "ru-zeropoint", name: "Zero Point", rarity: "mythic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_GEM_HOLO_CUBE_QUACK, power: "Spawn a Shield Bubble Jr. when you use a healing item on yourself (excluding splashes and grenades)." },
     { id: "ru-fishy", name: "Fishy", rarity: "rare", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_CUBE, power: "Swim speed greatly increased. Taking damage also briefly increases movement speed." },
     { id: "ru-striker", name: "Striker", rarity: "epic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO, power: "Gain the Overdrive effect when you mantle, hurdle, or wall scramble." },
@@ -104,7 +104,8 @@
   var SETS = {
     runners: { label: "Runners", tag: "C7S3", sprites: RUNNERS },
     override: { label: "Override", tag: "C7S4", sprites: OVERRIDE },
-    treasure: { label: "Treasure Hunters", tag: "C7S5", sprites: SPRITES }
+    treasure: { label: "Treasure Hunters", tag: "C7S5", sprites: SPRITES },
+    infinity: { label: "Infinite", tag: "\u221eS1", get sprites() { return DEV_SPRITES; } }
   };
   var REWARDS_BY_SET = {
     treasure: [
@@ -478,6 +479,11 @@
     root.append(sel);
   }
 
+  function seasonKeys() {
+    var keys = ["runners", "override", "treasure"];
+    if (window.devUnlockedFlag) keys.push("infinity");
+    return keys;
+  }
   function buildSeason() {
     buildLegend();
     var cur = SETS[state.set] || SETS.treasure;
@@ -485,7 +491,7 @@
     btn.textContent = cur.label + " | " + cur.tag + " \u25be";
     var menu = document.getElementById("seasonMenu");
     menu.textContent = "";
-    ["runners", "override", "treasure"].forEach(function (k) {
+    seasonKeys().forEach(function (k) {
       menu.append(h("button", {
         type: "button", role: "menuitemradio", "aria-checked": state.set === k ? "true" : "false",
         onclick: function () {
@@ -569,7 +575,7 @@
     document.getElementById("rwSeasonBtn").textContent = set.label + " | " + set.tag + " \u25be";
     var menu = document.getElementById("rwSeasonMenu");
     menu.textContent = "";
-    ["runners", "override", "treasure"].forEach(function (k) {
+    seasonKeys().forEach(function (k) {
       menu.append(h("button", {
         type: "button", role: "menuitemradio", "aria-checked": key === k ? "true" : "false",
         onclick: function () { rwSet = k; menu.hidden = true; document.getElementById("rwSeasonBtn").setAttribute("aria-expanded", "false"); renderRewards(); }
@@ -670,4 +676,78 @@
     });
   }
   connect();
+  /* Developer view: click "Owned" in the progress bar and enter the password to open it. */
+  var DEV_SALT = "5e3168da6bd1f8fb4536994a801ff893";
+  var DEV_HASH = "17c1c8a24380303dfe56c54d7e5f055e943b5516066d6d719d810857707017ad";
+  var DEV_SPRITES = []; /* unreleased Sprites go here when they are added */
+  var devUnlocked = false;
+  try { devUnlocked = sessionStorage.getItem("sprite-log-dev") === "1"; } catch (e) {}
+  window.devUnlockedFlag = devUnlocked;
+  function renderDev() {
+    var old = document.getElementById("devView");
+    if (old) old.remove();
+    if (!devUnlocked) return;
+    var box = h("section", { id: "devView", class: "devview", "aria-label": "Developer view" },
+      h("h2", null, "Developer view"),
+      h("p", { class: "sub" }, DEV_SPRITES.length ? DEV_SPRITES.length + " unreleased Sprites" : "No unreleased Sprites added yet."),
+      h("ul", null, DEV_SPRITES.map(function (s) { return h("li", null, s.name); })));
+    var grid = document.getElementById("grid");
+    grid.parentNode.insertBefore(box, grid);
+  }
+  function hexToBytes(hex) { var out = new Uint8Array(hex.length / 2); for (var i = 0; i < out.length; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16); return out; }
+  function bytesToHex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  function checkDevPassword(pw) {
+    if (!window.crypto || !crypto.subtle) return Promise.resolve(false);
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]).then(function (key) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", salt: hexToBytes(DEV_SALT), iterations: 200000, hash: "SHA-256" }, key, 256);
+    }).then(function (bits) { return bytesToHex(bits) === DEV_HASH; }, function () { return false; });
+  }
+  function showDevForm() {
+    if (devUnlocked || document.getElementById("devForm")) return;
+    var input = h("input", { type: "password", autocomplete: "off", "aria-label": "Developer password", style: "font:inherit;padding:6px 8px;border-radius:8px;border:1px solid #9aa;" });
+    var msg = h("span", { class: "sub", style: "margin-left:8px;color:#b00020;" });
+    var form = h("form", { id: "devForm", class: "devview", style: "margin:12px 0;" },
+      h("label", { style: "margin-right:8px;font-weight:700;" }, "Developer password"),
+      input,
+      h("button", { type: "submit", style: "margin-left:8px;font:inherit;padding:6px 12px;border-radius:8px;cursor:pointer;" }, "Unlock"),
+      msg);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      checkDevPassword(input.value).then(function (ok) {
+        if (ok) {
+          devUnlocked = true; window.devUnlockedFlag = true;
+          try { sessionStorage.setItem("sprite-log-dev", "1"); } catch (err) {}
+          form.remove();
+          renderDev();
+          buildSeason();
+        } else {
+          msg.textContent = "Wrong password.";
+          input.select();
+        }
+      });
+    });
+    var grid = document.getElementById("grid");
+    grid.parentNode.insertBefore(form, grid);
+    input.focus();
+  }
+  var summaryEl = document.getElementById("summary");
+  summaryEl.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !/^Owned/.test((t.textContent || "").trim())) return;
+    showDevForm();
+  });
+  renderDev();
+  (function preloadVariants() {
+    var keys = Object.keys(VIMG);
+    var i = 0;
+    function next() {
+      for (var n = 0; n < 8 && i < keys.length; n++, i++) {
+        var parts = keys[i].split(":");
+        var im = new Image();
+        im.src = "img/" + parts[0] + "-" + parts[1] + ".webp";
+      }
+      if (i < keys.length) setTimeout(next, 120);
+    }
+    setTimeout(next, 300);
+  })();
 })();
