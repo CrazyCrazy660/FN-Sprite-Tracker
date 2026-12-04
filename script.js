@@ -82,12 +82,12 @@
     { id: "ru-fire", name: "Fire", rarity: "rare", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO_CUBE_QUACK, power: "Creates a fiery burst when you deal enough damage to an enemy!" },
     { id: "ru-duck", name: "Duck", rarity: "epic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_GEM, power: "Emoting or Jamming replenishes shields." },
     { id: "ru-ghost", name: "Ghost", rarity: "epic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO, power: "Grants cloak for a duration upon reloading." },
-    { id: "ru-dream", name: "Dream", rarity: "legendary", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_CUBE, power: "Grants a random item at each level, exploding with legendary loot at Max Level." },
+    { id: "ru-dream", name: "Dream", rarity: "unknown", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_CUBE, power: "Grants a random item at each level, exploding with legendary loot at Max Level." },
     { id: "ru-demon", name: "Demon", rarity: "epic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_GEM, power: "Siphon some health and shields when you eliminate an opponent." },
     { id: "ru-punk", name: "Punk", rarity: "legendary", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_CUBE, power: "Possibly nothing... or infinitely something." },
-    { id: "ru-king", name: "King", rarity: "epic", v: false, power: "Your pickaxe deals more damage." },
+    { id: "ru-king", name: "King", rarity: "epic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO, power: "Your pickaxe deals more damage." },
     { id: "ru-burntpeanut", name: "Burnt Peanut", rarity: "mythic", v: false, power: "Goop! When eliminating players, you may find more loot. Sometimes mythic!" },
-    { id: "ru-vinijr", name: "Vini Jr.", rarity: "mythic", v: false, power: "Sprinting for a short time makes your slide destructive. Slidekicking enemies increases rate of fire and reload speed." },
+    { id: "ru-vinijr", name: "Vini Jr.", rarity: "mythic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO, power: "Sprinting for a short time makes your slide destructive. Slidekicking enemies increases rate of fire and reload speed." },
     { id: "ru-zeropoint", name: "Zero Point", rarity: "mythic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_GEM_HOLO_CUBE_QUACK, power: "Spawn a Shield Bubble Jr. when you use a healing item on yourself (excluding splashes and grenades)." },
     { id: "ru-fishy", name: "Fishy", rarity: "rare", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_CUBE, power: "Swim speed greatly increased. Taking damage also briefly increases movement speed." },
     { id: "ru-striker", name: "Striker", rarity: "epic", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO, power: "Gain the Overdrive effect when you mantle, hurdle, or wall scramble." },
@@ -162,6 +162,7 @@
     runners: "Reward 23 is currently glitched in game, so its item is unknown."
   };
   var HAS_IMG = { exmarks: 1, flacko: 1, halfpeeld: 1, kelper: 1, plundarrgh: 1, repete: 1, snail: 1, squibbly: 1, squiplash: 1, dreams: 1, uzi: 1, wayfinder: 1, zee: 1, oscar: 1, miku: 1, barry: 1, chester: 1, "ov-bush": 1, "ov-8bit": 1, "ov-overshield": 1, "ov-onigiri": 1, "ov-megaman": 1, "ov-sonic": 1, "ov-tails": 1, "ov-shadow": 1, "ov-pond": 1, "ov-killswitch": 1, "ov-jackrabbit": 1, "ov-xray": 1, "ov-crash": 1, "ov-jonesy": 1, "ov-adventure": 1, "ov-stormscout": 1, "ov-birthday": 1, "ov-morgana": 1, "ov-dumpsterdive": 1, "ov-honey": 1, "ov-crown": 1, "ov-klombo": 1, "ov-blinky": 1, "ov-spookydash": 1, "ov-deer": 1, "ov-vampire": 1, "ov-willow": 1, "ru-johnwick": 1, "ru-batman": 1, "ru-water": 1, "ru-earth": 1, "ru-fire": 1, "ru-duck": 1, "ru-ghost": 1, "ru-dream": 1, "ru-demon": 1, "ru-punk": 1, "ru-king": 1, "ru-vinijr": 1, "ru-burntpeanut": 1, "ru-zeropoint": 1, "ru-fishy": 1, "ru-striker": 1, "ru-aura": 1, "ru-boss": 1, "ru-grim": 1, "ru-air": 1, "ru-seven": 1, "ru-ironmouse": 1, "ru-pollo": 1, "ru-llama": 1, "ru-peely": 1 };
+  var VIMG = { "barry:cursed": 1, "barry:fortune": 1, "barry:gold": 1, "chester:cursed": 1, "chester:fortune": 1, "chester:gold": 1, "exmarks:cursed": 1, "exmarks:fortune": 1, "exmarks:gold": 1, "flacko:cursed": 1, "flacko:fortune": 1, "flacko:gold": 1, "halfpeeld:cursed": 1, "halfpeeld:fortune": 1, "halfpeeld:gold": 1, "kelper:cursed": 1, "kelper:fortune": 1, "kelper:gold": 1, "miku:cursed": 1, "miku:fortune": 1, "miku:gold": 1, "oscar:cursed": 1, "oscar:fortune": 1, "oscar:gold": 1, "ov-8bit:bounty": 1, "ov-8bit:cheat": 1, "ov-8bit:gold": 1, "ov-8bit:loot": 1, "ov-8bit:trick": 1, "ov-adventure:bounty": 1, "ov-adventure:cheat": 1, "ov-adventure:gold": 1, "ov-adventure:loot": 1, "ov-adventure:quack": 1, "ov-adventure:trick": 1, "ov-birthday:bounty": 1, "ov-birthday:cheat": 1, "ov-birthday:gold": 1, "ov-birthday:loot": 1, "ov-birthday:trick": 1, "ov-blinky:bounty": 1, "ov-blinky:cheat": 1, "ov-blinky:gold": 1, "ov-blinky:loot": 1, "ov-blinky:trick": 1, "ov-bush:bounty": 1, "ov-bush:cheat": 1, "ov-bush:gold": 1, "ov-bush:loot": 1, "ov-bush:quack": 1, "ov-bush:trick": 1, "ov-crash:bounty": 1, "ov-crash:cheat": 1, "ov-crash:gold": 1, "ov-crash:loot": 1, "ov-crash:trick": 1, "ov-crown:bounty": 1, "ov-crown:cheat": 1, "ov-crown:gold": 1, "ov-crown:loot": 1, "ov-crown:trick": 1, "ov-deer:bounty": 1, "ov-deer:cheat": 1, "ov-deer:gold": 1, "ov-deer:loot": 1, "ov-deer:trick": 1, "ov-dumpsterdive:bounty": 1, "ov-dumpsterdive:cheat": 1, "ov-dumpsterdive:gold": 1, "ov-dumpsterdive:loot": 1, "ov-dumpsterdive:trick": 1, "ov-honey:bounty": 1, "ov-honey:cheat": 1, "ov-honey:gold": 1, "ov-honey:loot": 1, "ov-honey:trick": 1, "ov-jackrabbit:bounty": 1, "ov-jackrabbit:cheat": 1, "ov-jackrabbit:gold": 1, "ov-jackrabbit:loot": 1, "ov-jackrabbit:trick": 1, "ov-jonesy:bounty": 1, "ov-jonesy:cheat": 1, "ov-jonesy:gold": 1, "ov-jonesy:loot": 1, "ov-jonesy:quack": 1, "ov-jonesy:trick": 1, "ov-killswitch:bounty": 1, "ov-killswitch:cheat": 1, "ov-killswitch:gold": 1, "ov-killswitch:loot": 1, "ov-killswitch:trick": 1, "ov-klombo:bounty": 1, "ov-klombo:cheat": 1, "ov-klombo:gold": 1, "ov-klombo:loot": 1, "ov-klombo:quack": 1, "ov-klombo:trick": 1, "ov-morgana:bounty": 1, "ov-morgana:cheat": 1, "ov-morgana:gold": 1, "ov-morgana:loot": 1, "ov-morgana:trick": 1, "ov-onigiri:bounty": 1, "ov-onigiri:cheat": 1, "ov-onigiri:gold": 1, "ov-onigiri:loot": 1, "ov-onigiri:trick": 1, "ov-overshield:bounty": 1, "ov-overshield:cheat": 1, "ov-overshield:gold": 1, "ov-overshield:loot": 1, "ov-overshield:trick": 1, "ov-pond:bounty": 1, "ov-pond:cheat": 1, "ov-pond:gold": 1, "ov-pond:loot": 1, "ov-pond:trick": 1, "ov-shadow:bounty": 1, "ov-shadow:cheat": 1, "ov-shadow:gold": 1, "ov-shadow:loot": 1, "ov-shadow:trick": 1, "ov-sonic:cheat": 1, "ov-sonic:gold": 1, "ov-spookydash:bounty": 1, "ov-spookydash:cheat": 1, "ov-spookydash:gold": 1, "ov-spookydash:loot": 1, "ov-spookydash:quack": 1, "ov-spookydash:trick": 1, "ov-stormscout:bounty": 1, "ov-stormscout:cheat": 1, "ov-stormscout:gold": 1, "ov-stormscout:loot": 1, "ov-stormscout:trick": 1, "ov-tails:bounty": 1, "ov-tails:cheat": 1, "ov-tails:gold": 1, "ov-tails:loot": 1, "ov-tails:trick": 1, "ov-vampire:bounty": 1, "ov-vampire:cheat": 1, "ov-vampire:gold": 1, "ov-vampire:loot": 1, "ov-vampire:trick": 1, "ov-willow:bounty": 1, "ov-willow:cheat": 1, "ov-willow:gold": 1, "ov-willow:loot": 1, "ov-willow:trick": 1, "ov-xray:bounty": 1, "ov-xray:cheat": 1, "ov-xray:gold": 1, "ov-xray:loot": 1, "ov-xray:trick": 1, "plundarrgh:cursed": 1, "plundarrgh:fortune": 1, "plundarrgh:gold": 1, "repete:cursed": 1, "repete:fortune": 1, "repete:gold": 1, "ru-air:galaxy": 1, "ru-air:gold": 1, "ru-air:gummy": 1, "ru-air:holo": 1, "ru-aura:galaxy": 1, "ru-aura:gem": 1, "ru-aura:gold": 1, "ru-aura:gummy": 1, "ru-batman:cube": 1, "ru-batman:galaxy": 1, "ru-batman:gold": 1, "ru-batman:gummy": 1, "ru-batman:holo": 1, "ru-boss:cube": 1, "ru-boss:galaxy": 1, "ru-boss:gold": 1, "ru-boss:gummy": 1, "ru-demon:galaxy": 1, "ru-demon:gem": 1, "ru-demon:gold": 1, "ru-demon:gummy": 1, "ru-dream:cube": 1, "ru-dream:galaxy": 1, "ru-dream:gold": 1, "ru-dream:gummy": 1, "ru-duck:galaxy": 1, "ru-duck:gem": 1, "ru-duck:gold": 1, "ru-duck:gummy": 1, "ru-earth:cube": 1, "ru-earth:galaxy": 1, "ru-earth:gem": 1, "ru-earth:gold": 1, "ru-earth:gummy": 1, "ru-earth:quack": 1, "ru-fire:cube": 1, "ru-fire:galaxy": 1, "ru-fire:gold": 1, "ru-fire:gummy": 1, "ru-fire:holo": 1, "ru-fire:quack": 1, "ru-fishy:cube": 1, "ru-fishy:galaxy": 1, "ru-fishy:gold": 1, "ru-fishy:gummy": 1, "ru-ghost:galaxy": 1, "ru-ghost:gold": 1, "ru-ghost:gummy": 1, "ru-ghost:holo": 1, "ru-grim:cube": 1, "ru-grim:galaxy": 1, "ru-grim:gem": 1, "ru-grim:gold": 1, "ru-grim:gummy": 1, "ru-grim:holo": 1, "ru-king:galaxy": 1, "ru-king:gold": 1, "ru-king:gummy": 1, "ru-king:holo": 1, "ru-llama:galaxy": 1, "ru-llama:gem": 1, "ru-llama:gold": 1, "ru-llama:gummy": 1, "ru-peely:galaxy": 1, "ru-peely:gold": 1, "ru-peely:gummy": 1, "ru-peely:holo": 1, "ru-punk:cube": 1, "ru-punk:galaxy": 1, "ru-punk:gold": 1, "ru-punk:gummy": 1, "ru-seven:galaxy": 1, "ru-seven:gold": 1, "ru-seven:gummy": 1, "ru-seven:holo": 1, "ru-vinijr:galaxy": 1, "ru-vinijr:gold": 1, "ru-vinijr:gummy": 1, "ru-vinijr:holo": 1, "ru-water:galaxy": 1, "ru-water:gem": 1, "ru-water:gold": 1, "ru-water:gummy": 1, "ru-water:holo": 1, "ru-water:quack": 1, "ru-zeropoint:cube": 1, "ru-zeropoint:galaxy": 1, "ru-zeropoint:gem": 1, "ru-zeropoint:gold": 1, "ru-zeropoint:gummy": 1, "ru-zeropoint:holo": 1, "ru-zeropoint:quack": 1, "squibbly:cursed": 1, "squibbly:fortune": 1, "squibbly:gold": 1, "squiplash:cursed": 1, "squiplash:fortune": 1, "squiplash:gold": 1, "uzi:cursed": 1, "uzi:fortune": 1, "uzi:gold": 1, "wayfinder:cursed": 1, "wayfinder:fortune": 1, "wayfinder:gold": 1 }; /* "sprite-variant" -> img/<sprite>-<variant>.webp, real variant art */
   var TILT = {};
   var STATUS_LABELS =["Missing", "Owned", "Mastered"];
   var LS_KEY = "sprite-log-v1";
@@ -308,15 +309,51 @@
     return name.split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
   }
 
+  var previewVar = {}; /* sprite id -> variant key currently previewed on its card */
+
   function card(s) {
     var rows = rowsOf(s), o = 0, m = 0;
     rows.forEach(function (v) { var st = stat(keyOf(s, v)); if (st >= 1) o++; if (st === 2) m++; });
     var pic = !s.custom && HAS_IMG[s.id];
     var src = "img/" + s.id + ".webp";
     var badge = m === rows.length ? null : o === rows.length ? "\u2713 Complete" : null;
-    var el = h("article", { class: "card r-" + s.rarity + (o === rows.length ? " done" : "") },
+    var maskCss = "-webkit-mask-image:url(" + src + ");mask-image:url(" + src + ")";
+    var pv = previewVar[s.id] && previewVar[s.id] !== "base" ? previewVar[s.id] : null;
+    var sprEl = null, tagEl = null, imgEl = null, tintEl = null, shineEl = null;
+    function paintPv(key) {
+      if (!imgEl) return;
+      var on = key && key !== "base";
+      var real = !!(on && VIMG[s.id + ":" + key]);
+      imgEl.setAttribute("src", real ? "img/" + s.id + "-" + key + ".webp" : src);
+      tintEl.style.display = real ? "none" : "";
+      shineEl.style.display = real ? "none" : "";
+      if (sprEl) { if (on && !real) sprEl.setAttribute("data-var", key); else sprEl.removeAttribute("data-var"); }
+    }
+    function labelOf(key) {
+      for (var i = 0; i < rows.length; i++) if (rows[i].key === key) return rows[i].label;
+      return "";
+    }
+    function setPv(key) {
+      if (key) previewVar[s.id] = key; else delete previewVar[s.id];
+      var on = key && key !== "base";
+      paintPv(key);
+      if (tagEl) { tagEl.textContent = on ? labelOf(key) : ""; tagEl.hidden = !on; }
+    }
+    if (pic) {
+      imgEl = h("img", { src: src, alt: "", width: 192, height: 192 });
+      tintEl = h("span", { class: "tint", "aria-hidden": "true", style: maskCss });
+      shineEl = h("span", { class: "shine", "aria-hidden": "true", style: maskCss });
+      sprEl = h("div", { class: "spr" },
+        h("div", { class: "sprin", style: TILT[s.id] ? "transform: rotate(" + TILT[s.id] + "deg); transform-origin: 50% 90%;" : null },
+          imgEl, tintEl, shineEl));
+      paintPv(pv);
+      tagEl = null; /* variant name tag removed */
+    }
+    var el = h("article", { class: "card r-" + s.rarity + (o === rows.length ? " done" : ""),
+      onpointerleave: function (e) { if (e.pointerType === "mouse") setPv(null); } },
       h("div", { class: "art" },
-        pic ? h("img", { src: src, alt: "", width: 192, height: 192, style: TILT[s.id] ? "transform: rotate(" + TILT[s.id] + "deg); transform-origin: 50% 90%;" : null }) : h("div", { class: "mono", "aria-hidden": "true" }, initials(s.name)),
+        pic ? sprEl : h("div", { class: "mono", "aria-hidden": "true" }, initials(s.name)),
+        pic ? tagEl : null,
         topCrown(m === rows.length),
         badge ? h("span", { class: "badge " + (m === rows.length ? "mastered" : "complete") }, badge) : null),
       h("div", { class: "body" },
@@ -329,7 +366,9 @@
           return h("button", {
             type: "button", class: "vp", "data-v": v.key, "data-s": cur, "data-key": key,
             "aria-label": s.name + " " + v.label + ": " + STATUS_LABELS[cur] + ". Tap to change.",
-            onclick: function () { setStatus(key, (stat(key) + 1) % 3); }
+            onpointerenter: function (e) { if (e.pointerType === "mouse") setPv(v.key); },
+            onfocus: function (e) { if (e.target.matches && e.target.matches(":focus-visible")) setPv(v.key); },
+            onclick: function () { previewVar[s.id] = v.key; setStatus(key, (stat(key) + 1) % 3); }
           },
             h("span", { class: "vlab" }, cur === 2 ? crown() : cur === 1 ? "\u2713 " : null, v.label));
         })),
