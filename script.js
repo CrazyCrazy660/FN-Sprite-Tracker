@@ -1,4 +1,5 @@
 (function () {
+  function imgName(id) { return SPRITES.some(function (x) { return x.id === id; }) ? "th-" + id : id; }
   var RARITY = { rare: "Rare", epic: "Epic", legendary: "Legendary", mythic: "Mythic", unknown: "Unconfirmed" };
   var VARIANTS = [
     { key: "base", label: "Base" },
@@ -325,7 +326,7 @@
       if (!imgEl) return;
       var on = key && key !== "base";
       var real = !!(on && VIMG[s.id + ":" + key]);
-      imgEl.setAttribute("src", real ? "img/" + s.id + "-" + key + ".webp" : src);
+      imgEl.setAttribute("src", real ? "img/" + imgName(s.id) + "-" + key + ".webp" : src);
       tintEl.style.display = real ? "none" : "";
       shineEl.style.display = real ? "none" : "";
       if (sprEl) { if (on && !real) sprEl.setAttribute("data-var", key); else sprEl.removeAttribute("data-var"); }
@@ -744,7 +745,7 @@
       for (var n = 0; n < 8 && i < keys.length; n++, i++) {
         var parts = keys[i].split(":");
         var im = new Image();
-        im.src = "img/" + parts[0] + "-" + parts[1] + ".webp";
+        im.src = "img/" + imgName(parts[0]) + "-" + parts[1] + ".webp";
       }
       if (i < keys.length) setTimeout(next, 120);
     }
