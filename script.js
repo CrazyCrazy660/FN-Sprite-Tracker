@@ -562,7 +562,9 @@
       ? [["gold", "Gold"], ["cheat", "Cheat Master"], ["quack", "Quack"], ["loot", "Loot Hacker"], ["bounty", "Bounty Hunter"], ["trick", "Trick or Treat"]].map(function (x) { return { key: x[0], label: x[1], note: VNOTE[x[0]] }; })
       : set === "runners"
       ? [["gold", "Gold"], ["gummy", "Gummy"], ["galaxy", "Galaxy"], ["gem", "Gem"], ["holo", "Holofoil"], ["cube", "Cube"], ["quack", "Quack"]].map(function (x) { return { key: x[0], label: x[1], note: VNOTE[x[0]] }; })
-      : (set === "treasure" || set === "infinity") ? VARIANTS.slice(1) : [];
+      : set === "treasure" ? VARIANTS.slice(1)
+      : set === "infinity" ? VARIANTS.filter(function (v) { return v.key === "fortune" || v.key === "gold"; })
+      : [];
     items.forEach(function (v) {
       var cls = v.key === "cursed" ? "cursedtxt" : v.key === "fortune" ? "fortunetxt" : v.key === "gold" ? "goldtxt" : "vt vt-" + v.key;
       legend.append(h("span", { class: "vbub vb-" + v.key }, h("b", { class: cls }, v.label), v.note ? h("span", { class: "vdesc" }, v.note) : null));
