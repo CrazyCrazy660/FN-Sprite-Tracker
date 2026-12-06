@@ -302,6 +302,7 @@
 
   function matches(s) {
     if (filters.rarity !== "all" && s.rarity !== filters.rarity) return false;
+    if (filters.variant && !rowsOf(s).some(function (v) { return v.key === filters.variant; })) return false;
     if (filters.q && s.name.toLowerCase().indexOf(filters.q.toLowerCase()) < 0) return false;
     var rows = rowsOf(s), o = 0, m = 0;
     rows.forEach(function (v) { var st = stat(keyOf(s, v)); if (st >= 1) o++; if (st === 2) m++; });
@@ -494,6 +495,13 @@
     sel.value = filters.view;
     sel.addEventListener("change", function () { filters.view = sel.value; render(); });
     root.append(sel);
+    [["gold", "Gold"], ["fortune", "Fortune"]].forEach(function (vb) {
+      root.append(h("button", {
+        class: "chip", type: "button", "data-variant": vb[0],
+        "aria-pressed": filters.variant === vb[0] ? "true" : "false",
+        onclick: function () { filters.variant = filters.variant === vb[0] ? null : vb[0]; buildAll(); render(); }
+      }, vb[1]));
+    });
   }
 
   function seasonKeys() {
