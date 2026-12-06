@@ -28,17 +28,17 @@
   };
 
   /* C7S3 Runners */
-  var VKEY = {};
-  [{ key: "base", label: "Base" }, { key: "gold", label: "Gold" }, { key: "gummy", label: "Gummy" }, { key: "galaxy", label: "Galaxy" }, { key: "gem", label: "Gem" }, { key: "holo", label: "Holofoil" }, { key: "cube", label: "Cube" }, { key: "quack", label: "Quack" }].forEach(function (x) { VKEY[x.key] = x; });
-  var RV_BASE_GOLD_GUMMY_GALAXY_HOLO_CUBE = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.holo, VKEY.cube];
-  var RV_BASE_GOLD_GUMMY_GALAXY_GEM_HOLO_QUACK = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.gem, VKEY.holo, VKEY.quack];
-  var RV_BASE_GOLD_GUMMY_GALAXY_GEM_CUBE_QUACK = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.gem, VKEY.cube, VKEY.quack];
-  var RV_BASE_GOLD_GUMMY_GALAXY_HOLO_CUBE_QUACK = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.holo, VKEY.cube, VKEY.quack];
-  var RV_BASE_GOLD_GUMMY_GALAXY_GEM = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.gem];
-  var RV_BASE_GOLD_GUMMY_GALAXY_HOLO = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.holo];
-  var RV_BASE_GOLD_GUMMY_GALAXY_CUBE = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.cube];
-  var RV_BASE_GOLD_GUMMY_GALAXY_GEM_HOLO_CUBE_QUACK = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.gem, VKEY.holo, VKEY.cube, VKEY.quack];
-  var RV_BASE_GOLD_GUMMY_GALAXY_GEM_HOLO_CUBE = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.gem, VKEY.holo, VKEY.cube];
+  var RU_VARIANTS = {};
+  [{ key: "base", label: "Base" }, { key: "gold", label: "Gold" }, { key: "gummy", label: "Gummy" }, { key: "galaxy", label: "Galaxy" }, { key: "gem", label: "Gem" }, { key: "holo", label: "Holofoil" }, { key: "cube", label: "Cube" }, { key: "quack", label: "Quack" }].forEach(function (x) { RU_VARIANTS[x.key] = x; });
+  var RV_BASE_GOLD_GUMMY_GALAXY_HOLO_CUBE = [RU_VARIANTS.base, RU_VARIANTS.gold, RU_VARIANTS.gummy, RU_VARIANTS.galaxy, RU_VARIANTS.holo, RU_VARIANTS.cube];
+  var RV_BASE_GOLD_GUMMY_GALAXY_GEM_HOLO_QUACK = [RU_VARIANTS.base, RU_VARIANTS.gold, RU_VARIANTS.gummy, RU_VARIANTS.galaxy, RU_VARIANTS.gem, RU_VARIANTS.holo, RU_VARIANTS.quack];
+  var RV_BASE_GOLD_GUMMY_GALAXY_GEM_CUBE_QUACK = [RU_VARIANTS.base, RU_VARIANTS.gold, RU_VARIANTS.gummy, RU_VARIANTS.galaxy, RU_VARIANTS.gem, RU_VARIANTS.cube, RU_VARIANTS.quack];
+  var RV_BASE_GOLD_GUMMY_GALAXY_HOLO_CUBE_QUACK = [RU_VARIANTS.base, RU_VARIANTS.gold, RU_VARIANTS.gummy, RU_VARIANTS.galaxy, RU_VARIANTS.holo, RU_VARIANTS.cube, RU_VARIANTS.quack];
+  var RV_BASE_GOLD_GUMMY_GALAXY_GEM = [RU_VARIANTS.base, RU_VARIANTS.gold, RU_VARIANTS.gummy, RU_VARIANTS.galaxy, RU_VARIANTS.gem];
+  var RV_BASE_GOLD_GUMMY_GALAXY_HOLO = [RU_VARIANTS.base, RU_VARIANTS.gold, RU_VARIANTS.gummy, RU_VARIANTS.galaxy, RU_VARIANTS.holo];
+  var RV_BASE_GOLD_GUMMY_GALAXY_CUBE = [RU_VARIANTS.base, RU_VARIANTS.gold, RU_VARIANTS.gummy, RU_VARIANTS.galaxy, RU_VARIANTS.cube];
+  var RV_BASE_GOLD_GUMMY_GALAXY_GEM_HOLO_CUBE_QUACK = [RU_VARIANTS.base, RU_VARIANTS.gold, RU_VARIANTS.gummy, RU_VARIANTS.galaxy, RU_VARIANTS.gem, RU_VARIANTS.holo, RU_VARIANTS.cube, RU_VARIANTS.quack];
+  var RV_BASE_GOLD_GUMMY_GALAXY_GEM_HOLO_CUBE = [RU_VARIANTS.base, RU_VARIANTS.gold, RU_VARIANTS.gummy, RU_VARIANTS.galaxy, RU_VARIANTS.gem, RU_VARIANTS.holo, RU_VARIANTS.cube];
 
   /* C7S4 Override */
   var OV_VARIANTS = [
@@ -52,7 +52,7 @@
   var OV_QUACK = OV_VARIANTS.concat([{ key: "quack", label: "Quack" }]);
 
   /* C7S5 Treasure Hunters */
-  var VARIANTS = [
+  var TH_VARIANTS = [
     { key: "base", label: "Base" },
     { key: "fortune", label: "Fortune", note: "reveals nearby Chests" },
     { key: "cursed", label: "Cursed", note: "better odds at rare variants, but water hurts you" },
@@ -60,7 +60,7 @@
   ];
 
   /* S1 Infinite */
-  var INFINITE_VARIANTS = [
+  var INF_VARIANTS = [
     { key: "base", label: "Base" },
     { key: "infinite", label: "Infinite" }
   ];
@@ -164,17 +164,17 @@
 
   /* S1 Infinite */
   var INFINITE = [
-    { id: "inf-nox", name: "Nox", rarity: "legendary", v: true, vs: INFINITE_VARIANTS, power: "All cooldown and recharge times are reduced!" },
+    { id: "inf-nox", name: "Nox", rarity: "legendary", v: true, vs: INF_VARIANTS, power: "All cooldown and recharge times are reduced!" },
     { id: "inf-nox-out-of-time", name: "Nox (Out of Time)", rarity: "specialL", v: false, power: "All cooldown and recharge times are reduced!" },
-    { id: "inf-specks", name: "Specks", rarity: "rare", v: true, vs: INFINITE_VARIANTS, power: "Sprites in your inventory gain a percentage of the Sprite XP you gain." },
-    { id: "inf-stitchup", name: "Stitchup", rarity: "rare", v: true, vs: INFINITE_VARIANTS, power: "All healing effects now heal for more!" },
-    { id: "inf-fixem", name: "Fixem", rarity: "rare", v: true, vs: INFINITE_VARIANTS, power: "Vehicles you ride have extra health and consume fuel more slowly." },
-    { id: "inf-burdie", name: "Burdie", rarity: "epic", v: true, vs: INFINITE_VARIANTS, power: "Allies near you get a portion of any healing consumable you use." },
-    { id: "inf-durrry", name: "Durrry", rarity: "epic", v: true, vs: INFINITE_VARIANTS, power: "Chance to find food when looting containers and food grants bonus healing!" },
-    { id: "inf-maddival", name: "Maddival", rarity: "epic", v: true, vs: INFINITE_VARIANTS, power: "When your shield breaks, a shield bubble jr. spawns on top of you!" },
-    { id: "inf-cammo", name: "Cammo", rarity: "legendary", v: true, vs: INFINITE_VARIANTS, power: "Gain ammo with each Level Up!" },
-    { id: "inf-dirk", name: "Dirk", rarity: "legendary", v: true, vs: INFINITE_VARIANTS, power: "Remaining crouched for a few seconds grants cloak for a duration." },
-    { id: "inf-fin", name: "Fin", rarity: "mythic", v: true, vs: INFINITE_VARIANTS, power: "While you're an Infinite and at max level, you can equip 2 Infinite rarity items." }
+    { id: "inf-specks", name: "Specks", rarity: "rare", v: true, vs: INF_VARIANTS, power: "Sprites in your inventory gain a percentage of the Sprite XP you gain." },
+    { id: "inf-stitchup", name: "Stitchup", rarity: "rare", v: true, vs: INF_VARIANTS, power: "All healing effects now heal for more!" },
+    { id: "inf-fixem", name: "Fixem", rarity: "rare", v: true, vs: INF_VARIANTS, power: "Vehicles you ride have extra health and consume fuel more slowly." },
+    { id: "inf-burdie", name: "Burdie", rarity: "epic", v: true, vs: INF_VARIANTS, power: "Allies near you get a portion of any healing consumable you use." },
+    { id: "inf-durrry", name: "Durrry", rarity: "epic", v: true, vs: INF_VARIANTS, power: "Chance to find food when looting containers and food grants bonus healing!" },
+    { id: "inf-maddival", name: "Maddival", rarity: "epic", v: true, vs: INF_VARIANTS, power: "When your shield breaks, a shield bubble jr. spawns on top of you!" },
+    { id: "inf-cammo", name: "Cammo", rarity: "legendary", v: true, vs: INF_VARIANTS, power: "Gain ammo with each Level Up!" },
+    { id: "inf-dirk", name: "Dirk", rarity: "legendary", v: true, vs: INF_VARIANTS, power: "Remaining crouched for a few seconds grants cloak for a duration." },
+    { id: "inf-fin", name: "Fin", rarity: "mythic", v: true, vs: INF_VARIANTS, power: "While you're an Infinite and at max level, you can equip 2 Infinite rarity items." }
   ];
 
   /* ---------- 3. Seasons ---------- */
@@ -431,7 +431,7 @@
     var set = SETS[state.set] || SETS.treasure;
     return set.sprites.concat(set === SETS.treasure ? custom : []);
   }
-  function rowsOf(s) { return s.vs || (s.v ? VARIANTS : [VARIANTS[0]]); }
+  function rowsOf(s) { return s.vs || (s.v ? TH_VARIANTS : [TH_VARIANTS[0]]); }
   function keyOf(s, v) { return s.id + ":" + v.key; }
   function stat(key) { return state.status[key] | 0; }
 
@@ -774,7 +774,7 @@
       ? [["gold", "Gold"], ["cheat", "Cheat Master"], ["quack", "Quack"], ["loot", "Loot Hacker"], ["bounty", "Bounty Hunter"], ["trick", "Trick or Treat"]].map(function (x) { return { key: x[0], label: x[1], note: VNOTE[x[0]] }; })
       : set === "runners"
       ? [["gold", "Gold"], ["gummy", "Gummy"], ["galaxy", "Galaxy"], ["gem", "Gem"], ["holo", "Holofoil"], ["cube", "Cube"], ["quack", "Quack"]].map(function (x) { return { key: x[0], label: x[1], note: VNOTE[x[0]] }; })
-      : set === "treasure" ? VARIANTS.slice(1)
+      : set === "treasure" ? TH_VARIANTS.slice(1)
       : set === "infinity" ? [{ key: "infinite", label: "Infinite" }, { key: "unknown", label: "Unknown" }]
       : [];
     items.forEach(function (v) {
