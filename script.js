@@ -497,7 +497,8 @@
         type: "button", role: "menuitemradio", "aria-checked": state.set === k ? "true" : "false",
         onclick: function () {
           state.set = k; menu.hidden = true; btn.setAttribute("aria-expanded", "false");
-          buildSeason(); scheduleSave(); render();
+          try { buildSeason(); scheduleSave(); render(); }
+          catch (err) { setSync("Could not switch season: " + (err && err.message ? err.message : err)); }
         }
       }, h("span", null, SETS[k].label), h("span", { class: "tag" }, SETS[k].tag)));
     });
