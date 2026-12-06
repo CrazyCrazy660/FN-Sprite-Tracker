@@ -355,7 +355,8 @@
     "inf-durrry": ["infinite"],
     "inf-maddival": ["infinite"],
     "inf-cammo": ["infinite"],
-    "inf-dirk": ["infinite"]
+    "inf-dirk": ["infinite"],
+    "inf-fin": ["infinite"]
   };
   var VIMG = {};
   Object.keys(VARIANT_ART).forEach(function (id) {
