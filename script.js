@@ -266,7 +266,19 @@
     "ru-ironmouse",
     "ru-pollo",
     "ru-llama",
-    "ru-peely"
+    "ru-peely",
+    /* Infinite */
+    "inf-nox",
+    "inf-nox-time",
+    "inf-specks",
+    "inf-stitchup",
+    "inf-fixem",
+    "inf-burdie",
+    "inf-durrry",
+    "inf-maddival",
+    "inf-cammo",
+    "inf-dirk",
+    "inf-fin"
   ].forEach(function (id) { HAS_IMG[id] = 1; });
 
   /* Variant art: img/<id>-<variant>.webp. Lists the variants that have real art. */
@@ -333,7 +345,17 @@
     "ru-seven": ["galaxy", "gold", "gummy", "holo"],
     "ru-vinijr": ["galaxy", "gold", "gummy", "holo"],
     "ru-water": ["galaxy", "gem", "gold", "gummy", "holo", "quack"],
-    "ru-zeropoint": ["cube", "galaxy", "gem", "gold", "gummy", "holo", "quack"]
+    "ru-zeropoint": ["cube", "galaxy", "gem", "gold", "gummy", "holo", "quack"],
+    /* Infinite */
+    "inf-nox": ["infinite"],
+    "inf-specks": ["infinite"],
+    "inf-stitchup": ["infinite"],
+    "inf-fixem": ["infinite"],
+    "inf-burdie": ["infinite"],
+    "inf-durrry": ["infinite"],
+    "inf-maddival": ["infinite"],
+    "inf-cammo": ["infinite"],
+    "inf-dirk": ["infinite"]
   };
   var VIMG = {};
   Object.keys(VARIANT_ART).forEach(function (id) {
