@@ -445,14 +445,16 @@
     if (!box) return;
     var line = document.getElementById("dbgline");
     if (!line) { line = document.createElement("p"); line.id = "dbgline"; line.style.cssText = "margin:4px 0 0;font-size:12px;opacity:.7;width:100%"; box.appendChild(line); }
-    line.textContent = "Season: " + state.set + " | " + allSprites().length + " cards shown";
+    line.textContent = "Season: " + state.set + " | " + allSprites().length + " cards shown" + (dbgErr ? " | ERROR " + dbgErr : "");
   }
   var chosenSet = null;
+  var dbgErr = "";
   function render(focus) {
     if (chosenSet) state.set = chosenSet; /* the season the viewer picked wins */
-    renderSummary();
-    renderGrid();
-    renderRewards();
+    dbgErr = "";
+    try { renderSummary(); } catch (e) { dbgErr = "summary: " + e.message; }
+    try { renderGrid(); } catch (e) { dbgErr = "grid: " + e.message; }
+    try { renderRewards(); } catch (e) { dbgErr = dbgErr || ("rewards: " + e.message); }
     showDbg();
     if (focus) {
       var b = document.querySelector('button[data-key="' + focus.key + '"]');
