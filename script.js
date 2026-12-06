@@ -104,7 +104,7 @@
   ];
   var DEV_SPRITES = [
     { id: "nox", name: "Nox", rarity: "legendary", v: false, power: "All cooldown and recharge times are reduced!" },
-    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
+    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special3", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
   ];
   var SETS = {
     runners: { label: "Runners", tag: "C7S3", sprites: RUNNERS },
