@@ -1,6 +1,6 @@
 (function () {
   function imgName(id) {
-    if (DEV_SPRITES.some(function (x) { return x.id === id; })) return "inf-" + id;
+    if (INF_SPRITES.some(function (x) { return x.id === id; })) return "inf-" + id;
     if (SPRITES.some(function (x) { return x.id === id; })) return "th-" + id;
     return id;
   }
@@ -12,23 +12,23 @@
     { key: "gold", label: "Gold", note: "3x elimination XP while equipped" }
   ];
   var SPRITES = [
-    { id: "halfpeeld", name: "Halfpeel'd", rarity: "rare", v: true, power: "Marks eliminations on the map." },
-    { id: "repete", name: "Re-Pete", rarity: "rare", v: true, power: "Faster reloads, with a chance to refund ammo." },
-    { id: "barry", name: "Barry O'Fish", rarity: "rare", v: true, power: "Less sprint stamina drain in water. Gains Slap at max level." },
-    { id: "wayfinder", name: "Wayfinder", rarity: "rare", v: true, power: "Reveals nearby Sprites and gives more items from Buried Chests." },
-    { id: "chester", name: "Chester", rarity: "epic", v: true, power: "Chance of extra Treasure Chest loot. No fall damage." },
-    { id: "kelper", name: "Kelper", rarity: "epic", v: true, power: "Heals you over time while in water." },
-    { id: "exmarks", name: "Exmarks", rarity: "epic", v: true, power: "Reveals Treasure Maps and Wanted Posters." },
-    { id: "squibbly", name: "Lil' Squibbly", rarity: "epic", v: true, power: "Jump into fishing holes to fish them for bonus loot." },
-    { id: "squiplash", name: "Squiplash", rarity: "epic", v: true, power: "Healing Smoke Bomb at low health." },
-    { id: "flacko", name: "Lil' Flacko", rarity: "legendary", v: true, power: "Shockwave on landing. No fall damage." },
-    { id: "uzi", name: "Lil' Uzi Vert Jr.", rarity: "legendary", v: true, power: "Chug Splash when you restore shields." },
-    { id: "oscar", name: "Sir Oscar the Second", rarity: "legendary", v: true, power: "More Pickaxe damage and a speed burst when your shield breaks." },
-    { id: "plundarrgh", name: "Plundarrgh", rarity: "mythic", v: true, power: "Opening a Chest boosts Pickaxe and movement speed." },
-    { id: "miku", name: "Mini Miku", rarity: "mythic", v: true, power: "Friendship Bubble when you emote with others." },
-    { id: "snail", name: "Transponder Snail", rarity: "legendary", v: false, power: "Extra resources on pickup, shared with teammates." },
-    { id: "dreams", name: "Sweet Dreams", rarity: "mythic", v: false, power: "Random item each level, Mythic loot at max level." },
-    { id: "zee", name: "Zee", rarity: "mythic", v: false, power: "Regenerates Zero Point dash charges." }
+    { id: "th-halfpeeld", name: "Halfpeel'd", rarity: "rare", v: true, power: "Marks eliminations on the map." },
+    { id: "th-repete", name: "Re-Pete", rarity: "rare", v: true, power: "Faster reloads, with a chance to refund ammo." },
+    { id: "th-barry", name: "Barry O'Fish", rarity: "rare", v: true, power: "Less sprint stamina drain in water. Gains Slap at max level." },
+    { id: "th-wayfinder", name: "Wayfinder", rarity: "rare", v: true, power: "Reveals nearby Sprites and gives more items from Buried Chests." },
+    { id: "th-chester", name: "Chester", rarity: "epic", v: true, power: "Chance of extra Treasure Chest loot. No fall damage." },
+    { id: "th-kelper", name: "Kelper", rarity: "epic", v: true, power: "Heals you over time while in water." },
+    { id: "th-exmarks", name: "Exmarks", rarity: "epic", v: true, power: "Reveals Treasure Maps and Wanted Posters." },
+    { id: "th-squibbly", name: "Lil' Squibbly", rarity: "epic", v: true, power: "Jump into fishing holes to fish them for bonus loot." },
+    { id: "th-squiplash", name: "Squiplash", rarity: "epic", v: true, power: "Healing Smoke Bomb at low health." },
+    { id: "th-flacko", name: "Lil' Flacko", rarity: "legendary", v: true, power: "Shockwave on landing. No fall damage." },
+    { id: "th-uzi", name: "Lil' Uzi Vert Jr.", rarity: "legendary", v: true, power: "Chug Splash when you restore shields." },
+    { id: "th-oscar", name: "Sir Oscar the Second", rarity: "legendary", v: true, power: "More Pickaxe damage and a speed burst when your shield breaks." },
+    { id: "th-plundarrgh", name: "Plundarrgh", rarity: "mythic", v: true, power: "Opening a Chest boosts Pickaxe and movement speed." },
+    { id: "th-miku", name: "Mini Miku", rarity: "mythic", v: true, power: "Friendship Bubble when you emote with others." },
+    { id: "th-snail", name: "Transponder Snail", rarity: "legendary", v: false, power: "Extra resources on pickup, shared with teammates." },
+    { id: "th-dreams", name: "Sweet Dreams", rarity: "mythic", v: false, power: "Random item each level, Mythic loot at max level." },
+    { id: "th-zee", name: "Zee", rarity: "mythic", v: false, power: "Regenerates Zero Point dash charges." }
   ];
   var OV_VARIANTS = [
     VARIANTS[0],
@@ -110,9 +110,9 @@
     { key: "base", label: "Base" },
     { key: "infinite", label: "Infinite" }
   ];
-  var DEV_SPRITES = [
+  var INF_SPRITES = [
     { id: "nox", name: "Nox", rarity: "legendary", v: true, vs: INF_VARIANTS, power: "All cooldown and recharge times are reduced!" },
-    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "specialL", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." },
+    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "specialL", v: false, power: "All cooldown and recharge times are reduced!" },
     { id: "specks", name: "Specks", rarity: "rare", v: true, vs: INF_VARIANTS, power: "Sprites in your inventory gain a percentage of the Sprite XP you gain." },
     { id: "stitchup", name: "Stitchup", rarity: "rare", v: true, vs: INF_VARIANTS, power: "All healing effects now heal for more!" },
     { id: "fixem", name: "Fixem", rarity: "rare", v: true, vs: INF_VARIANTS, power: "Vehicles you ride have extra health and consume fuel more slowly." },
@@ -126,66 +126,11 @@
   var SETS = {
     runners: { label: "Runners", tag: "C7S3", sprites: RUNNERS },
     override: { label: "Override", tag: "C7S4", sprites: OVERRIDE },
-    treasure: { label: "Treasure Hunters", tag: "C7S5", sprites: SPRITES },
-    infinity: { label: "Infinite", tag: "\u221eS1", get sprites() { return DEV_SPRITES; } }
+    treasure: { label: "Treasure Hunters", tag: "C7S5", sprites: TREASURE },
+    infinity: { label: "Infinite", tag: "\u221eS1", get sprites() { return INFINITE; } }
   };
-  var REWARDS_BY_SET = {
-    treasure: [
-      [1, "3x Golden Firework"], [2, "5,000 Sprite Dust"], [3, "40,000 XP"], [4, "3x Portable Extractor"],
-      [5, "5,000 Sprite Dust"], [6, "5x Extraction Accelerator"], [7, "Sprite Mastery Strongbox (Back Bling)"],
-      [8, "3x Portable Extractor"], [9, "5,000 Sprite Dust"], [10, "2x Sprite Locator"], [11, "40,000 XP"],
-      [12, "1x Lucky Locator"], [13, "3x Golden Firework"], [14, "5,000 Sprite Dust"], [15, "2x Sprite Locator"],
-      [16, "40,000 XP"], [18, "Silver Strongbox style"], [20, "80,000 XP"], [25, "20,000 Sprite Dust"],
-      [30, "1x Lucky Locator"], [35, "Scorchin' Sprite Mastery Strongbox style"], [40, "Navigator's Nosedive Umbrella"]
-    ],
-    override: [
-      [1, "40,000 Season XP"], [2, "3x Cheat Code Locator"], [3, "5,000 Sprite Dust"], [4, "4x Spicy Taco"], [5, "40,000 Season XP"], [6, "5,000 Sprite Dust"], [7, "2x Portable Extractor"], [8, "3x Extraction Accelerator"], [9, "40,000 Season XP"], [10, "3x Cheat Code Locator"], [11, "5,000 Sprite Dust"], [12, "2x Portable Extractor"], [13, "40,000 Season XP"], [14, "2x Llama Supply Drop"], [15, "5,000 Sprite Dust"], [16, "3x Cheat Code Locator"], [17, "40,000 Season XP"], [18, "5x Spicy Taco"], [19, "3x Extraction Accelerator"], [20, "40,000 Season XP"], [21, "1x Lucky Locator"], [22, "3x Extraction Accelerator"], [23, "40,000 Season XP"], [24, "2x Portable Extractor"], [25, "2x Llama Supply Drop"], [26, "5,000 Sprite Dust"], [27, "40,000 Season XP"], [28, "Pixel Polli Skin"]
-    ],
-    runners: [
-      [1, "Extraction Frame Back Bling"],
-      [2, "4x Portable Extractor"],
-      [3, "7,500 Sprite Dust"],
-      [4, "40,000 Season XP"],
-      [5, "7,500 Sprite Dust"],
-      [6, "4x Portable Extractor"],
-      [7, "Extraction Frame (Stealth) Back Bling"],
-      [8, "2x Portable Extractor"],
-      [9, "40,000 Season XP"],
-      [10, "The Guardian's Friend Frame Back Bling"],
-      [11, "10,000 Sprite Dust"],
-      [12, "Sloane's Extraction Frame Back Bling"],
-      [13, "40,000 Season XP"],
-      [14, "Cluster's Ex-quack-tion Frame Back Bling"],
-      [15, "3x Extraction Site Booster"],
-      [16, "The Voidblade's Extraction Frame Back Bling"],
-      [17, "3x Sprite Locator"],
-      [18, "1,000 Season XP"],
-      [19, "Dylan's Extraction Frame Back Bling"],
-      [20, "3x Extraction Site Booster"],
-      [21, "Air Sprite Shade Glider"],
-      [22, "Wolfe's Extraction Frame Back Bling"],
-      [23, "Unknown (currently glitched)"],
-      [24, "John Wick's Extraction Frame Back Bling"],
-      [25, "3x Sprite Locator"],
-      [26, "40,000 Season XP"],
-      [28, "PJ's Extraction Frame Back Bling"],
-      [30, "Water Sprite Shade Glider"],
-      [35, "Quack Water Sprite"],
-      [40, "Quack Earth Sprite"],
-      [45, "Quack Fire Sprite"],
-      [50, "1x Lucky Locator"],
-      [55, "Quack Zero Point Sprite"],
-      [60, "Fire Sprite Shade Glider"],
-      [70, "Sprite Party Emote"]
-    ]
-  };
-  var REWARD_NOTES = {
-    treasure: "",
-    override: "",
-    runners: "Reward 23 is currently glitched in game, so its item is unknown."
-  };
-  var HAS_IMG = { exmarks: 1, flacko: 1, halfpeeld: 1, kelper: 1, plundarrgh: 1, repete: 1, snail: 1, squibbly: 1, squiplash: 1, dreams: 1, uzi: 1, wayfinder: 1, zee: 1, oscar: 1, miku: 1, barry: 1, chester: 1, "ov-bush": 1, "ov-8bit": 1, "ov-overshield": 1, "ov-onigiri": 1, "ov-megaman": 1, "ov-sonic": 1, "ov-tails": 1, "ov-shadow": 1, "ov-pond": 1, "ov-killswitch": 1, "ov-jackrabbit": 1, "ov-xray": 1, "ov-crash": 1, "ov-jonesy": 1, "ov-adventure": 1, "ov-stormscout": 1, "ov-birthday": 1, "ov-morgana": 1, "ov-dumpsterdive": 1, "ov-honey": 1, "ov-crown": 1, "ov-klombo": 1, "ov-blinky": 1, "ov-spookydash": 1, "ov-deer": 1, "ov-vampire": 1, "ov-willow": 1, "ru-johnwick": 1, "ru-batman": 1, "ru-water": 1, "ru-earth": 1, "ru-fire": 1, "ru-duck": 1, "ru-ghost": 1, "ru-dream": 1, "ru-demon": 1, "ru-punk": 1, "ru-king": 1, "ru-vinijr": 1, "ru-burntpeanut": 1, "ru-zeropoint": 1, "ru-fishy": 1, "ru-striker": 1, "ru-aura": 1, "ru-boss": 1, "ru-grim": 1, "ru-air": 1, "ru-seven": 1, "ru-ironmouse": 1, "ru-pollo": 1, "ru-llama": 1, "ru-peely": 1 };
-  var VIMG = { "barry:cursed": 1, "barry:fortune": 1, "barry:gold": 1, "chester:cursed": 1, "chester:fortune": 1, "chester:gold": 1, "exmarks:cursed": 1, "exmarks:fortune": 1, "exmarks:gold": 1, "flacko:cursed": 1, "flacko:fortune": 1, "flacko:gold": 1, "halfpeeld:cursed": 1, "halfpeeld:fortune": 1, "halfpeeld:gold": 1, "kelper:cursed": 1, "kelper:fortune": 1, "kelper:gold": 1, "miku:cursed": 1, "miku:fortune": 1, "miku:gold": 1, "oscar:cursed": 1, "oscar:fortune": 1, "oscar:gold": 1, "ov-8bit:bounty": 1, "ov-8bit:cheat": 1, "ov-8bit:gold": 1, "ov-8bit:loot": 1, "ov-8bit:trick": 1, "ov-adventure:bounty": 1, "ov-adventure:cheat": 1, "ov-adventure:gold": 1, "ov-adventure:loot": 1, "ov-adventure:quack": 1, "ov-adventure:trick": 1, "ov-birthday:bounty": 1, "ov-birthday:cheat": 1, "ov-birthday:gold": 1, "ov-birthday:loot": 1, "ov-birthday:trick": 1, "ov-blinky:bounty": 1, "ov-blinky:cheat": 1, "ov-blinky:gold": 1, "ov-blinky:loot": 1, "ov-blinky:trick": 1, "ov-bush:bounty": 1, "ov-bush:cheat": 1, "ov-bush:gold": 1, "ov-bush:loot": 1, "ov-bush:quack": 1, "ov-bush:trick": 1, "ov-crash:bounty": 1, "ov-crash:cheat": 1, "ov-crash:gold": 1, "ov-crash:loot": 1, "ov-crash:trick": 1, "ov-crown:bounty": 1, "ov-crown:cheat": 1, "ov-crown:gold": 1, "ov-crown:loot": 1, "ov-crown:trick": 1, "ov-deer:bounty": 1, "ov-deer:cheat": 1, "ov-deer:gold": 1, "ov-deer:loot": 1, "ov-deer:trick": 1, "ov-dumpsterdive:bounty": 1, "ov-dumpsterdive:cheat": 1, "ov-dumpsterdive:gold": 1, "ov-dumpsterdive:loot": 1, "ov-dumpsterdive:trick": 1, "ov-honey:bounty": 1, "ov-honey:cheat": 1, "ov-honey:gold": 1, "ov-honey:loot": 1, "ov-honey:trick": 1, "ov-jackrabbit:bounty": 1, "ov-jackrabbit:cheat": 1, "ov-jackrabbit:gold": 1, "ov-jackrabbit:loot": 1, "ov-jackrabbit:trick": 1, "ov-jonesy:bounty": 1, "ov-jonesy:cheat": 1, "ov-jonesy:gold": 1, "ov-jonesy:loot": 1, "ov-jonesy:quack": 1, "ov-jonesy:trick": 1, "ov-killswitch:bounty": 1, "ov-killswitch:cheat": 1, "ov-killswitch:gold": 1, "ov-killswitch:loot": 1, "ov-killswitch:trick": 1, "ov-klombo:bounty": 1, "ov-klombo:cheat": 1, "ov-klombo:gold": 1, "ov-klombo:loot": 1, "ov-klombo:quack": 1, "ov-klombo:trick": 1, "ov-morgana:bounty": 1, "ov-morgana:cheat": 1, "ov-morgana:gold": 1, "ov-morgana:loot": 1, "ov-morgana:trick": 1, "ov-onigiri:bounty": 1, "ov-onigiri:cheat": 1, "ov-onigiri:gold": 1, "ov-onigiri:loot": 1, "ov-onigiri:trick": 1, "ov-overshield:bounty": 1, "ov-overshield:cheat": 1, "ov-overshield:gold": 1, "ov-overshield:loot": 1, "ov-overshield:trick": 1, "ov-pond:bounty": 1, "ov-pond:cheat": 1, "ov-pond:gold": 1, "ov-pond:loot": 1, "ov-pond:trick": 1, "ov-shadow:bounty": 1, "ov-shadow:cheat": 1, "ov-shadow:gold": 1, "ov-shadow:loot": 1, "ov-shadow:trick": 1, "ov-sonic:cheat": 1, "ov-sonic:gold": 1, "ov-spookydash:bounty": 1, "ov-spookydash:cheat": 1, "ov-spookydash:gold": 1, "ov-spookydash:loot": 1, "ov-spookydash:quack": 1, "ov-spookydash:trick": 1, "ov-stormscout:bounty": 1, "ov-stormscout:cheat": 1, "ov-stormscout:gold": 1, "ov-stormscout:loot": 1, "ov-stormscout:trick": 1, "ov-tails:bounty": 1, "ov-tails:cheat": 1, "ov-tails:gold": 1, "ov-tails:loot": 1, "ov-tails:trick": 1, "ov-vampire:bounty": 1, "ov-vampire:cheat": 1, "ov-vampire:gold": 1, "ov-vampire:loot": 1, "ov-vampire:trick": 1, "ov-willow:bounty": 1, "ov-willow:cheat": 1, "ov-willow:gold": 1, "ov-willow:loot": 1, "ov-willow:trick": 1, "ov-xray:bounty": 1, "ov-xray:cheat": 1, "ov-xray:gold": 1, "ov-xray:loot": 1, "ov-xray:trick": 1, "plundarrgh:cursed": 1, "plundarrgh:fortune": 1, "plundarrgh:gold": 1, "repete:cursed": 1, "repete:fortune": 1, "repete:gold": 1, "ru-air:galaxy": 1, "ru-air:gold": 1, "ru-air:gummy": 1, "ru-air:holo": 1, "ru-aura:galaxy": 1, "ru-aura:gem": 1, "ru-aura:gold": 1, "ru-aura:gummy": 1, "ru-batman:cube": 1, "ru-batman:galaxy": 1, "ru-batman:gold": 1, "ru-batman:gummy": 1, "ru-batman:holo": 1, "ru-boss:cube": 1, "ru-boss:galaxy": 1, "ru-boss:gold": 1, "ru-boss:gummy": 1, "ru-demon:galaxy": 1, "ru-demon:gem": 1, "ru-demon:gold": 1, "ru-demon:gummy": 1, "ru-dream:cube": 1, "ru-dream:galaxy": 1, "ru-dream:gold": 1, "ru-dream:gummy": 1, "ru-duck:galaxy": 1, "ru-duck:gem": 1, "ru-duck:gold": 1, "ru-duck:gummy": 1, "ru-earth:cube": 1, "ru-earth:galaxy": 1, "ru-earth:gem": 1, "ru-earth:gold": 1, "ru-earth:gummy": 1, "ru-earth:quack": 1, "ru-fire:cube": 1, "ru-fire:galaxy": 1, "ru-fire:gold": 1, "ru-fire:gummy": 1, "ru-fire:holo": 1, "ru-fire:quack": 1, "ru-fishy:cube": 1, "ru-fishy:galaxy": 1, "ru-fishy:gold": 1, "ru-fishy:gummy": 1, "ru-ghost:galaxy": 1, "ru-ghost:gold": 1, "ru-ghost:gummy": 1, "ru-ghost:holo": 1, "ru-grim:cube": 1, "ru-grim:galaxy": 1, "ru-grim:gem": 1, "ru-grim:gold": 1, "ru-grim:gummy": 1, "ru-grim:holo": 1, "ru-king:galaxy": 1, "ru-king:gold": 1, "ru-king:gummy": 1, "ru-king:holo": 1, "ru-llama:galaxy": 1, "ru-llama:gem": 1, "ru-llama:gold": 1, "ru-llama:gummy": 1, "ru-peely:galaxy": 1, "ru-peely:gold": 1, "ru-peely:gummy": 1, "ru-peely:holo": 1, "ru-punk:cube": 1, "ru-punk:galaxy": 1, "ru-punk:gold": 1, "ru-punk:gummy": 1, "ru-seven:galaxy": 1, "ru-seven:gold": 1, "ru-seven:gummy": 1, "ru-seven:holo": 1, "ru-vinijr:galaxy": 1, "ru-vinijr:gold": 1, "ru-vinijr:gummy": 1, "ru-vinijr:holo": 1, "ru-water:galaxy": 1, "ru-water:gem": 1, "ru-water:gold": 1, "ru-water:gummy": 1, "ru-water:holo": 1, "ru-water:quack": 1, "ru-zeropoint:cube": 1, "ru-zeropoint:galaxy": 1, "ru-zeropoint:gem": 1, "ru-zeropoint:gold": 1, "ru-zeropoint:gummy": 1, "ru-zeropoint:holo": 1, "ru-zeropoint:quack": 1, "squibbly:cursed": 1, "squibbly:fortune": 1, "squibbly:gold": 1, "squiplash:cursed": 1, "squiplash:fortune": 1, "squiplash:gold": 1, "uzi:cursed": 1, "uzi:fortune": 1, "uzi:gold": 1, "wayfinder:cursed": 1, "wayfinder:fortune": 1, "wayfinder:gold": 1 }; /* "sprite-variant" -> img/<sprite>-<variant>.webp, real variant art */
+  var HAS_IMG = { "th-exmarks": 1, "th-flacko": 1, "th-halfpeeld": 1, "th-kelper": 1, "th-plundarrgh": 1, "th-repete": 1, "th-snail": 1, "th-squibbly": 1, "th-squiplash": 1, "th-dreams": 1, "th-uzi": 1, "th-wayfinder": 1, "th-zee": 1, "th-oscar": 1, "th-miku": 1, "th-barry": 1, "th-chester": 1, "ov-bush": 1, "ov-8bit": 1, "ov-overshield": 1, "ov-onigiri": 1, "ov-megaman": 1, "ov-sonic": 1, "ov-tails": 1, "ov-shadow": 1, "ov-pond": 1, "ov-killswitch": 1, "ov-jackrabbit": 1, "ov-xray": 1, "ov-crash": 1, "ov-jonesy": 1, "ov-adventure": 1, "ov-stormscout": 1, "ov-birthday": 1, "ov-morgana": 1, "ov-dumpsterdive": 1, "ov-honey": 1, "ov-crown": 1, "ov-klombo": 1, "ov-blinky": 1, "ov-spookydash": 1, "ov-deer": 1, "ov-vampire": 1, "ov-willow": 1, "ru-johnwick": 1, "ru-batman": 1, "ru-water": 1, "ru-earth": 1, "ru-fire": 1, "ru-duck": 1, "ru-ghost": 1, "ru-dream": 1, "ru-demon": 1, "ru-punk": 1, "ru-king": 1, "ru-vinijr": 1, "ru-burntpeanut": 1, "ru-zeropoint": 1, "ru-fishy": 1, "ru-striker": 1, "ru-aura": 1, "ru-boss": 1, "ru-grim": 1, "ru-air": 1, "ru-seven": 1, "ru-ironmouse": 1, "ru-pollo": 1, "ru-llama": 1, "ru-peely": 1 };
+  var VIMG = { "th-barry:cursed": 1, "th-barry:fortune": 1, "th-barry:gold": 1, "th-chester:cursed": 1, "th-chester:fortune": 1, "th-chester:gold": 1, "th-exmarks:cursed": 1, "th-exmarks:fortune": 1, "th-exmarks:gold": 1, "th-flacko:cursed": 1, "th-flacko:fortune": 1, "th-flacko:gold": 1, "th-halfpeeld:cursed": 1, "th-halfpeeld:fortune": 1, "th-halfpeeld:gold": 1, "th-kelper:cursed": 1, "th-kelper:fortune": 1, "th-kelper:gold": 1, "th-miku:cursed": 1, "th-miku:fortune": 1, "th-miku:gold": 1, "th-oscar:cursed": 1, "th-oscar:fortune": 1, "th-oscar:gold": 1, "ov-8bit:bounty": 1, "ov-8bit:cheat": 1, "ov-8bit:gold": 1, "ov-8bit:loot": 1, "ov-8bit:trick": 1, "ov-adventure:bounty": 1, "ov-adventure:cheat": 1, "ov-adventure:gold": 1, "ov-adventure:loot": 1, "ov-adventure:quack": 1, "ov-adventure:trick": 1, "ov-birthday:bounty": 1, "ov-birthday:cheat": 1, "ov-birthday:gold": 1, "ov-birthday:loot": 1, "ov-birthday:trick": 1, "ov-blinky:bounty": 1, "ov-blinky:cheat": 1, "ov-blinky:gold": 1, "ov-blinky:loot": 1, "ov-blinky:trick": 1, "ov-bush:bounty": 1, "ov-bush:cheat": 1, "ov-bush:gold": 1, "ov-bush:loot": 1, "ov-bush:quack": 1, "ov-bush:trick": 1, "ov-crash:bounty": 1, "ov-crash:cheat": 1, "ov-crash:gold": 1, "ov-crash:loot": 1, "ov-crash:trick": 1, "ov-crown:bounty": 1, "ov-crown:cheat": 1, "ov-crown:gold": 1, "ov-crown:loot": 1, "ov-crown:trick": 1, "ov-deer:bounty": 1, "ov-deer:cheat": 1, "ov-deer:gold": 1, "ov-deer:loot": 1, "ov-deer:trick": 1, "ov-dumpsterdive:bounty": 1, "ov-dumpsterdive:cheat": 1, "ov-dumpsterdive:gold": 1, "ov-dumpsterdive:loot": 1, "ov-dumpsterdive:trick": 1, "ov-honey:bounty": 1, "ov-honey:cheat": 1, "ov-honey:gold": 1, "ov-honey:loot": 1, "ov-honey:trick": 1, "ov-jackrabbit:bounty": 1, "ov-jackrabbit:cheat": 1, "ov-jackrabbit:gold": 1, "ov-jackrabbit:loot": 1, "ov-jackrabbit:trick": 1, "ov-jonesy:bounty": 1, "ov-jonesy:cheat": 1, "ov-jonesy:gold": 1, "ov-jonesy:loot": 1, "ov-jonesy:quack": 1, "ov-jonesy:trick": 1, "ov-killswitch:bounty": 1, "ov-killswitch:cheat": 1, "ov-killswitch:gold": 1, "ov-killswitch:loot": 1, "ov-killswitch:trick": 1, "ov-klombo:bounty": 1, "ov-klombo:cheat": 1, "ov-klombo:gold": 1, "ov-klombo:loot": 1, "ov-klombo:quack": 1, "ov-klombo:trick": 1, "ov-morgana:bounty": 1, "ov-morgana:cheat": 1, "ov-morgana:gold": 1, "ov-morgana:loot": 1, "ov-morgana:trick": 1, "ov-onigiri:bounty": 1, "ov-onigiri:cheat": 1, "ov-onigiri:gold": 1, "ov-onigiri:loot": 1, "ov-onigiri:trick": 1, "ov-overshield:bounty": 1, "ov-overshield:cheat": 1, "ov-overshield:gold": 1, "ov-overshield:loot": 1, "ov-overshield:trick": 1, "ov-pond:bounty": 1, "ov-pond:cheat": 1, "ov-pond:gold": 1, "ov-pond:loot": 1, "ov-pond:trick": 1, "ov-shadow:bounty": 1, "ov-shadow:cheat": 1, "ov-shadow:gold": 1, "ov-shadow:loot": 1, "ov-shadow:trick": 1, "ov-sonic:cheat": 1, "ov-sonic:gold": 1, "ov-spookydash:bounty": 1, "ov-spookydash:cheat": 1, "ov-spookydash:gold": 1, "ov-spookydash:loot": 1, "ov-spookydash:quack": 1, "ov-spookydash:trick": 1, "ov-stormscout:bounty": 1, "ov-stormscout:cheat": 1, "ov-stormscout:gold": 1, "ov-stormscout:loot": 1, "ov-stormscout:trick": 1, "ov-tails:bounty": 1, "ov-tails:cheat": 1, "ov-tails:gold": 1, "ov-tails:loot": 1, "ov-tails:trick": 1, "ov-vampire:bounty": 1, "ov-vampire:cheat": 1, "ov-vampire:gold": 1, "ov-vampire:loot": 1, "ov-vampire:trick": 1, "ov-willow:bounty": 1, "ov-willow:cheat": 1, "ov-willow:gold": 1, "ov-willow:loot": 1, "ov-willow:trick": 1, "ov-xray:bounty": 1, "ov-xray:cheat": 1, "ov-xray:gold": 1, "ov-xray:loot": 1, "ov-xray:trick": 1, "plundarrgh:cursed": 1, "plundarrgh:fortune": 1, "plundarrgh:gold": 1, "repete:cursed": 1, "repete:fortune": 1, "repete:gold": 1, "ru-air:galaxy": 1, "ru-air:gold": 1, "ru-air:gummy": 1, "ru-air:holo": 1, "ru-aura:galaxy": 1, "ru-aura:gem": 1, "ru-aura:gold": 1, "ru-aura:gummy": 1, "ru-batman:cube": 1, "ru-batman:galaxy": 1, "ru-batman:gold": 1, "ru-batman:gummy": 1, "ru-batman:holo": 1, "ru-boss:cube": 1, "ru-boss:galaxy": 1, "ru-boss:gold": 1, "ru-boss:gummy": 1, "ru-demon:galaxy": 1, "ru-demon:gem": 1, "ru-demon:gold": 1, "ru-demon:gummy": 1, "ru-dream:cube": 1, "ru-dream:galaxy": 1, "ru-dream:gold": 1, "ru-dream:gummy": 1, "ru-duck:galaxy": 1, "ru-duck:gem": 1, "ru-duck:gold": 1, "ru-duck:gummy": 1, "ru-earth:cube": 1, "ru-earth:galaxy": 1, "ru-earth:gem": 1, "ru-earth:gold": 1, "ru-earth:gummy": 1, "ru-earth:quack": 1, "ru-fire:cube": 1, "ru-fire:galaxy": 1, "ru-fire:gold": 1, "ru-fire:gummy": 1, "ru-fire:holo": 1, "ru-fire:quack": 1, "ru-fishy:cube": 1, "ru-fishy:galaxy": 1, "ru-fishy:gold": 1, "ru-fishy:gummy": 1, "ru-ghost:galaxy": 1, "ru-ghost:gold": 1, "ru-ghost:gummy": 1, "ru-ghost:holo": 1, "ru-grim:cube": 1, "ru-grim:galaxy": 1, "ru-grim:gem": 1, "ru-grim:gold": 1, "ru-grim:gummy": 1, "ru-grim:holo": 1, "ru-king:galaxy": 1, "ru-king:gold": 1, "ru-king:gummy": 1, "ru-king:holo": 1, "ru-llama:galaxy": 1, "ru-llama:gem": 1, "ru-llama:gold": 1, "ru-llama:gummy": 1, "ru-peely:galaxy": 1, "ru-peely:gold": 1, "ru-peely:gummy": 1, "ru-peely:holo": 1, "ru-punk:cube": 1, "ru-punk:galaxy": 1, "ru-punk:gold": 1, "ru-punk:gummy": 1, "ru-seven:galaxy": 1, "ru-seven:gold": 1, "ru-seven:gummy": 1, "ru-seven:holo": 1, "ru-vinijr:galaxy": 1, "ru-vinijr:gold": 1, "ru-vinijr:gummy": 1, "ru-vinijr:holo": 1, "ru-water:galaxy": 1, "ru-water:gem": 1, "ru-water:gold": 1, "ru-water:gummy": 1, "ru-water:holo": 1, "ru-water:quack": 1, "ru-zeropoint:cube": 1, "ru-zeropoint:galaxy": 1, "ru-zeropoint:gem": 1, "ru-zeropoint:gold": 1, "ru-zeropoint:gummy": 1, "ru-zeropoint:holo": 1, "ru-zeropoint:quack": 1, "squibbly:cursed": 1, "squibbly:fortune": 1, "squibbly:gold": 1, "squiplash:cursed": 1, "squiplash:fortune": 1, "squiplash:gold": 1, "uzi:cursed": 1, "uzi:fortune": 1, "uzi:gold": 1, "wayfinder:cursed": 1, "wayfinder:fortune": 1, "wayfinder:gold": 1 }; /* "sprite-variant" -> img/<sprite>-<variant>.webp, real variant art */
   var TILT = {};
   var STATUS_LABELS =["Missing", "Owned", "Mastered"];
   var LS_KEY = "sprite-log-v1";
