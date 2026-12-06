@@ -8,23 +8,23 @@
     { key: "gold", label: "Gold", note: "3x elimination XP while equipped" }
   ];
   var SPRITES = [
-    { id: "th-halfpeeld", name: "Halfpeel'd", rarity: "rare", v: true, power: "Marks eliminations on the map." },
-    { id: "th-repete", name: "Re-Pete", rarity: "rare", v: true, power: "Faster reloads, with a chance to refund ammo." },
-    { id: "th-barry", name: "Barry O'Fish", rarity: "rare", v: true, power: "Less sprint stamina drain in water. Gains Slap at max level." },
-    { id: "th-wayfinder", name: "Wayfinder", rarity: "rare", v: true, power: "Reveals nearby Sprites and gives more items from Buried Chests." },
-    { id: "th-chester", name: "Chester", rarity: "epic", v: true, power: "Chance of extra Treasure Chest loot. No fall damage." },
-    { id: "th-kelper", name: "Kelper", rarity: "epic", v: true, power: "Heals you over time while in water." },
-    { id: "th-exmarks", name: "Exmarks", rarity: "epic", v: true, power: "Reveals Treasure Maps and Wanted Posters." },
-    { id: "th-squibbly", name: "Lil' Squibbly", rarity: "epic", v: true, power: "Jump into fishing holes to fish them for bonus loot." },
-    { id: "th-squiplash", name: "Squiplash", rarity: "epic", v: true, power: "Healing Smoke Bomb at low health." },
-    { id: "th-flacko", name: "Lil' Flacko", rarity: "legendary", v: true, power: "Shockwave on landing. No fall damage." },
-    { id: "th-uzi", name: "Lil' Uzi Vert Jr.", rarity: "legendary", v: true, power: "Chug Splash when you restore shields." },
-    { id: "th-oscar", name: "Sir Oscar the Second", rarity: "legendary", v: true, power: "More Pickaxe damage and a speed burst when your shield breaks." },
-    { id: "th-plundarrgh", name: "Plundarrgh", rarity: "mythic", v: true, power: "Opening a Chest boosts Pickaxe and movement speed." },
-    { id: "th-miku", name: "Mini Miku", rarity: "mythic", v: true, power: "Friendship Bubble when you emote with others." },
-    { id: "th-snail", name: "Transponder Snail", rarity: "legendary", v: false, power: "Extra resources on pickup, shared with teammates." },
-    { id: "th-dreams", name: "Sweet Dreams", rarity: "mythic", v: false, power: "Random item each level, Mythic loot at max level." },
-    { id: "th-zee", name: "Zee", rarity: "mythic", v: false, power: "Regenerates Zero Point dash charges." }
+    { id: "halfpeeld", name: "Halfpeel'd", rarity: "rare", v: true, power: "Marks eliminations on the map." },
+    { id: "repete", name: "Re-Pete", rarity: "rare", v: true, power: "Faster reloads, with a chance to refund ammo." },
+    { id: "barry", name: "Barry O'Fish", rarity: "rare", v: true, power: "Less sprint stamina drain in water. Gains Slap at max level." },
+    { id: "wayfinder", name: "Wayfinder", rarity: "rare", v: true, power: "Reveals nearby Sprites and gives more items from Buried Chests." },
+    { id: "chester", name: "Chester", rarity: "epic", v: true, power: "Chance of extra Treasure Chest loot. No fall damage." },
+    { id: "kelper", name: "Kelper", rarity: "epic", v: true, power: "Heals you over time while in water." },
+    { id: "exmarks", name: "Exmarks", rarity: "epic", v: true, power: "Reveals Treasure Maps and Wanted Posters." },
+    { id: "squibbly", name: "Lil' Squibbly", rarity: "epic", v: true, power: "Jump into fishing holes to fish them for bonus loot." },
+    { id: "squiplash", name: "Squiplash", rarity: "epic", v: true, power: "Healing Smoke Bomb at low health." },
+    { id: "flacko", name: "Lil' Flacko", rarity: "legendary", v: true, power: "Shockwave on landing. No fall damage." },
+    { id: "uzi", name: "Lil' Uzi Vert Jr.", rarity: "legendary", v: true, power: "Chug Splash when you restore shields." },
+    { id: "oscar", name: "Sir Oscar the Second", rarity: "legendary", v: true, power: "More Pickaxe damage and a speed burst when your shield breaks." },
+    { id: "plundarrgh", name: "Plundarrgh", rarity: "mythic", v: true, power: "Opening a Chest boosts Pickaxe and movement speed." },
+    { id: "miku", name: "Mini Miku", rarity: "mythic", v: true, power: "Friendship Bubble when you emote with others." },
+    { id: "snail", name: "Transponder Snail", rarity: "legendary", v: false, power: "Extra resources on pickup, shared with teammates." },
+    { id: "dreams", name: "Sweet Dreams", rarity: "mythic", v: false, power: "Random item each level, Mythic loot at max level." },
+    { id: "zee", name: "Zee", rarity: "mythic", v: false, power: "Regenerates Zero Point dash charges." }
   ];
   var OV_VARIANTS = [
     VARIANTS[0],
@@ -104,10 +104,6 @@
   ];
   var DEV_SPRITES = [
     { id: "nox", name: "Nox", rarity: "legendary", v: false, power: "All cooldown and recharge times are reduced!" },
-    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
-    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
-    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
-    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
     { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
   ];
   var SETS = {
