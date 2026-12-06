@@ -455,7 +455,7 @@
     var set = SETS[state.set] || SETS.treasure;
     return set.sprites.concat(set === SETS.treasure ? custom : []);
   }
-  /* "Show Unvaulted?" (Infinite only): these Runners Sprites are listed at the top, with their variants. */
+  /* Show Unvaulted? (Infinite only): these Runners Sprites are listed at the top, with their variants. */
   var UNVAULTED_IDS = ["ru-water", "ru-ghost", "ru-peely"];
   function unvaultedSprites() {
     return UNVAULTED_IDS.map(function (id) {
@@ -740,7 +740,7 @@
       root.append(h("button", {
         class: "chip", type: "button", "aria-pressed": filters.unvaulted ? "true" : "false",
         onclick: function () { filters.unvaulted = !filters.unvaulted; buildAll(); render(); }
-      }, "Show \u201cUnvaulted?\u201d"));
+      }, "Show Unvaulted?"));
     }
   }
 
