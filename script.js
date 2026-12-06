@@ -4,7 +4,7 @@
     if (SPRITES.some(function (x) { return x.id === id; })) return "th-" + id;
     return id;
   }
-  var RARITY = { rare: "Rare", epic: "Epic", legendary: "Legendary", mythic: "Mythic", special1: "Special Rare", special2: "Special Epic", special3: "Special Legendary", special4: "Special Mythic", unknown: "Unconfirmed" };
+  var RARITY = { rare: "Rare", epic: "Epic", legendary: "Legendary", mythic: "Mythic", specialL: "Special Legendary", specialM: "Special Mythic", unknown: "Unconfirmed" };
   var VARIANTS = [
     { key: "base", label: "Base" },
     { key: "fortune", label: "Fortune", note: "reveals nearby Chests" },
@@ -112,7 +112,7 @@
   ];
   var DEV_SPRITES = [
     { id: "nox", name: "Nox", rarity: "legendary", v: true, vs: INF_VARIANTS, power: "All cooldown and recharge times are reduced!" },
-    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special3", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." },
+    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "specialL", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." },
     { id: "specks", name: "Specks", rarity: "rare", v: true, vs: INF_VARIANTS, power: "Sprites in your inventory gain a percentage of the Sprite XP you gain." },
     { id: "stitchup", name: "Stitchup", rarity: "rare", v: true, vs: INF_VARIANTS, power: "All healing effects now heal for more!" },
     { id: "fixem", name: "Fixem", rarity: "rare", v: true, vs: INF_VARIANTS, power: "Vehicles you ride have extra health and consume fuel more slowly." },

@@ -206,10 +206,8 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 .card.done { border-color: var(--gold); box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 24%, transparent); }
 .r-rare { --rc: var(--rare); } .r-epic { --rc: var(--epic); } .r-legendary { --rc: var(--legendary); } .r-mythic { --rc: var(--mythic); } .r-unknown { --rc: var(--unknown); } .r-special { --rc: #b98cff; }
 .r-special .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #ff7ac8 0%, #b98cff 24%, #6fd6ff 46%, #7dffb0 68%, #fff27a 88%, #ffc27a 100%); }
-.r-special1 { --rc: var(--rare); } .r-special1 .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #7adcff 0%, #60b8f8 40%, #a0f0c8 100%); }
-.r-special2 { --rc: var(--epic); } .r-special2 .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #c87aff 0%, #9b6fe8 40%, #e8a0ff 100%); }
-.r-special3 { --rc: #b98cff; } .r-special3 .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #ff7ac8 0%, #b98cff 24%, #6fd6ff 46%, #7dffb0 68%, #fff27a 88%, #ffc27a 100%); }
-.r-special4 { --rc: var(--mythic); } .r-special4 .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #ffd700 0%, #ff8c00 30%, #ff4500 60%, #ff7ac8 100%); }
+.r-specialL { --rc: #b98cff; } .r-specialL .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #ff7ac8 0%, #b98cff 24%, #6fd6ff 46%, #7dffb0 68%, #fff27a 88%, #ffc27a 100%); }
+.r-specialM { --rc: var(--mythic); } .r-specialM .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #ffd700 0%, #ff8c00 30%, #ff4500 60%, #ff7ac8 100%); }
 .art {
   position: relative; aspect-ratio: 1.45; border-radius: 16px 16px 0 0;
   border-bottom: 3px solid var(--rc);
