@@ -559,7 +559,7 @@
 
   var previewVar = {}; /* sprite id -> variant key currently previewed on its card */
 
-  function card(s) {
+  function card(s, unv) {
     var rows = rowsOf(s), o = 0, m = 0;
     rows.forEach(function (v) { var st = stat(keyOf(s, v)); if (st >= 1) o++; if (st === 2) m++; });
     var pic = !s.custom && HAS_IMG[s.id];
@@ -607,7 +607,8 @@
       h("div", { class: "body" },
         h("div", { class: "nameline" },
           h("div", { class: "name" }, s.custom ? s.name : s.name + " Sprite"),
-          h("span", { class: "rpill" }, RARITY[s.rarity])),
+          h("span", { class: "rpill" }, RARITY[s.rarity]),
+          unv ? h("span", { class: "upill" }, "Unvaulted") : null),
         h("p", { class: "power", title: s.power }, s.power),
         h("div", { class: "vars" }, rows.map(function (v) {
           var key = keyOf(s, v), cur = stat(key);
@@ -684,7 +685,7 @@
     var extra = state.set === "infinity" && filters.unvaulted ? unvaultedSprites().filter(matches) : [];
     var list = allSprites().filter(matches);
     if (!extra.length && !list.length) { grid.append(h("p", { class: "empty" }, "No Sprites match these filters.")); return; }
-    extra.forEach(function (s) { var c = card(s); c.classList.add("unvaulted"); grid.append(c); });
+    extra.forEach(function (s) { grid.append(card(s, true)); });
     list.forEach(function (s) { grid.append(card(s)); });
   }
 
