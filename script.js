@@ -482,7 +482,7 @@
 
   function seasonKeys() {
     var keys = ["runners", "override", "treasure"];
-    if (window.devUnlockedFlag) keys.push("infinity");
+    keys.push("infinity");
     return keys;
   }
   function buildSeason() {
@@ -680,7 +680,10 @@
   /* Developer view: click "Owned" in the progress bar and enter the password to open it. */
   var DEV_SALT = "5e3168da6bd1f8fb4536994a801ff893";
   var DEV_HASH = "17c1c8a24380303dfe56c54d7e5f055e943b5516066d6d719d810857707017ad";
-  var DEV_SPRITES = []; /* unreleased Sprites go here when they are added */
+  var DEV_SPRITES = [
+    { id: "nox", name: "Nox", rarity: "legendary", v: false, power: "All cooldown and recharge times are reduced!" },
+    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "legendary", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
+  ];
   var devUnlocked = false;
   devUnlocked = false; /* Developer view hides again on every reload */
   window.devUnlockedFlag = devUnlocked;
