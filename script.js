@@ -409,7 +409,7 @@
   var LS_KEY = "sprite-log-v1";
 
   var state = { status: {}, custom: [], set: "treasure" };
-  var filters = { q: "", rarity: "all", view: "all" };
+  var filters = { q: "", rarity: "all", view: "all", unvaulted: false };
   var rev = 0, savedRev = 0, writing = false, again = false, saveTimer = null;
   var docRef = null, hasSnapshot = false;
 
@@ -454,6 +454,13 @@
     });
     var set = SETS[state.set] || SETS.treasure;
     return set.sprites.concat(set === SETS.treasure ? custom : []);
+  }
+  /* "Show Unvaulted?" (Infinite only): these Runners Sprites are listed at the top, with their variants. */
+  var UNVAULTED_IDS = ["ru-water", "ru-ghost", "ru-peely"];
+  function unvaultedSprites() {
+    return UNVAULTED_IDS.map(function (id) {
+      return RUNNERS.find(function (x) { return x.id === id; });
+    }).filter(Boolean);
   }
   function rowsOf(s) { return s.vs || (s.v ? TH_VARIANTS : [TH_VARIANTS[0]]); }
   function keyOf(s, v) { return s.id + ":" + v.key; }
@@ -675,6 +682,7 @@
     var grid = document.getElementById("grid");
     grid.textContent = "";
     var list = allSprites().filter(matches);
+    if (state.set === "infinity" && filters.unvaulted) list = unvaultedSprites().filter(matches).concat(list);
     if (!list.length) { grid.append(h("p", { class: "empty" }, "No Sprites match these filters.")); return; }
     list.forEach(function (s) { grid.append(card(s)); });
   }
@@ -728,6 +736,12 @@
     sel.value = filters.view;
     sel.addEventListener("change", function () { filters.view = sel.value; render(); });
     root.append(sel);
+    if (state.set === "infinity") {
+      root.append(h("button", {
+        class: "chip", type: "button", "aria-pressed": filters.unvaulted ? "true" : "false",
+        onclick: function () { filters.unvaulted = !filters.unvaulted; buildAll(); render(); }
+      }, "Show \u201cUnvaulted?\u201d"));
+    }
   }
 
   function seasonKeys() {
@@ -737,6 +751,7 @@
   }
   function buildSeason() {
     buildLegend();
+    buildAll();
     var cur = SETS[state.set] || SETS.treasure;
     var btn = document.getElementById("seasonBtn");
     btn.textContent = cur.label + " | " + cur.tag + " \u25be";
