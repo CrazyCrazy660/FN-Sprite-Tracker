@@ -665,6 +665,7 @@
       if (snap.metadata.hasPendingWrites || rev !== savedRev || writing) return;
       if (snap.exists) {
         var next = normalize(snap.data());
+        next.set = state.set; /* keep the season chosen on this device */
         if (JSON.stringify(next) !== JSON.stringify(state)) { state = next; buildSeason(); render(); }
         setSync("Saved to your account.");
       } else {
