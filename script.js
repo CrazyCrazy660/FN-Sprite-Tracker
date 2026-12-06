@@ -739,7 +739,7 @@
     if (state.set === "infinity") {
       root.append(h("button", {
         class: "chip", type: "button", "aria-pressed": filters.unvaulted ? "true" : "false",
-        onclick: function () { filters.unvaulted = !filters.unvaulted; buildAll(); render(); }
+        onclick: function () { filters.unvaulted = !filters.unvaulted; buildAll(); buildLegend(); render(); }
       }, "Show Unvaulted?"));
     }
   }
@@ -800,7 +800,7 @@
       : set === "runners"
       ? [["gold", "Gold"], ["gummy", "Gummy"], ["galaxy", "Galaxy"], ["gem", "Gem"], ["holo", "Holofoil"], ["cube", "Cube"], ["quack", "Quack"]].map(function (x) { return { key: x[0], label: x[1], note: VNOTE[x[0]] }; })
       : set === "treasure" ? TH_VARIANTS.slice(1)
-      : set === "infinity" ? [{ key: "infinite", label: "Infinite" }, { key: "unvaulted", label: "Unvaulted" }]
+      : set === "infinity" ? [{ key: "infinite", label: "Infinite" }].concat(filters.unvaulted ? [{ key: "unvaulted", label: "Unvaulted", note: "Gains Sprite XP 10% Faster" }] : [])
       : [];
     items.forEach(function (v) {
       var cls = v.key === "cursed" ? "cursedtxt" : v.key === "fortune" ? "fortunetxt" : v.key === "gold" ? "goldtxt" : "vt vt-" + v.key;
