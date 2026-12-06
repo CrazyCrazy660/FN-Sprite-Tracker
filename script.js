@@ -1,6 +1,6 @@
 (function () {
   function imgName(id) { return SPRITES.some(function (x) { return x.id === id; }) ? "th-" + id : id; }
-  var RARITY = { rare: "Rare", epic: "Epic", legendary: "Legendary", mythic: "Mythic", unknown: "Unconfirmed" };
+  var RARITY = { rare: "Rare", epic: "Epic", legendary: "Legendary", mythic: "Mythic", special: "Special Legendary", unknown: "Unconfirmed" };
   var VARIANTS = [
     { key: "base", label: "Base" },
     { key: "fortune", label: "Fortune", note: "reveals nearby Chests" },
@@ -682,7 +682,7 @@
   var DEV_HASH = "17c1c8a24380303dfe56c54d7e5f055e943b5516066d6d719d810857707017ad";
   var DEV_SPRITES = [
     { id: "nox", name: "Nox", rarity: "legendary", v: false, power: "All cooldown and recharge times are reduced!" },
-    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "legendary", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
+    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
   ];
   var devUnlocked = false;
   devUnlocked = false; /* Developer view hides again on every reload */
