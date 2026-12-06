@@ -26,21 +26,8 @@
     specialL: "Special Legendary", specialM: "Special Mythic",
     unknown: "Unconfirmed"
   };
-  var VARIANTS = [
-    { key: "base", label: "Base" },
-    { key: "fortune", label: "Fortune", note: "reveals nearby Chests" },
-    { key: "cursed", label: "Cursed", note: "better odds at rare variants, but water hurts you" },
-    { key: "gold", label: "Gold", note: "3x elimination XP while equipped" }
-  ];
-  var OV_VARIANTS = [
-    VARIANTS[0],
-    { key: "gold", label: "Gold" },
-    { key: "cheat", label: "Cheat Master" },
-    { key: "loot", label: "Loot Hacker" },
-    { key: "bounty", label: "Bounty Hunter" },
-    { key: "trick", label: "Trick or Treat" }
-  ];
-  var OV_QUACK = OV_VARIANTS.concat([{ key: "quack", label: "Quack" }]);
+
+  /* C7S3 Runners */
   var VKEY = {};
   [{ key: "base", label: "Base" }, { key: "gold", label: "Gold" }, { key: "gummy", label: "Gummy" }, { key: "galaxy", label: "Galaxy" }, { key: "gem", label: "Gem" }, { key: "holo", label: "Holofoil" }, { key: "cube", label: "Cube" }, { key: "quack", label: "Quack" }].forEach(function (x) { VKEY[x.key] = x; });
   var RV_BASE_GOLD_GUMMY_GALAXY_HOLO_CUBE = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.holo, VKEY.cube];
@@ -52,6 +39,32 @@
   var RV_BASE_GOLD_GUMMY_GALAXY_CUBE = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.cube];
   var RV_BASE_GOLD_GUMMY_GALAXY_GEM_HOLO_CUBE_QUACK = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.gem, VKEY.holo, VKEY.cube, VKEY.quack];
   var RV_BASE_GOLD_GUMMY_GALAXY_GEM_HOLO_CUBE = [VKEY.base, VKEY.gold, VKEY.gummy, VKEY.galaxy, VKEY.gem, VKEY.holo, VKEY.cube];
+
+  /* C7S4 Override */
+  var OV_VARIANTS = [
+    { key: "base", label: "Base" },
+    { key: "gold", label: "Gold" },
+    { key: "cheat", label: "Cheat Master" },
+    { key: "loot", label: "Loot Hacker" },
+    { key: "bounty", label: "Bounty Hunter" },
+    { key: "trick", label: "Trick or Treat" }
+  ];
+  var OV_QUACK = OV_VARIANTS.concat([{ key: "quack", label: "Quack" }]);
+
+  /* C7S5 Treasure Hunters */
+  var VARIANTS = [
+    { key: "base", label: "Base" },
+    { key: "fortune", label: "Fortune", note: "reveals nearby Chests" },
+    { key: "cursed", label: "Cursed", note: "better odds at rare variants, but water hurts you" },
+    { key: "gold", label: "Gold", note: "3x elimination XP while equipped" }
+  ];
+
+  /* S1 Infinite */
+  var INFINITE_VARIANTS = [
+    { key: "base", label: "Base" },
+    { key: "infinite", label: "Infinite" }
+  ];
+
   var VNOTE = {
     gold: "Gain 3x bonus XP from eliminations",
     gummy: "Gain 20% more Sprite Dust upon Extraction",
@@ -150,10 +163,6 @@
   ];
 
   /* S1 Infinite */
-  var INFINITE_VARIANTS = [
-    { key: "base", label: "Base" },
-    { key: "infinite", label: "Infinite" }
-  ];
   var INFINITE = [
     { id: "inf-nox", name: "Nox", rarity: "legendary", v: true, vs: INFINITE_VARIANTS, power: "All cooldown and recharge times are reduced!" },
     { id: "inf-nox-out-of-time", name: "Nox (Out of Time)", rarity: "specialL", v: false, power: "All cooldown and recharge times are reduced!" },
