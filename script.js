@@ -1,5 +1,9 @@
 (function () {
-  function imgName(id) { return SPRITES.some(function (x) { return x.id === id; }) ? "th-" + id : id; }
+  function imgName(id) {
+    if (DEV_SPRITES.some(function (x) { return x.id === id; })) return "inf-" + id;
+    if (SPRITES.some(function (x) { return x.id === id; })) return "th-" + id;
+    return id;
+  }
   var RARITY = { rare: "Rare", epic: "Epic", legendary: "Legendary", mythic: "Mythic", special1: "Special Rare", special2: "Special Epic", special3: "Special Legendary", special4: "Special Mythic", unknown: "Unconfirmed" };
   var VARIANTS = [
     { key: "base", label: "Base" },
@@ -102,9 +106,22 @@
     { id: "ru-llama", name: "Lootin' Llama", rarity: "legendary", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_GEM, power: "Opening Ammo Boxes has a chance to grant a weapon upgrade." },
     { id: "ru-peely", name: "Peeky Peely", rarity: "legendary", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO, power: "Emits a ping showing nearby players who have rare Sprites, but also marks your own position on the map." }
   ];
+  var INF_VARIANTS = [
+    { key: "base", label: "Base" },
+    { key: "infinite", label: "Infinite" }
+  ];
   var DEV_SPRITES = [
-    { id: "nox", name: "Nox", rarity: "legendary", v: false, power: "All cooldown and recharge times are reduced!" },
-    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special3", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
+    { id: "nox", name: "Nox", rarity: "legendary", v: true, vs: INF_VARIANTS, power: "All cooldown and recharge times are reduced!" },
+    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special3", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." },
+    { id: "specks", name: "Specks", rarity: "rare", v: true, vs: INF_VARIANTS, power: "Sprites in your inventory gain a percentage of the Sprite XP you gain." },
+    { id: "stitchup", name: "Stitchup", rarity: "rare", v: true, vs: INF_VARIANTS, power: "All healing effects now heal for more!" },
+    { id: "fixem", name: "Fixem", rarity: "rare", v: true, vs: INF_VARIANTS, power: "Vehicles you ride have extra health and consume fuel more slowly." },
+    { id: "burdie", name: "Burdie", rarity: "epic", v: true, vs: INF_VARIANTS, power: "Allies near you get a portion of any healing consumable you use." },
+    { id: "durrry", name: "Durrry", rarity: "epic", v: true, vs: INF_VARIANTS, power: "Chance to find food when looting containers and food grants bonus healing!" },
+    { id: "maddival", name: "Maddival", rarity: "epic", v: true, vs: INF_VARIANTS, power: "When your shield breaks, a shield bubble jr. spawns on top of you!" },
+    { id: "cammo", name: "Cammo", rarity: "legendary", v: true, vs: INF_VARIANTS, power: "Gain ammo with each Level Up!" },
+    { id: "dirk", name: "Dirk", rarity: "legendary", v: true, vs: INF_VARIANTS, power: "Remaining crouched for a few seconds grants cloak for a duration." },
+    { id: "fin", name: "Fin", rarity: "mythic", v: true, vs: INF_VARIANTS, power: "While you're an Infinite and at max level, you can equip 2 Infinite rarity items." }
   ];
   var SETS = {
     runners: { label: "Runners", tag: "C7S3", sprites: RUNNERS },
@@ -578,7 +595,7 @@
       : set === "runners"
       ? [["gold", "Gold"], ["gummy", "Gummy"], ["galaxy", "Galaxy"], ["gem", "Gem"], ["holo", "Holofoil"], ["cube", "Cube"], ["quack", "Quack"]].map(function (x) { return { key: x[0], label: x[1], note: VNOTE[x[0]] }; })
       : set === "treasure" ? VARIANTS.slice(1)
-      : set === "infinity" ? [{ key: "unknown", label: "Unknown" }, { key: "unknown", label: "Unknown" }]
+      : set === "infinity" ? [{ key: "infinite", label: "Infinite" }, { key: "unknown", label: "Unknown" }]
       : [];
     items.forEach(function (v) {
       var cls = v.key === "cursed" ? "cursedtxt" : v.key === "fortune" ? "fortunetxt" : v.key === "gold" ? "goldtxt" : "vt vt-" + v.key;
