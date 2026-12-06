@@ -553,6 +553,16 @@
     bounty: "Chance to find sprites when eliminating opponents. Only gains sprite XP from eliminations, unless sprite has special XP rules.",
     trick: "Chance to find candy when opening containers."
   };
+  /* Text turns black on light backgrounds and white on dark ones. */
+  function contrastText(el) {
+    var m = (getComputedStyle(el).backgroundColor || "").match(/[\d.]+/g);
+    if (!m || m.length < 3) return;
+    function lin(c) { c = c / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    var L = 0.2126 * lin(+m[0]) + 0.7152 * lin(+m[1]) + 0.0722 * lin(+m[2]);
+    var col = L > 0.179 ? "#000" : "#fff";
+    el.style.color = col;
+    Array.prototype.forEach.call(el.querySelectorAll("b, .vdesc"), function (x) { x.style.color = col; });
+  }
   function buildLegend() {
     var legend = document.getElementById("legend");
     legend.textContent = "";
@@ -567,7 +577,9 @@
       : [];
     items.forEach(function (v) {
       var cls = v.key === "cursed" ? "cursedtxt" : v.key === "fortune" ? "fortunetxt" : v.key === "gold" ? "goldtxt" : "vt vt-" + v.key;
-      legend.append(h("span", { class: "vbub vb-" + v.key }, h("b", { class: cls }, v.label), v.note ? h("span", { class: "vdesc" }, v.note) : null));
+      var bub = h("span", { class: "vbub vb-" + v.key }, h("b", { class: cls }, v.label), v.note ? h("span", { class: "vdesc" }, v.note) : null);
+      legend.append(bub);
+      if (v.key === "unknown") contrastText(bub);
     });
   }
 
