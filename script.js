@@ -561,7 +561,12 @@
     var L = 0.2126 * lin(+m[0]) + 0.7152 * lin(+m[1]) + 0.0722 * lin(+m[2]);
     var col = L > 0.179 ? "#000" : "#fff";
     el.style.color = col;
-    Array.prototype.forEach.call(el.querySelectorAll("b, .vdesc"), function (x) { x.style.color = col; });
+    Array.prototype.forEach.call(el.querySelectorAll("b, .vdesc"), function (x) {
+      x.style.color = col;
+      x.style.webkitTextFillColor = col; /* variant labels use a transparent gradient fill */
+      x.style.backgroundImage = "none";
+      x.style.webkitBackgroundClip = "border-box"; x.style.backgroundClip = "border-box";
+    });
   }
   function buildLegend() {
     var legend = document.getElementById("legend");
