@@ -447,7 +447,9 @@
     if (!line) { line = document.createElement("p"); line.id = "dbgline"; line.style.cssText = "margin:4px 0 0;font-size:12px;opacity:.7;width:100%"; box.appendChild(line); }
     line.textContent = "Season: " + state.set + " | " + allSprites().length + " cards shown";
   }
+  var chosenSet = null;
   function render(focus) {
+    if (chosenSet) state.set = chosenSet; /* the season the viewer picked wins */
     renderSummary();
     renderGrid();
     renderRewards();
@@ -504,7 +506,7 @@
       menu.append(h("button", {
         type: "button", role: "menuitemradio", "aria-checked": state.set === k ? "true" : "false",
         onclick: function () {
-          state.set = k; menu.hidden = true; btn.setAttribute("aria-expanded", "false");
+          chosenSet = k; state.set = k; menu.hidden = true; btn.setAttribute("aria-expanded", "false");
           try { buildSeason(); scheduleSave(); render(); }
           catch (err) { setSync("Could not switch season: " + (err && err.message ? err.message : err)); }
         }
