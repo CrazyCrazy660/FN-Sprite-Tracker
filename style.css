@@ -204,7 +204,8 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(165px, calc((100% - 56px) / 8)), 1fr)); gap: 44px 8px; padding-top: 44px; }
 .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; display: flex; flex-direction: column; min-width: 0; }
 .card.done { border-color: var(--gold); box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 24%, transparent); }
-.r-rare { --rc: var(--rare); } .r-epic { --rc: var(--epic); } .r-legendary { --rc: var(--legendary); } .r-mythic { --rc: var(--mythic); } .r-unknown { --rc: var(--unknown); } .r-special { --rc: #c04fff; }
+.r-rare { --rc: var(--rare); } .r-epic { --rc: var(--epic); } .r-legendary { --rc: var(--legendary); } .r-mythic { --rc: var(--mythic); } .r-unknown { --rc: var(--unknown); } .r-special { --rc: #b98cff; }
+.r-special .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #ff7ac8 0%, #b98cff 24%, #6fd6ff 46%, #7dffb0 68%, #fff27a 88%, #ffc27a 100%); }
 .art {
   position: relative; aspect-ratio: 1.45; border-radius: 16px 16px 0 0;
   border-bottom: 3px solid var(--rc);
