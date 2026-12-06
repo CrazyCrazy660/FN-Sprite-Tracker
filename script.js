@@ -102,6 +102,10 @@
     { id: "ru-llama", name: "Lootin' Llama", rarity: "legendary", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_GEM, power: "Opening Ammo Boxes has a chance to grant a weapon upgrade." },
     { id: "ru-peely", name: "Peeky Peely", rarity: "legendary", v: true, vs: RV_BASE_GOLD_GUMMY_GALAXY_HOLO, power: "Emits a ping showing nearby players who have rare Sprites, but also marks your own position on the map." }
   ];
+  var DEV_SPRITES = [
+    { id: "nox", name: "Nox", rarity: "legendary", v: false, power: "All cooldown and recharge times are reduced!" },
+    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
+  ];
   var SETS = {
     runners: { label: "Runners", tag: "C7S3", sprites: RUNNERS },
     override: { label: "Override", tag: "C7S4", sprites: OVERRIDE },
@@ -691,10 +695,6 @@
     });
   }
   connect();
-  var DEV_SPRITES = [
-    { id: "nox", name: "Nox", rarity: "legendary", v: false, power: "All cooldown and recharge times are reduced!" },
-    { id: "nox-out-of-time", name: "Nox (Out of Time)", rarity: "special", v: false, power: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }
-  ];
   (function preloadVariants() {
     var keys = Object.keys(VIMG);
     var i = 0;
