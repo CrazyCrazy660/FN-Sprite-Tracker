@@ -165,7 +165,7 @@
   /* S1 Infinite */
   var INFINITE = [
     { id: "inf-nox", name: "Nox", rarity: "legendary", v: true, vs: INF_VARIANTS, power: "All cooldown and recharge times are reduced!" },
-    { id: "inf-nox-out-of-time", name: "Nox (Out of Time)", rarity: "specialL", v: false, power: "All cooldown and recharge times are reduced!" },
+    { id: "inf-nox-time", name: "Nox (Out of Time)", rarity: "specialL", v: false, power: "All cooldown and recharge times are reduced!" },
     { id: "inf-specks", name: "Specks", rarity: "rare", v: true, vs: INF_VARIANTS, power: "Sprites in your inventory gain a percentage of the Sprite XP you gain." },
     { id: "inf-stitchup", name: "Stitchup", rarity: "rare", v: true, vs: INF_VARIANTS, power: "All healing effects now heal for more!" },
     { id: "inf-fixem", name: "Fixem", rarity: "rare", v: true, vs: INF_VARIANTS, power: "Vehicles you ride have extra health and consume fuel more slowly." },
@@ -350,7 +350,8 @@
     "fixem": "inf-fixem",
     "maddival": "inf-maddival",
     "nox": "inf-nox",
-    "nox-out-of-time": "inf-nox-out-of-time",
+    "nox-out-of-time": "inf-nox-time",
+    "inf-nox-out-of-time": "inf-nox-time",
     "specks": "inf-specks",
     "stitchup": "inf-stitchup",
     "barry": "th-barry",
