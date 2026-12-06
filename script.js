@@ -681,9 +681,10 @@
   function renderGrid() {
     var grid = document.getElementById("grid");
     grid.textContent = "";
+    var extra = state.set === "infinity" && filters.unvaulted ? unvaultedSprites().filter(matches) : [];
     var list = allSprites().filter(matches);
-    if (state.set === "infinity" && filters.unvaulted) list = unvaultedSprites().filter(matches).concat(list);
-    if (!list.length) { grid.append(h("p", { class: "empty" }, "No Sprites match these filters.")); return; }
+    if (!extra.length && !list.length) { grid.append(h("p", { class: "empty" }, "No Sprites match these filters.")); return; }
+    extra.forEach(function (s) { var c = card(s); c.classList.add("unvaulted"); grid.append(c); });
     list.forEach(function (s) { grid.append(card(s)); });
   }
 
