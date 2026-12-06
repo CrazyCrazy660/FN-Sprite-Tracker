@@ -5,7 +5,7 @@
  *   1. Rarities and variants
  *   2. Sprites, in release order: Runners (C7S3), Override (C7S4),
  *      Treasure Hunters (C7S5), Infinite (S1)
- *   3. Seasons and mastery rewards
+ *   3. Seasons
  *   4. Art files in img/
  *   5. The app: state, saving, rendering, toolbar, cloud sync
  *
@@ -168,68 +168,13 @@
     { id: "inf-fin", name: "Fin", rarity: "mythic", v: true, vs: INFINITE_VARIANTS, power: "While you're an Infinite and at max level, you can equip 2 Infinite rarity items." }
   ];
 
-  /* ---------- 3. Seasons and mastery rewards ---------- */
+  /* ---------- 3. Seasons ---------- */
 
   var SETS = {
     runners: { label: "Runners", tag: "C7S3", sprites: RUNNERS },
     override: { label: "Override", tag: "C7S4", sprites: OVERRIDE },
     treasure: { label: "Treasure Hunters", tag: "C7S5", sprites: TREASURE },
     infinity: { label: "Infinite", tag: "\u221eS1", get sprites() { return INFINITE; } }
-  };
-  var REWARDS_BY_SET = {
-    treasure: [
-      [1, "3x Golden Firework"], [2, "5,000 Sprite Dust"], [3, "40,000 XP"], [4, "3x Portable Extractor"],
-      [5, "5,000 Sprite Dust"], [6, "5x Extraction Accelerator"], [7, "Sprite Mastery Strongbox (Back Bling)"],
-      [8, "3x Portable Extractor"], [9, "5,000 Sprite Dust"], [10, "2x Sprite Locator"], [11, "40,000 XP"],
-      [12, "1x Lucky Locator"], [13, "3x Golden Firework"], [14, "5,000 Sprite Dust"], [15, "2x Sprite Locator"],
-      [16, "40,000 XP"], [18, "Silver Strongbox style"], [20, "80,000 XP"], [25, "20,000 Sprite Dust"],
-      [30, "1x Lucky Locator"], [35, "Scorchin' Sprite Mastery Strongbox style"], [40, "Navigator's Nosedive Umbrella"]
-    ],
-    override: [
-      [1, "40,000 Season XP"], [2, "3x Cheat Code Locator"], [3, "5,000 Sprite Dust"], [4, "4x Spicy Taco"], [5, "40,000 Season XP"], [6, "5,000 Sprite Dust"], [7, "2x Portable Extractor"], [8, "3x Extraction Accelerator"], [9, "40,000 Season XP"], [10, "3x Cheat Code Locator"], [11, "5,000 Sprite Dust"], [12, "2x Portable Extractor"], [13, "40,000 Season XP"], [14, "2x Llama Supply Drop"], [15, "5,000 Sprite Dust"], [16, "3x Cheat Code Locator"], [17, "40,000 Season XP"], [18, "5x Spicy Taco"], [19, "3x Extraction Accelerator"], [20, "40,000 Season XP"], [21, "1x Lucky Locator"], [22, "3x Extraction Accelerator"], [23, "40,000 Season XP"], [24, "2x Portable Extractor"], [25, "2x Llama Supply Drop"], [26, "5,000 Sprite Dust"], [27, "40,000 Season XP"], [28, "Pixel Polli Skin"]
-    ],
-    runners: [
-      [1, "Extraction Frame Back Bling"],
-      [2, "4x Portable Extractor"],
-      [3, "7,500 Sprite Dust"],
-      [4, "40,000 Season XP"],
-      [5, "7,500 Sprite Dust"],
-      [6, "4x Portable Extractor"],
-      [7, "Extraction Frame (Stealth) Back Bling"],
-      [8, "2x Portable Extractor"],
-      [9, "40,000 Season XP"],
-      [10, "The Guardian's Friend Frame Back Bling"],
-      [11, "10,000 Sprite Dust"],
-      [12, "Sloane's Extraction Frame Back Bling"],
-      [13, "40,000 Season XP"],
-      [14, "Cluster's Ex-quack-tion Frame Back Bling"],
-      [15, "3x Extraction Site Booster"],
-      [16, "The Voidblade's Extraction Frame Back Bling"],
-      [17, "3x Sprite Locator"],
-      [18, "1,000 Season XP"],
-      [19, "Dylan's Extraction Frame Back Bling"],
-      [20, "3x Extraction Site Booster"],
-      [21, "Air Sprite Shade Glider"],
-      [22, "Wolfe's Extraction Frame Back Bling"],
-      [23, "Unknown (currently glitched)"],
-      [24, "John Wick's Extraction Frame Back Bling"],
-      [25, "3x Sprite Locator"],
-      [26, "40,000 Season XP"],
-      [28, "PJ's Extraction Frame Back Bling"],
-      [30, "Water Sprite Shade Glider"],
-      [35, "Quack Water Sprite"],
-      [40, "Quack Earth Sprite"],
-      [45, "Quack Fire Sprite"],
-      [50, "1x Lucky Locator"],
-      [55, "Quack Zero Point Sprite"],
-      [60, "Fire Sprite Shade Glider"],
-      [70, "Sprite Party Emote"]
-    ]
-  };
-  var REWARD_NOTES = {
-    treasure: "",
-    override: "",
-    runners: "Reward 23 is currently glitched in game, so its item is unknown."
   };
 
   /* ---------- 4. Art files (img/) ---------- */
@@ -715,7 +660,6 @@
     dbgErr = "";
     try { renderSummary(); } catch (e) { dbgErr = "summary: " + e.message; }
     try { renderGrid(); } catch (e) { dbgErr = "grid: " + e.message; }
-    try { renderRewards(); } catch (e) { dbgErr = dbgErr || ("rewards: " + e.message); }
     showDbg();
     if (focus) {
       var b = document.querySelector('button[data-key="' + focus.key + '"]');
@@ -832,89 +776,6 @@
     });
   }
 
-  function masteredIn(setKey) {
-    var set = SETS[setKey] || SETS.treasure, n = 0;
-    set.sprites.forEach(function (sp) {
-      rowsOf(sp).forEach(function (v) { if (stat(keyOf(sp, v)) === 2) n++; });
-    });
-    return n;
-  }
-
-  function rwIcon(text) {
-    var k = /Llama Supply Drop/i.test(text) ? "llama" : /Cheat Code Locator/i.test(text) ? "cheat" : /Spicy Taco/i.test(text) ? "taco" : /Golden Firework/i.test(text) ? "firework" : /Accelerator/i.test(text) ? "accel" : /Scorchin/i.test(text) ? "scorch" : /Silver Strongbox/i.test(text) ? "silver" : /Strongbox/i.test(text) ? "strongbox" : /Lucky Locator/i.test(text) ? "lucky" : /Sprite Locator/i.test(text) ? "spritelocator" : /Umbrella/i.test(text) ? "umbrella" : /Stealth/i.test(text) ? "stealth" : /Extraction Frame|Ex-quack-tion Frame|Frame Back Bling/i.test(text) ? "frame" : /Portable Extractor/i.test(text) ? "extractor" : /Sprite Dust/i.test(text) ? "dust" : /\bXP\b/.test(text) ? "xp" : null;
-    return k ? h("img", { class: "ic", src: "img/rw-" + k + ".webp", alt: "", width: 64, height: 64 }) : h("span", { class: "ic" });
-  }
-
-  var rwSet = null;
-  function renderRewards() {
-    var view = document.getElementById("rewardsView");
-    if (!view || view.hidden) return;
-    var key = rwSet || state.set || "treasure";
-    var set = SETS[key] || SETS.treasure;
-    var list = REWARDS_BY_SET[key] || [];
-    var tm = masteredIn(key);
-    document.getElementById("rwSeasonBtn").textContent = set.label + " | " + set.tag + " \u25be";
-    var menu = document.getElementById("rwSeasonMenu");
-    menu.textContent = "";
-    seasonKeys().forEach(function (k) {
-      menu.append(h("button", {
-        type: "button", role: "menuitemradio", "aria-checked": key === k ? "true" : "false",
-        onclick: function () { rwSet = k; menu.hidden = true; document.getElementById("rwSeasonBtn").setAttribute("aria-expanded", "false"); renderRewards(); }
-      }, h("span", null, SETS[k].label), h("span", { class: "tag" }, SETS[k].tag)));
-    });
-    document.getElementById("rwSub").textContent = "Rewards for mastering Sprites in " + set.label + " (" + set.tag + ").";
-    var unlocked = list.filter(function (r) { return r[0] <= tm; }).length;
-    var sum = document.getElementById("rwSummary");
-    sum.textContent = "";
-    var pct = list.length ? Math.round(unlocked / list.length * 100) : 0;
-    var bar = h("div", { class: "bar mas" }, h("i"));
-    bar.firstChild.style.width = pct + "%";
-    sum.append(
-      h("div", { class: "meter" },
-        h("div", { class: "top" }, h("span", { class: "lab" }, "Mastered in this season"), h("span", { class: "num" }, String(tm))), h("div", { style: "height:8px" })),
-      h("div", { class: "meter" },
-        h("div", { class: "top" }, h("span", { class: "lab" }, "Rewards unlocked"), h("span", { class: "num" }, String(unlocked), h("small", null, " / " + list.length))),
-        bar));
-    var ol = document.getElementById("rwList");
-    ol.textContent = "";
-    var nextDone = false;
-    list.forEach(function (r) {
-      var got = r[0] <= tm, nxt = !got && !nextDone;
-      if (nxt) nextDone = true;
-      ol.append(h("li", { class: "rw" + (got ? " got" : "") + (nxt ? " nxt" : "") },
-        h("span", { class: "n" }, String(r[0])),
-        rwIcon(r[1]),
-        h("span", { class: "t" }, r[1], h("small", null, r[0] + (r[0] === 1 ? " Sprite" : " Sprites") + " mastered")),
-        h("span", { class: "s" }, got ? "\u2713 Unlocked" : nxt ? "Next" : "Locked")));
-    });
-    document.getElementById("rwNote").textContent = REWARD_NOTES[key] || "";
-  }
-
-  function route() {
-    var onRewards = (location.hash || "").replace("#", "") === "rewards";
-    document.getElementById("mainView").hidden = onRewards;
-    document.getElementById("rewardsView").hidden = !onRewards;
-    if (onRewards) { rwSet = rwSet || state.set; renderRewards(); }
-    try { window.scrollTo(0, 0); } catch (e) {}
-  }
-  window.addEventListener("hashchange", route);
-  document.addEventListener("click", function (e) {
-    var menu = document.getElementById("rwSeasonMenu");
-    if (menu && !menu.hidden && !document.getElementById("rwSeason").contains(e.target)) {
-      menu.hidden = true; document.getElementById("rwSeasonBtn").setAttribute("aria-expanded", "false");
-    }
-  });
-  document.addEventListener("keydown", function (e) {
-    var menu = document.getElementById("rwSeasonMenu");
-    if (e.key === "Escape" && menu && !menu.hidden) { menu.hidden = true; document.getElementById("rwSeasonBtn").setAttribute("aria-expanded", "false"); }
-  });
-  document.getElementById("rwSeasonBtn").addEventListener("click", function (e) {
-    var menu = document.getElementById("rwSeasonMenu");
-    menu.hidden = !menu.hidden;
-    e.currentTarget.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
-    e.stopPropagation();
-  });
-
   /* ---------- boot ---------- */
   buildAll();
   var localHad = false;
@@ -924,7 +785,6 @@
   } catch (e) {}
   buildSeason();
   render();
-  route();
   setSync("Loading your saved progress…");
 
   async function connect() {
