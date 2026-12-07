@@ -260,7 +260,7 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 .vp:not([data-s="0"]) .vlab { transform: skewX(10deg); }
 .vp[data-v="base"]:not([data-s="0"]) { --vbg: #ffffff; --vb: rgba(255,255,255,.9); }
 .bulk { display: flex; flex-wrap: nowrap; gap: 4px; margin-top: auto; padding-top: 4px; }
-.bulk button { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: clip; background: transparent; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: .72rem; font-weight: 700; padding: 5px 4px; }
+.bulk button { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: clip; background: transparent; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .72rem; font-weight: 700; padding: 5px 4px; }
 .bulk button:hover { color: var(--fg); border-color: var(--muted); }
 .ownmark { position: absolute; right: 10px; bottom: 8px; z-index: 2; color: #fff; font-weight: 900; font-size: 1.7rem; line-height: 1; pointer-events: none; text-shadow: 0 0 4px #22c55e, 0 0 10px #22c55e, 0 0 18px rgba(34, 197, 94, .85); }
 .vp[data-s="2"] { box-shadow: 0 0 0 1px var(--card), 0 0 0 3px var(--gold); }
@@ -303,7 +303,7 @@ a.chip { text-decoration: none; color: var(--fg); display: inline-flex; align-it
 a.chip:hover { border-color: var(--muted); }
 
 .bulkbar { display: flex; flex-wrap: wrap; gap: 8px; }
-.bulkbar button { flex: 0 1 auto; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; color: var(--fg); font-weight: 700; font-size: .85rem; padding: 7px 14px; }
+.bulkbar button { flex: 0 1 auto; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; color: var(--fg); font-weight: 700; font-size: .85rem; padding: 7px 14px; }
 .bulkbar button:hover { border-color: var(--muted); }
 .bulkbar button.armed { border-color: #e5484d; color: #e5484d; }
 @media (max-width: 580px) { .bulkbar button { flex: 1 1 0; padding: 7px 6px; font-size: .78rem; white-space: nowrap; } }
