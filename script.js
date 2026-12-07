@@ -530,10 +530,7 @@
   var DEV_SALT = "5e3168da6bd1f8fb4536994a801ff893";
   var DEV_HASH = "17c1c8a24380303dfe56c54d7e5f055e943b5516066d6d719d810857707017ad";
   var devUnlocked = false; /* the panel hides again on every reload */
-  var DEV_TOGGLES = [
-    { label: "Show Unvaulted? (Infinite)", get: function () { return filters.unvaulted; },
-      set: function (on) { filters.unvaulted = on; buildAll(); buildLegend(); render(); } }
-  ];
+  var DEV_TOGGLES = [];
   function renderDev() {
     var old = document.getElementById("devView");
     if (old) old.remove();
