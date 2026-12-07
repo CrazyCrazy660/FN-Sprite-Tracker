@@ -530,7 +530,11 @@
   var DEV_SALT = "5e3168da6bd1f8fb4536994a801ff893";
   var DEV_HASH = "17c1c8a24380303dfe56c54d7e5f055e943b5516066d6d719d810857707017ad";
   var devUnlocked = false; /* the panel hides again on every reload */
-  var DEV_TOGGLES = [];
+  var devFlags = { showIds: false }; /* Dev Panel switches; they reset on reload */
+  var DEV_TOGGLES = [
+    { label: "Show Sprite id", get: function () { return devFlags.showIds; },
+      set: function (on) { devFlags.showIds = on; render(); } }
+  ];
   function renderDev() {
     var old = document.getElementById("devView");
     if (old) old.remove();
@@ -668,6 +672,7 @@
         topCrown(m === rows.length),
         o === rows.length ? h("span", { class: "ownmark", "aria-hidden": "true" }, "\u2713") : null),
       h("div", { class: "body" },
+        devFlags.showIds ? h("code", { class: "spid" }, s.id) : null,
         h("div", { class: "nameline" },
           h("div", { class: "name" }, s.custom ? s.name : s.name + " Sprite"),
           h("span", { class: "rpill" }, RARITY[s.rarity]),

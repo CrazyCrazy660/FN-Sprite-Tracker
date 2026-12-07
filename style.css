@@ -609,3 +609,4 @@ a.chip:hover { border-color: var(--muted); }
 .devtoggles .devpill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; background: var(--surface); font-weight: 700; font-size: .88rem; cursor: pointer; }
 .devtoggles .devpill input { margin: 0; }
 .devtoggles .devpill:has(input:checked) { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.spid { font-size: .72rem; font-weight: 700; color: var(--muted); word-break: break-all; }
