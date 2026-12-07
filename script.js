@@ -564,7 +564,6 @@
     rows.forEach(function (v) { var st = stat(keyOf(s, v)); if (st >= 1) o++; if (st === 2) m++; });
     var pic = !s.custom && HAS_IMG[s.id];
     var src = baseArtSrc(s.id);
-    var badge = m === rows.length ? null : o === rows.length ? "\u2713 Complete" : null;
     var maskCss = "-webkit-mask-image:url(" + src + ");mask-image:url(" + src + ")";
     var pv = previewVar[s.id] && previewVar[s.id] !== "base" ? previewVar[s.id] : null;
     var sprEl = null, tagEl = null, imgEl = null, tintEl = null, shineEl = null;
@@ -603,8 +602,7 @@
         pic ? sprEl : h("div", { class: "mono", "aria-hidden": "true" }, initials(s.name)),
         pic ? tagEl : null,
         topCrown(m === rows.length),
-        o === rows.length ? h("span", { class: "ownmark", "aria-hidden": "true" }, "\u2713") : null,
-        badge ? h("span", { class: "badge " + (m === rows.length ? "mastered" : "complete") }, badge) : null),
+        o === rows.length ? h("span", { class: "ownmark", "aria-hidden": "true" }, "\u2713") : null),
       h("div", { class: "body" },
         h("div", { class: "nameline" },
           h("div", { class: "name" }, s.custom ? s.name : s.name + " Sprite"),
