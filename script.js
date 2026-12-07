@@ -671,7 +671,7 @@
         pic ? tagEl : null,
         topCrown(m === rows.length),
         devFlags.showIds ? h("code", { class: "spid spid-art" }, s.id) : null,
-        o === rows.length ? h("span", { class: "ownmark", "aria-hidden": "true" }, "\u2713") : null),
+        o === rows.length && m < rows.length ? h("span", { class: "ownmark", "aria-hidden": "true" }, "\u2713") : null),
       h("div", { class: "body" },
         h("div", { class: "nameline" },
           h("div", { class: "name" }, s.custom ? s.name : s.name + " Sprite"),
