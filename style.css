@@ -210,7 +210,7 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 @keyframes holo-left { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
 @media (prefers-reduced-motion: reduce) { .r-specialL .rpill, .r-specialL .art::after { animation: none; } }
 .r-specialL .art { border-bottom-color: transparent; }
-.r-specialL .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: linear-gradient(90deg, #ff7ac8 0%, #ff7ac8 12%, #b98cff 20%, #6fd6ff 26%, #7dffb0 32%, #7dffb0 38%, #fff27a 42%, #fff27a 45%, #ffc27a 47%, #ffc27a 53%, #fff27a 55%, #fff27a 58%, #7dffb0 62%, #7dffb0 68%, #6fd6ff 74%, #b98cff 80%, #ff7ac8 88%, #ff7ac8 100%) 0% 50% / 200% 100% repeat-x; animation: holo-left 4s linear infinite; pointer-events: none; }
+.r-specialL .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background: linear-gradient(90deg, #ff7ac8 0%, #b98cff 12.5%, #6fd6ff 25%, #7dffb0 37.5%, #fff27a 50%, #7dffb0 62.5%, #6fd6ff 75%, #b98cff 87.5%, #ff7ac8 100%) 0% 50% / 200% 100% repeat-x; animation: holo-left 4s linear infinite; pointer-events: none; }
 .r-specialM { --rc: var(--mythic); } .r-specialM .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #ffd700 0%, #ff8c00 30%, #ff4500 60%, #ff7ac8 100%); }
 .art {
   position: relative; aspect-ratio: 1.45; border-radius: 16px 16px 0 0;
