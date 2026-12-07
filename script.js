@@ -541,9 +541,9 @@
     if (!devUnlocked) return;
     var list = h("ul", { class: "devtoggles" });
     DEV_TOGGLES.forEach(function (t) {
-      var box = h("input", { type: "checkbox", onchange: function () { t.set(box.checked); renderDev(); } });
-      box.checked = !!t.get();
-      list.append(h("li", null, h("label", { class: "devpill" }, box, " " + t.label)));
+      var on = !!t.get();
+      list.append(h("li", null, h("button", { type: "button", class: "devpill", "aria-pressed": on ? "true" : "false",
+        onclick: function () { t.set(!on); renderDev(); } }, t.label)));
     });
     var panel = h("section", { id: "devView", class: "devview", "aria-label": "Dev Panel" },
       h("h2", null, "Dev Panel"), list);
