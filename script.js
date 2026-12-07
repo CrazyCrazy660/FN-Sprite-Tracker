@@ -669,7 +669,7 @@
         pic ? sprEl : h("div", { class: "mono", "aria-hidden": "true" }, initials(s.name)),
         pic ? tagEl : null,
         topCrown(m === rows.length),
-        o === rows.length ? h("span", { class: "ownmark", "aria-hidden": "true" }, "\u2713") : null),
+        null),
       h("div", { class: "body" },
         h("div", { class: "nameline" },
           h("div", { class: "name" }, s.custom ? s.name : s.name + " Sprite"),
