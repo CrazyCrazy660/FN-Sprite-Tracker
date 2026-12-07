@@ -158,8 +158,8 @@
     { id: "th-plundarrgh", name: "Plundarrgh", rarity: "mythic", v: true, power: "Opening a Chest boosts Pickaxe and movement speed." },
     { id: "th-miku", name: "Mini Miku", rarity: "mythic", v: true, power: "Friendship Bubble when you emote with others." },
     { id: "th-snail", name: "Transponder Snail", rarity: "legendary", v: false, power: "Extra resources on pickup, shared with teammates." },
-    { id: "th-dreams", name: "Sweet Dreams", rarity: "mythic", v: false, power: "Random item each level, Mythic loot at max level." },
-    { id: "th-zee", name: "Zee", rarity: "mythic", v: false, power: "Regenerates Zero Point dash charges." }
+    { id: "th-dreams", name: "Sweet Dreams", rarity: "specialM", v: false, power: "Random item each level, Mythic loot at max level." },
+    { id: "th-zee", name: "Zee", rarity: "specialM", v: false, power: "Regenerates Zero Point dash charges." }
   ];
 
   /* S1 Infinite */
