@@ -564,7 +564,7 @@
     var form = h("form", { id: "devForm", class: "devview", style: "margin:12px 0;" },
       h("label", { style: "margin-right:8px;font-weight:700;" }, "Developer password"),
       input,
-      h("button", { type: "submit", style: "margin-left:8px;font:inherit;padding:6px 12px;border-radius:8px;cursor:pointer;" }, "Unlock"),
+      h("button", { type: "submit", style: "margin-left:8px;font:inherit;padding:6px 14px;border-radius:99px;border:1px solid #9aa;cursor:pointer;" }, "Unlock"),
       msg);
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
