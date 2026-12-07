@@ -525,6 +525,73 @@
   }
 
   /* ---------- rendering ---------- */
+  /* Dev Panel: click "Owned" in the progress bar and enter the password to open it.
+     The panel holds toggles for development. It never lists hidden seasons. */
+  var DEV_SALT = "5e3168da6bd1f8fb4536994a801ff893";
+  var DEV_HASH = "17c1c8a24380303dfe56c54d7e5f055e943b5516066d6d719d810857707017ad";
+  var devUnlocked = false; /* the panel hides again on every reload */
+  var DEV_TOGGLES = [
+    { label: "Show Unvaulted? (Infinite)", get: function () { return filters.unvaulted; },
+      set: function (on) { filters.unvaulted = on; buildAll(); buildLegend(); render(); } }
+  ];
+  function renderDev() {
+    var old = document.getElementById("devView");
+    if (old) old.remove();
+    if (!devUnlocked) return;
+    var list = h("ul", { class: "devtoggles" });
+    DEV_TOGGLES.forEach(function (t) {
+      var box = h("input", { type: "checkbox", onchange: function () { t.set(box.checked); renderDev(); } });
+      box.checked = !!t.get();
+      list.append(h("li", null, h("label", null, box, " " + t.label)));
+    });
+    var panel = h("section", { id: "devView", class: "devview", "aria-label": "Dev Panel" },
+      h("h2", null, "Dev Panel"), list);
+    var grid = document.getElementById("grid");
+    grid.parentNode.insertBefore(panel, grid);
+  }
+  function hexToBytes(hex) { var out = new Uint8Array(hex.length / 2); for (var i = 0; i < out.length; i++) out[i] = parseInt(hex.substr(i * 2, 2), 16); return out; }
+  function bytesToHex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+  function checkDevPassword(pw) {
+    if (!window.crypto || !crypto.subtle) return Promise.resolve(false);
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]).then(function (key) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", salt: hexToBytes(DEV_SALT), iterations: 200000, hash: "SHA-256" }, key, 256);
+    }).then(function (bits) { return bytesToHex(bits) === DEV_HASH; }, function () { return false; });
+  }
+  function showDevForm() {
+    if (devUnlocked || document.getElementById("devForm")) return;
+    var input = h("input", { type: "password", autocomplete: "off", "aria-label": "Developer password", style: "font:inherit;padding:6px 8px;border-radius:8px;border:1px solid #9aa;" });
+    var msg = h("span", { class: "sub", style: "margin-left:8px;color:#b00020;" });
+    var form = h("form", { id: "devForm", class: "devview", style: "margin:12px 0;" },
+      h("label", { style: "margin-right:8px;font-weight:700;" }, "Developer password"),
+      input,
+      h("button", { type: "submit", style: "margin-left:8px;font:inherit;padding:6px 12px;border-radius:8px;cursor:pointer;" }, "Unlock"),
+      msg);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      checkDevPassword(input.value).then(function (ok) {
+        if (ok) {
+          devUnlocked = true;
+          /* unlock lasts until reload */
+          form.remove();
+          renderDev();
+        } else {
+          msg.textContent = "Wrong password.";
+          input.select();
+        }
+      });
+    });
+    var grid = document.getElementById("grid");
+    grid.parentNode.insertBefore(form, grid);
+    input.focus();
+  }
+  var summaryEl = document.getElementById("summary");
+  summaryEl.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !/^Owned/.test((t.textContent || "").trim())) return;
+    showDevForm();
+  });
+  renderDev();
+
   function renderSummary() {
     var c = counts();
     var root = document.getElementById("summary");
