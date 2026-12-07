@@ -542,7 +542,7 @@
     DEV_TOGGLES.forEach(function (t) {
       var box = h("input", { type: "checkbox", onchange: function () { t.set(box.checked); renderDev(); } });
       box.checked = !!t.get();
-      list.append(h("li", null, h("label", null, box, " " + t.label)));
+      list.append(h("li", null, h("label", { class: "devpill" }, box, " " + t.label)));
     });
     var panel = h("section", { id: "devView", class: "devview", "aria-label": "Dev Panel" },
       h("h2", null, "Dev Panel"), list);
