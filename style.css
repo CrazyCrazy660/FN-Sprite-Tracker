@@ -206,11 +206,11 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 .card.done { border-color: var(--gold); box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 24%, transparent); }
 .r-rare { --rc: var(--rare); } .r-epic { --rc: var(--epic); } .r-legendary { --rc: var(--legendary); } .r-mythic { --rc: var(--mythic); } .r-unknown { --rc: var(--unknown); } .r-special { --rc: #b98cff; }
 .r-special .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #ff7ac8 0%, #b98cff 24%, #6fd6ff 46%, #7dffb0 68%, #fff27a 88%, #ffc27a 100%); }
-.r-specialL { --rc: #b98cff; } .r-specialL .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #ff7ac8 0%, #b98cff 12%, #6fd6ff 23%, #7dffb0 34%, #fff27a 44%, #ffc27a 50%, #ff7ac8 50%, #b98cff 62%, #6fd6ff 73%, #7dffb0 84%, #fff27a 94%, #ffc27a 100%) 0% 50% / 200% 100% repeat-x; animation: holo-left 3s linear infinite; }
+.r-specialL { --rc: #b98cff; } .r-specialL .rpill { color: #07060b; border-color: transparent; background: linear-gradient(90deg, #ff7ac8 0%, #b98cff 12%, #6fd6ff 23%, #7dffb0 34%, #fff27a 44%, #ffc27a 50%, #fff27a 56%, #7dffb0 66%, #6fd6ff 77%, #b98cff 88%, #ff7ac8 100%) 0% 50% / 200% 100% repeat-x; animation: holo-left 3s linear infinite; }
 @keyframes holo-left { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .r-specialL .rpill, .r-specialL .art::after { animation: none; } }
 .r-specialL .art { border-bottom-color: transparent; }
-.r-specialL .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: linear-gradient(105deg, #ff7ac8 0%, #b98cff 12%, #6fd6ff 23%, #7dffb0 34%, #fff27a 44%, #ffc27a 50%, #ff7ac8 50%, #b98cff 62%, #6fd6ff 73%, #7dffb0 84%, #fff27a 94%, #ffc27a 100%) 0% 50% / 200% 100% repeat-x; animation: holo-left 3s linear infinite; pointer-events: none; }
+.r-specialL .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px; background: linear-gradient(90deg, #ff7ac8 0%, #b98cff 12%, #6fd6ff 23%, #7dffb0 34%, #fff27a 44%, #ffc27a 50%, #fff27a 56%, #7dffb0 66%, #6fd6ff 77%, #b98cff 88%, #ff7ac8 100%) 0% 50% / 200% 100% repeat-x; animation: holo-left 3s linear infinite; pointer-events: none; }
 .r-specialM { --rc: var(--mythic); } .r-specialM .rpill { color: #07060b; border-color: transparent; background: linear-gradient(105deg, #ffd700 0%, #ff8c00 30%, #ff4500 60%, #ff7ac8 100%); }
 .art {
   position: relative; aspect-ratio: 1.45; border-radius: 16px 16px 0 0;
