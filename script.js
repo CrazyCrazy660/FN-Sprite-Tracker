@@ -623,7 +623,7 @@
         })),
         h("div", { class: "bulk" },
           h("button", { type: "button", onclick: function () { bulkSet(s, 0); }, "aria-label": "Mark every variant of " + s.name + " as missing" }, "Missing"),
-          h("button", { type: "button", onclick: function () { bulkSet(s, 1); }, "aria-label": "Mark every variant of " + s.name + " as owned" }, "Owned"),
+          h("button", { type: "button", onclick: function () { bulkSet(s, 1); }, "aria-label": "Mark every variant of " + s.name + " as owned" }, h("span", { class: "ownchk", "aria-hidden": "true" }, "\u2713")),
           h("button", { type: "button", onclick: function () { bulkSet(s, 2); }, "aria-label": "Mark every variant of " + s.name + " as mastered" }, "Master")),
         h("div", { class: "foot" },
           h("span", null, o + "/" + rows.length + " owned \u00b7 " + m + " mastered"),
