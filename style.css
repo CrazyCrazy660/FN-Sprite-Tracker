@@ -610,4 +610,4 @@ a.chip:hover { border-color: var(--muted); }
 .devtoggles .devpill input { margin: 0; }
 .devtoggles .devpill:has(input:checked) { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .spid { font-size: .72rem; font-weight: 700; color: var(--muted); word-break: break-all; }
-.spid-art { position: absolute; left: 8px; top: 8px; z-index: 2; max-width: calc(100% - 16px); background: rgba(0, 0, 0, .55); color: #fff; padding: 2px 6px; border-radius: 6px; pointer-events: none; }
+.spid-art { position: absolute; left: 8px; bottom: 8px; z-index: 2; max-width: calc(100% - 16px); background: rgba(0, 0, 0, .55); color: #fff; padding: 2px 6px; border-radius: 6px; pointer-events: none; }
