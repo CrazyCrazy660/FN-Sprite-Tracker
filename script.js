@@ -758,10 +758,29 @@
   }
 
   var chosenSet = null;
+  /* Keep the card under the mouse in its hovered pose across re-renders (the grid is rebuilt on every change). */
+  var lastMouse = null;
+  function setHovered(x, y) {
+    var prev = document.querySelectorAll(".card.hov");
+    for (var i = 0; i < prev.length; i++) prev[i].classList.remove("hov");
+    var el = document.elementFromPoint(x, y);
+    var card = el && el.closest ? el.closest(".card") : null;
+    if (card) card.classList.add("hov");
+  }
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    lastMouse = { x: e.clientX, y: e.clientY };
+    setHovered(e.clientX, e.clientY);
+  }, { passive: true });
+  function restoreHover() {
+    if (lastMouse) setHovered(lastMouse.x, lastMouse.y);
+  }
+
   function render(focus) {
     if (chosenSet) state.set = chosenSet; /* the season the viewer picked wins */
     renderSummary();
     renderGrid();
+    restoreHover();
     if (focus) {
       var b = document.querySelector('button[data-key="' + focus.key + '"]');
       if (b) b.focus();

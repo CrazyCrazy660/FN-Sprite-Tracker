@@ -275,9 +275,13 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 .crown.topcrown.on { opacity: 1; }
 @media (hover: hover) {
   .card:hover { z-index: 6; border-color: var(--rc); }
+  .card.hov { z-index: 6; border-color: var(--rc); }
   .card:hover .art .spr { transform: translateY(-16px); }
+  .card.hov .art .spr { transform: translateY(-16px); }
   .card:hover .art .mono { transform: translateY(-14px); }
+  .card.hov .art .mono { transform: translateY(-14px); }
   .card:hover .crown.topcrown { transform: translateY(-16px) rotate(18deg); }
+  .card.hov .crown.topcrown { transform: translateY(-16px) rotate(18deg); }
 }
 @media (prefers-reduced-motion: reduce) { .art .spr, .art .sprin img, .art .tint, .art .shine, .art .mono, .crown.topcrown { transition: none; } }
 .crown.topcrown { opacity: 0; transition: opacity .2s ease, transform .22s ease; position: absolute; z-index: 1; top: -36px; left: 56%; margin: 0; font-size: 2.2rem; transform: rotate(18deg); filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); pointer-events: none; }
