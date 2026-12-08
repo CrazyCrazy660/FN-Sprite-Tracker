@@ -94,6 +94,7 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 .next b { font-weight: 700; }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.unvaultbtn { margin-left: auto; }
 .search { flex: 1 1 200px; min-width: 0; }
 .search input { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
 .search input::placeholder { color: var(--muted); }
