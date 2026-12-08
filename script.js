@@ -463,12 +463,23 @@
     var set = SETS[state.set] || SETS.treasure;
     return set.sprites.concat(set === SETS.treasure || set === SETS.all ? custom : []);
   }
-  /* Show Unvaulted? (Infinite only): these Runners Sprites are listed at the top, with their variants. */
-  var UNVAULTED_IDS = ["ru-water", "ru-ghost", "ru-peely"];
+  /* Show Unvaulted? (Infinite only): every Rare Sprite from Water through Fixem,
+     every Epic Sprite from Duck through Burdie, and Peeky Peely get listed at
+     the top, with their variants. Durrry and Maddival are Infinite-exclusive
+     Epics (never vaulted elsewhere), so the Epic range stops at Burdie. */
+  function spriteRange(all, startId, endId) {
+    var i0 = -1, i1 = -1;
+    all.forEach(function (s, i) { if (s.id === startId) i0 = i; if (s.id === endId) i1 = i; });
+    if (i0 < 0 || i1 < 0) return [];
+    var rarity = all[i0].rarity;
+    return all.slice(i0, i1 + 1).filter(function (s) { return s.rarity === rarity; });
+  }
   function unvaultedSprites() {
-    return UNVAULTED_IDS.map(function (id) {
-      return RUNNERS.find(function (x) { return x.id === id; });
-    }).filter(Boolean);
+    var all = RUNNERS.concat(OVERRIDE, TREASURE, INFINITE);
+    var rare = spriteRange(all, "ru-water", "inf-fixem");
+    var epic = spriteRange(all, "ru-duck", "inf-burdie");
+    var named = all.filter(function (s) { return s.id === "ru-peely"; });
+    return rare.concat(epic, named);
   }
   function rowsOf(s) { return s.vs || (s.v ? TH_VARIANTS : [TH_VARIANTS[0]]); }
   function keyOf(s, v) { return s.id + ":" + v.key; }
