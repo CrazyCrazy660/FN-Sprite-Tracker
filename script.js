@@ -825,13 +825,13 @@
     sel.value = filters.view;
     sel.addEventListener("change", function () { filters.view = sel.value; render(); });
     root.append(sel);
-    /* Lives at the far right of the toolbar row, not inside the Show chips. */
-    var old = document.getElementById("unvaultBtn");
-    if (old) old.remove();
+    /* Lives at the far right of the bulk-action row (Missing/Collected/Master All). */
+    var oldBtn = document.getElementById("unvaultBtn");
+    if (oldBtn) oldBtn.remove();
     if (state.set === "infinity") {
-      var toolbar = document.querySelector(".toolbar");
-      if (toolbar) {
-        toolbar.append(h("button", {
+      var bulkbar = document.getElementById("bulkbar");
+      if (bulkbar) {
+        bulkbar.append(h("button", {
           id: "unvaultBtn", class: "chip unvaultbtn", type: "button", "aria-pressed": filters.unvaulted ? "true" : "false",
           onclick: function () { filters.unvaulted = !filters.unvaulted; buildAll(); buildLegend(); render(); }
         }, "Show Unvaulted?"));
