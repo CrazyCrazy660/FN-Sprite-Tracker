@@ -187,6 +187,7 @@
   /* ---------- 3. Seasons ---------- */
 
   var SETS = {
+    all: { label: "All Sprites", tag: "All", get sprites() { return RUNNERS.concat(OVERRIDE, TREASURE, INFINITE); } },
     runners: { label: "Runners", tag: "C7S3", sprites: RUNNERS },
     override: { label: "Override", tag: "C7S4", sprites: OVERRIDE },
     treasure: { label: "Treasure Hunters", tag: "C7S5", sprites: TREASURE },
@@ -460,7 +461,7 @@
       return { id: c.id, name: c.name, rarity: c.rarity, v: false, power: "Added by you.", custom: true };
     });
     var set = SETS[state.set] || SETS.treasure;
-    return set.sprites.concat(set === SETS.treasure ? custom : []);
+    return set.sprites.concat(set === SETS.treasure || set === SETS.all ? custom : []);
   }
   /* Show Unvaulted? (Infinite only): these Runners Sprites are listed at the top, with their variants. */
   var UNVAULTED_IDS = ["ru-water", "ru-ghost", "ru-peely"];
@@ -852,7 +853,7 @@
   }
 
   function seasonKeys() {
-    var keys = ["runners", "override", "treasure"];
+    var keys = ["all", "runners", "override", "treasure"];
     keys.push("infinity");
     return keys;
   }
