@@ -780,7 +780,17 @@
     if (chosenSet) state.set = chosenSet; /* the season the viewer picked wins */
     renderSummary();
     renderGrid();
+    /* Re-render makes brand-new card elements, so re-applying .hov before the
+       browser has painted the un-hovered state keeps it from flashing back to
+       rest and animating up again; the no-anim class suppresses that one jump. */
+    var gridEl = document.getElementById("grid");
+    if (gridEl) gridEl.classList.add("no-anim");
     restoreHover();
+    if (gridEl) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { gridEl.classList.remove("no-anim"); });
+      });
+    }
     if (focus) {
       var b = document.querySelector('button[data-key="' + focus.key + '"]');
       if (b) b.focus();
