@@ -18,6 +18,13 @@
  * shipped; if you must rename one, add it to RENAMED_IDS so saved progress moves over.
  */
 (function () {
+  /* Fixed reference point so the Special Legendary/Mythic holo animation can
+     resume mid-cycle on every re-render, instead of restarting from 0. */
+  var HOLO_EPOCH = Date.now();
+  var HOLO_DURATION_MS = 8000;
+  function holoDelay() {
+    return "-" + ((Date.now() - HOLO_EPOCH) % HOLO_DURATION_MS) + "ms";
+  }
 
   /* ---------- 1. Rarities and variants ---------- */
 
@@ -665,6 +672,7 @@
       tagEl = null; /* variant name tag removed */
     }
     var el = h("article", { class: "card r-" + s.rarity + (o === rows.length ? " done" : ""),
+      style: (s.rarity === "specialL" || s.rarity === "specialM") ? "--holo-delay:" + holoDelay() : null,
       onpointerleave: function (e) { if (e.pointerType === "mouse") setPv(null); } },
       h("div", { class: "art" },
         pic ? sprEl : h("div", { class: "mono", "aria-hidden": "true" }, initials(s.name)),
@@ -675,7 +683,11 @@
       h("div", { class: "body" },
         h("div", { class: "nameline" },
           h("div", { class: "name" }, s.custom ? s.name : s.name + " Sprite"),
-          h("span", { class: "rpill" }, RARITY[s.rarity]),
+          (function () {
+            var p = h("span", { class: "rpill" }, RARITY[s.rarity]);
+            if (s.rarity === "specialL" || s.rarity === "specialM") p.style.animationDelay = holoDelay();
+            return p;
+          })(),
           unv ? h("span", { class: "upill" }, "Unvaulted") : null),
         h("p", { class: "power", title: s.power }, s.power),
         h("div", { class: "vars" }, rows.map(function (v) {
