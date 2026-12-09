@@ -783,7 +783,7 @@
     var grid = document.getElementById("grid");
     grid.textContent = "";
     var extra = state.set === "all" && filters.unvaulted ? unvaultedSprites().filter(matches)
-      : state.set === "infinity" ? pinnedInfiniteSprites().filter(matches)
+      : state.set === "infinity" && filters.unvaulted ? pinnedInfiniteSprites().filter(matches)
       : [];
     var extraIds = {};
     extra.forEach(function (s) { extraIds[s.id] = true; });
@@ -866,7 +866,7 @@
     /* Lives at the far right of the bulk-action row (Missing/Collected/Master All). */
     var oldBtn = document.getElementById("unvaultBtn");
     if (oldBtn) oldBtn.remove();
-    if (state.set === "all") {
+    if (state.set === "all" || state.set === "infinity") {
       var bulkbar = document.getElementById("bulkbar");
       if (bulkbar) {
         bulkbar.append(h("button", {
@@ -933,7 +933,7 @@
       : set === "runners"
       ? [["gold", "Gold"], ["gummy", "Gummy"], ["galaxy", "Galaxy"], ["gem", "Gem"], ["holo", "Holofoil"], ["cube", "Cube"], ["quack", "Quack"]].map(function (x) { return { key: x[0], label: x[1], note: VNOTE[x[0]] }; })
       : set === "treasure" ? TH_VARIANTS.slice(1)
-      : set === "infinity" ? [{ key: "infinite", label: "Infinite", note: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }, { key: "unvaulted", label: "Unvaulted", note: "Gains Sprite XP 10% Faster" }]
+      : set === "infinity" ? [{ key: "infinite", label: "Infinite", note: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }].concat(filters.unvaulted ? [{ key: "unvaulted", label: "Unvaulted", note: "Gains Sprite XP 10% Faster" }] : [])
       : set === "all" ? (filters.unvaulted ? [{ key: "unvaulted", label: "Unvaulted", note: "Gains Sprite XP 10% Faster" }] : [])
       : [];
     items.forEach(function (v) {
