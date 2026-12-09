@@ -481,6 +481,14 @@
     var named = all.filter(function (s) { return s.id === "ru-peely"; });
     return rare.concat(epic, named);
   }
+  /* Infinite's own small, always-shown Unvaulted set: Water, Ghost and Peely are
+     pinned to the top there too, but stay in their normal place on All Sprites. */
+  var PINNED_INFINITE_IDS = ["ru-water", "ru-ghost", "ru-peely"];
+  function pinnedInfiniteSprites() {
+    return PINNED_INFINITE_IDS.map(function (id) {
+      return RUNNERS.find(function (x) { return x.id === id; });
+    }).filter(Boolean);
+  }
   function rowsOf(s) { return s.vs || (s.v ? TH_VARIANTS : [TH_VARIANTS[0]]); }
   function keyOf(s, v) { return s.id + ":" + v.key; }
   function stat(key) { return state.status[key] | 0; }
@@ -774,7 +782,9 @@
   function renderGrid() {
     var grid = document.getElementById("grid");
     grid.textContent = "";
-    var extra = state.set === "all" && filters.unvaulted ? unvaultedSprites().filter(matches) : [];
+    var extra = state.set === "all" && filters.unvaulted ? unvaultedSprites().filter(matches)
+      : state.set === "infinity" ? pinnedInfiniteSprites().filter(matches)
+      : [];
     var extraIds = {};
     extra.forEach(function (s) { extraIds[s.id] = true; });
     /* All Sprites already lists these sprites in their normal place, so drop
@@ -923,7 +933,7 @@
       : set === "runners"
       ? [["gold", "Gold"], ["gummy", "Gummy"], ["galaxy", "Galaxy"], ["gem", "Gem"], ["holo", "Holofoil"], ["cube", "Cube"], ["quack", "Quack"]].map(function (x) { return { key: x[0], label: x[1], note: VNOTE[x[0]] }; })
       : set === "treasure" ? TH_VARIANTS.slice(1)
-      : set === "infinity" ? [{ key: "infinite", label: "Infinite", note: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }]
+      : set === "infinity" ? [{ key: "infinite", label: "Infinite", note: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }, { key: "unvaulted", label: "Unvaulted", note: "Gains Sprite XP 10% Faster" }]
       : set === "all" ? (filters.unvaulted ? [{ key: "unvaulted", label: "Unvaulted", note: "Gains Sprite XP 10% Faster" }] : [])
       : [];
     items.forEach(function (v) {
