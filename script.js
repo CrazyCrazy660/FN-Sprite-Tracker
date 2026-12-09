@@ -463,26 +463,8 @@
     var set = SETS[state.set] || SETS.treasure;
     return set.sprites.concat(set === SETS.treasure || set === SETS.all ? custom : []);
   }
-  /* Show Unvaulted? (Infinite only): every Rare Sprite from Water through Fixem,
-     every Epic Sprite from Duck through Burdie, and Peeky Peely get listed at
-     the top, with their variants. Durrry and Maddival are Infinite-exclusive
-     Epics (never vaulted elsewhere), so the Epic range stops at Burdie. */
-  function spriteRange(all, startId, endId) {
-    var i0 = -1, i1 = -1;
-    all.forEach(function (s, i) { if (s.id === startId) i0 = i; if (s.id === endId) i1 = i; });
-    if (i0 < 0 || i1 < 0) return [];
-    var rarity = all[i0].rarity;
-    return all.slice(i0, i1 + 1).filter(function (s) { return s.rarity === rarity; });
-  }
-  function unvaultedSprites() {
-    var all = RUNNERS.concat(OVERRIDE, TREASURE, INFINITE);
-    var rare = spriteRange(all, "ru-water", "inf-fixem");
-    var epic = spriteRange(all, "ru-duck", "inf-burdie");
-    var named = all.filter(function (s) { return s.id === "ru-peely"; });
-    return rare.concat(epic, named);
-  }
-  /* Infinite's own small, always-shown Unvaulted set: Water, Ghost and Peely are
-     pinned to the top there too, but stay in their normal place on All Sprites. */
+  /* Show Unvaulted? (Infinite only): Water, Ghost and Peely are pinned to the
+     top there, with their variants. */
   var PINNED_INFINITE_IDS = ["ru-water", "ru-ghost", "ru-peely"];
   function pinnedInfiniteSprites() {
     return PINNED_INFINITE_IDS.map(function (id) {
@@ -782,9 +764,7 @@
   function renderGrid() {
     var grid = document.getElementById("grid");
     grid.textContent = "";
-    var extra = state.set === "all" && filters.unvaulted ? unvaultedSprites().filter(matches)
-      : state.set === "infinity" && filters.unvaulted ? pinnedInfiniteSprites().filter(matches)
-      : [];
+    var extra = state.set === "infinity" && filters.unvaulted ? pinnedInfiniteSprites().filter(matches) : [];
     var extraIds = {};
     extra.forEach(function (s) { extraIds[s.id] = true; });
     /* All Sprites already lists these sprites in their normal place, so drop
@@ -866,7 +846,7 @@
     /* Lives at the far right of the bulk-action row (Missing/Collected/Master All). */
     var oldBtn = document.getElementById("unvaultBtn");
     if (oldBtn) oldBtn.remove();
-    if (state.set === "all" || state.set === "infinity") {
+    if (state.set === "infinity") {
       var bulkbar = document.getElementById("bulkbar");
       if (bulkbar) {
         bulkbar.append(h("button", {
@@ -934,7 +914,6 @@
       ? [["gold", "Gold"], ["gummy", "Gummy"], ["galaxy", "Galaxy"], ["gem", "Gem"], ["holo", "Holofoil"], ["cube", "Cube"], ["quack", "Quack"]].map(function (x) { return { key: x[0], label: x[1], note: VNOTE[x[0]] }; })
       : set === "treasure" ? TH_VARIANTS.slice(1)
       : set === "infinity" ? [{ key: "infinite", label: "Infinite", note: "While in Infinite POIs, passively gain Sprite Dust every few seconds." }].concat(filters.unvaulted ? [{ key: "unvaulted", label: "Unvaulted", note: "Gains Sprite XP 10% Faster" }] : [])
-      : set === "all" ? (filters.unvaulted ? [{ key: "unvaulted", label: "Unvaulted", note: "Gains Sprite XP 10% Faster" }] : [])
       : [];
     items.forEach(function (v) {
       var cls = v.key === "cursed" ? "cursedtxt" : v.key === "fortune" ? "fortunetxt" : v.key === "gold" ? "goldtxt" : "vt vt-" + v.key;
