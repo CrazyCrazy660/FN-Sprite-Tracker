@@ -624,3 +624,10 @@ a.chip:hover { border-color: var(--muted); }
 .spid-art { position: absolute; left: 8px; bottom: 8px; z-index: 2; max-width: calc(100% - 16px); background: rgba(0, 0, 0, .55); color: #fff; padding: 2px 6px; border-radius: 6px; pointer-events: none; }
 .devbtn { margin-left: 8px; background: transparent; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font: inherit; font-size: .72rem; font-weight: 700; padding: 5px 10px; cursor: pointer; }
 .devbtn:hover { color: var(--fg); border-color: var(--muted); }
+.devjsonwrap { margin-top: 14px; }
+.devjsonwrap h3 { margin: 0 0 6px; font-size: .9rem; }
+.devjson { display: block; width: 100%; box-sizing: border-box; font: 12px/1.4 ui-monospace, "SF Mono", Consolas, monospace; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); resize: vertical; }
+.devjsonbtns { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.devjsonbtns .devbtn { margin-left: 0; }
+.devjsonmsg { font-weight: 700; }
+.devjsonmsg.devjsonerr { color: #b00020; }

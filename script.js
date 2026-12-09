@@ -186,8 +186,10 @@
 
   /* ---------- 3. Seasons ---------- */
 
+  /* Dev Panel can replace this with edited JSON; null means "use the normal merge". */
+  var spriteOverride = null;
   var SETS = {
-    all: { label: "All Sprites", tag: "All", get sprites() { return RUNNERS.concat(OVERRIDE, TREASURE, INFINITE); } },
+    all: { label: "All Sprites", tag: "All", get sprites() { return spriteOverride || RUNNERS.concat(OVERRIDE, TREASURE, INFINITE); } },
     runners: { label: "Runners", tag: "C7S3", sprites: RUNNERS },
     override: { label: "Override", tag: "C7S4", sprites: OVERRIDE },
     treasure: { label: "Treasure Hunters", tag: "C7S5", sprites: TREASURE },
@@ -554,8 +556,42 @@
       list.append(h("li", null, h("button", { type: "button", class: "devpill", "aria-pressed": on ? "true" : "false",
         onclick: function () { t.set(!on); renderDev(); } }, t.label)));
     });
+
+    /* Edit All Sprites as JSON: Apply swaps in the edited list (until reload), Reset goes back to normal. */
+    var msg = h("span", { class: "sub devjsonmsg" });
+    var ta = h("textarea", { class: "devjson", rows: 12, spellcheck: "false", "aria-label": "All Sprites JSON" });
+    ta.value = JSON.stringify(spriteOverride || RUNNERS.concat(OVERRIDE, TREASURE, INFINITE), null, 2);
+    var applyBtn = h("button", {
+      type: "button", class: "devbtn", onclick: function () {
+        try {
+          var parsed = JSON.parse(ta.value);
+          if (!Array.isArray(parsed)) throw new Error("Expected a JSON array of Sprites.");
+          spriteOverride = parsed;
+          msg.textContent = "Applied " + parsed.length + " Sprites to All Sprites.";
+          msg.classList.remove("devjsonerr");
+          render();
+        } catch (e) {
+          msg.textContent = "Invalid JSON: " + e.message;
+          msg.classList.add("devjsonerr");
+        }
+      }
+    }, "Apply JSON");
+    var resetBtn = h("button", {
+      type: "button", class: "devbtn", onclick: function () {
+        spriteOverride = null;
+        ta.value = JSON.stringify(RUNNERS.concat(OVERRIDE, TREASURE, INFINITE), null, 2);
+        msg.textContent = "Reset to the built-in Sprite list.";
+        msg.classList.remove("devjsonerr");
+        render();
+      }
+    }, "Reset to Default");
+    var jsonBlock = h("div", { class: "devjsonwrap" },
+      h("h3", null, "Edit All Sprites (JSON)"),
+      ta,
+      h("div", { class: "devjsonbtns" }, applyBtn, resetBtn, msg));
+
     var panel = h("section", { id: "devView", class: "devview", "aria-label": "Dev Panel" },
-      h("h2", null, "Dev Panel"), list);
+      h("h2", null, "Dev Panel"), list, jsonBlock);
     var grid = document.getElementById("grid");
     grid.parentNode.insertBefore(panel, grid);
   }
