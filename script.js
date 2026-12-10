@@ -351,6 +351,7 @@
     "ru-peely": ["galaxy", "gold", "gummy", "holo"],
     "ru-punk": ["cube", "galaxy", "gold", "gummy"],
     "ru-seven": ["galaxy", "gold", "gummy", "holo"],
+    "ru-striker": ["galaxy", "gold", "gummy", "holo"],
     "ru-vinijr": ["galaxy", "gold", "gummy", "holo"],
     "ru-water": ["galaxy", "gem", "gold", "gummy", "holo", "quack"],
     "ru-zeropoint": ["cube", "galaxy", "gem", "gold", "gummy", "holo", "quack"],
