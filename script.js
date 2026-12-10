@@ -265,9 +265,9 @@
     { id: "th-plundarrgh", name: "Plundarrgh", rarity: "mythic", v: true, power: "Opening a Chest boosts Pickaxe and movement speed." },
     { id: "th-miku", name: "Mini Miku", rarity: "mythic", v: true, power: "Friendship Bubble when you emote with others." },
     { id: "inf-fin", name: "Fin", rarity: "mythic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "While you're an Infinite and at max level, you can equip 2 Infinite rarity items." },
+    { id: "inf-nox-time", name: "Nox (Out of Time)", rarity: "specialL", v: false, power: "All cooldown and recharge times are reduced!" },
     { id: "th-dreams", name: "Sweet Dreams", rarity: "specialM", v: false, power: "Random item each level, Mythic loot at max level." },
-    { id: "th-zee", name: "Zee", rarity: "specialM", v: false, power: "Regenerates Zero Point dash charges." },
-    { id: "inf-nox-time", name: "Nox (Out of Time)", rarity: "specialL", v: false, power: "All cooldown and recharge times are reduced!" }
+    { id: "th-zee", name: "Zee", rarity: "specialM", v: false, power: "Regenerates Zero Point dash charges." }
   ];
   var SETS = {
     all: { label: "All Sprites", tag: "All", sprites: ALL_SPRITES },
