@@ -326,7 +326,7 @@
     "ov-overshield": ["bounty", "cheat", "gold", "loot", "trick"],
     "ov-pond": ["bounty", "cheat", "gold", "loot", "trick"],
     "ov-shadow": ["bounty", "cheat", "gold", "loot", "trick"],
-    "ov-sonic": ["cheat", "gold", "loot", "trick"],
+    "ov-sonic": ["bounty", "cheat", "gold", "loot", "trick"],
     "ov-spookydash": ["bounty", "cheat", "gold", "loot", "quack", "trick"],
     "ov-stormscout": ["bounty", "cheat", "gold", "loot", "trick"],
     "ov-tails": ["bounty", "cheat", "gold", "loot", "trick"],
