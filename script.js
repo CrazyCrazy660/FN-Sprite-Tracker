@@ -1014,7 +1014,7 @@
   /* Shown off by default; stays off across reloads, like the Show Unvaulted? toggle. */
   document.getElementById("showUnreleasedBtn").addEventListener("click", function (e) {
     filters.showUnreleased = !filters.showUnreleased;
-    e.currentTarget.setAttribute("aria-checked", filters.showUnreleased ? "true" : "false");
+    e.currentTarget.setAttribute("aria-pressed", filters.showUnreleased ? "true" : "false");
     render();
   });
 

@@ -317,9 +317,10 @@ details.add summary { cursor: pointer; font-weight: 700; }
 .settingsmenu[hidden] { display: none; }
 .settingsmenu button { text-align: left; background: transparent; border: 0; border-radius: 8px; padding: 9px 12px; font: inherit; font-weight: 600; width: 100%; cursor: pointer; }
 .settingsmenu button:hover { background: var(--surface-2); }
-.settingsmenu button[role="menuitemcheckbox"] { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.settingsmenu button[role="menuitemcheckbox"]::after { content: ""; width: 16px; height: 16px; flex: none; border-radius: 4px; border: 1px solid var(--line); }
-.settingsmenu button[role="menuitemcheckbox"][aria-checked="true"]::after { background: var(--fg); border-color: var(--fg); }
+/* Looks like the Missing/Collected/Master All pills, not a plain menu row. */
+.settingsmenu button.chip { align-self: flex-start; width: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; font-weight: 700; font-size: .85rem; text-align: center; }
+.settingsmenu button.chip:hover { background: var(--surface); border-color: var(--muted); }
+.settingsmenu button.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 a.chip { text-decoration: none; color: var(--fg); display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 a.chip:hover { border-color: var(--muted); }
 
