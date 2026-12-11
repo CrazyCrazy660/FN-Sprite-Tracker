@@ -274,7 +274,7 @@
     runners: { label: "Runners", tag: "C7S3", sprites: RUNNERS },
     override: { label: "Override", tag: "C7S4", sprites: OVERRIDE },
     treasure: { label: "Treasure Hunters", tag: "C7S5", sprites: TREASURE },
-    infinity: { label: "Infinite", tag: "\u221eS1", get sprites() { return INFINITE; } }
+    infinity: { label: "Infinite", tag: "C8S1", get sprites() { return INFINITE; } }
   };
 
   /* ---------- 4. Art files (img/) ---------- */
