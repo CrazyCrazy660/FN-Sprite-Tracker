@@ -501,7 +501,7 @@
   var LS_KEY = "sprite-log-v1";
 
   var state = { status: {}, custom: [], set: "runners" };
-  var filters = { q: "", rarity: "all", view: "all", unvaulted: false };
+  var filters = { q: "", rarity: "all", view: "all", unvaulted: false, showUnreleased: false };
   var rev = 0, savedRev = 0, writing = false, again = false, saveTimer = null;
   var docRef = null, hasSnapshot = false;
 
@@ -705,6 +705,7 @@
   }
 
   function matches(s) {
+    if (s.unreleased && !filters.showUnreleased) return false;
     if (filters.rarity !== "all" && s.rarity !== filters.rarity) return false;
     if (filters.q && s.name.toLowerCase().indexOf(filters.q.toLowerCase()) < 0) return false;
     var rows = rowsOf(s), o = 0, m = 0;
@@ -1008,6 +1009,13 @@
       var menu = document.getElementById("settingsMenu");
       if (!menu.hidden) { closeSettingsMenu(); document.getElementById("settingsBtn").focus(); }
     }
+  });
+
+  /* Shown off by default; stays off across reloads, like the Show Unvaulted? toggle. */
+  document.getElementById("showUnreleasedBtn").addEventListener("click", function (e) {
+    filters.showUnreleased = !filters.showUnreleased;
+    e.currentTarget.setAttribute("aria-checked", filters.showUnreleased ? "true" : "false");
+    render();
   });
 
   /* Export/Import your saved progress (owned/mastered status, custom Sprites, and season) as a JSON file. */
