@@ -941,6 +941,18 @@
         }, "Show Unvaulted?"));
       }
     }
+    /* Override only, for now a placeholder until its behavior is decided. */
+    var oldHacks = document.getElementById("lobbyHacksBtn");
+    if (oldHacks) oldHacks.remove();
+    if (state.set === "override") {
+      var bulkbar2 = document.getElementById("bulkbar");
+      if (bulkbar2) {
+        bulkbar2.append(h("button", {
+          id: "lobbyHacksBtn", class: "chip", type: "button",
+          onclick: function () { /* TODO: wire up once its behavior is decided */ }
+        }, "Lobby Hacks"));
+      }
+    }
   }
 
   function seasonKeys() {
