@@ -987,6 +987,29 @@
 
   document.getElementById("q").addEventListener("input", function (e) { filters.q = e.target.value.trim(); render(); });
 
+  /* Settings menu: a gear button that opens a small dropdown of actions. */
+  function closeSettingsMenu() {
+    var menu = document.getElementById("settingsMenu");
+    menu.hidden = true;
+    document.getElementById("settingsBtn").setAttribute("aria-expanded", "false");
+  }
+  document.getElementById("settingsBtn").addEventListener("click", function (e) {
+    var menu = document.getElementById("settingsMenu");
+    menu.hidden = !menu.hidden;
+    e.currentTarget.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+    e.stopPropagation();
+  });
+  document.addEventListener("click", function (e) {
+    var menu = document.getElementById("settingsMenu");
+    if (!menu.hidden && !document.getElementById("settings").contains(e.target)) closeSettingsMenu();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      var menu = document.getElementById("settingsMenu");
+      if (!menu.hidden) { closeSettingsMenu(); document.getElementById("settingsBtn").focus(); }
+    }
+  });
+
   /* Export/Import your saved progress (owned/mastered status, custom Sprites, and season) as a JSON file. */
   document.getElementById("exportBtn").addEventListener("click", function () {
     var data = JSON.stringify(normalize(state), null, 2);
@@ -999,8 +1022,10 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+    closeSettingsMenu();
   });
   document.getElementById("importBtn").addEventListener("click", function () {
+    closeSettingsMenu();
     document.getElementById("importFile").click();
   });
   document.getElementById("importFile").addEventListener("change", function (e) {
