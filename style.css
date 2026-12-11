@@ -311,6 +311,9 @@ details.add summary { cursor: pointer; font-weight: 700; }
 [hidden] { display: none !important; }
 .head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; }
 .head > div { min-width: 0; }
+.headio { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.headio .chip { font: inherit; cursor: pointer; white-space: nowrap; }
+.headio .chip:hover { border-color: var(--muted); }
 a.chip { text-decoration: none; color: var(--fg); display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 a.chip:hover { border-color: var(--muted); }
 

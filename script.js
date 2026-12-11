@@ -987,6 +987,42 @@
 
   document.getElementById("q").addEventListener("input", function (e) { filters.q = e.target.value.trim(); render(); });
 
+  /* Export/Import your saved progress (owned/mastered status, custom Sprites, and season) as a JSON file. */
+  document.getElementById("exportBtn").addEventListener("click", function () {
+    var data = JSON.stringify(normalize(state), null, 2);
+    var blob = new Blob([data], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "sprite-log-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById("importBtn").addEventListener("click", function () {
+    document.getElementById("importFile").click();
+  });
+  document.getElementById("importFile").addEventListener("change", function (e) {
+    var file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(reader.result);
+        state = normalize(parsed);
+        scheduleSave();
+        buildSeason();
+        render();
+        setSync("Imported backup.");
+      } catch (err) {
+        setSync("Couldn't import: that file isn't valid Sprite Log JSON.");
+      }
+    };
+    reader.readAsText(file);
+  });
+
   /* Text turns black on light backgrounds and white on dark ones. */
   function buildLegend() {
     var legend = document.getElementById("legend");
