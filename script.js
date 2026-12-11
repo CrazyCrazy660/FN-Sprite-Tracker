@@ -500,7 +500,7 @@
   var TILT = {};
   var LS_KEY = "sprite-log-v1";
 
-  var state = { status: {}, custom: [], set: "treasure" };
+  var state = { status: {}, custom: [], set: "runners" };
   var filters = { q: "", rarity: "all", view: "all", unvaulted: false };
   var rev = 0, savedRev = 0, writing = false, again = false, saveTimer = null;
   var docRef = null, hasSnapshot = false;
@@ -573,7 +573,7 @@
   }
 
   function normalize(d) {
-    var out = { status: {}, custom: [], set: "treasure" };
+    var out = { status: {}, custom: [], set: "runners" };
     if (d && typeof d === "object") {
       if (typeof d.set === "string" && SETS[d.set]) out.set = d.set;
       var st = d.status || {};
