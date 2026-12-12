@@ -329,7 +329,7 @@ a.chip:hover { border-color: var(--muted); }
 .bulkbar button:hover { border-color: var(--muted); }
 .bulkbar button.armed { border-color: #e5484d; color: #e5484d; }
 #lobbyHacksBtn { margin-left: auto; }
-@media (max-width: 580px) { .bulkbar button { flex: 0 1 auto; padding: 8px 10px; font-size: .82rem; white-space: nowrap; } }
+@media (max-width: 580px) { .bulkbar { gap: 6px; } .bulkbar button { flex: 0 1 auto; padding: 5px 4px; font-size: .6rem; white-space: nowrap; } }
 
 .vbub.vb-cursed {
   position: relative; overflow: hidden; isolation: isolate; color: #fff; border-color: #3a2312;
