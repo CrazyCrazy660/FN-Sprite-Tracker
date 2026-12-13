@@ -102,6 +102,9 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 .chip { background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font-size: .85rem; font-weight: 600; }
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
+.lobbypage { min-height: 60vh; }
+.lobbypage .backbtn { margin-bottom: 14px; }
+
 .legend { margin: 0; color: var(--muted); font-size: .85rem; display: flex; flex-wrap: wrap; gap: 10px; }
 .vbub { display: flex; flex-direction: column; gap: 5px; flex: 1 1 250px; max-width: 340px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 11px 16px 12px; line-height: 1.35; box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
 .vbub b { font-size: 1rem; align-self: flex-start; padding: 0 2px; }
