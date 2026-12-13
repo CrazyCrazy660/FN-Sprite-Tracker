@@ -329,7 +329,14 @@ a.chip:hover { border-color: var(--muted); }
 .bulkbar button:hover { border-color: var(--muted); }
 .bulkbar button.armed { border-color: #e5484d; color: #e5484d; }
 #lobbyHacksBtn { margin-left: auto; }
-@media (max-width: 580px) { .bulkbar { gap: 6px; } .bulkbar button { flex: 0 1 auto; padding: 5px 4px; font-size: .6rem; white-space: nowrap; } }
+@media (max-width: 580px) {
+  .bulkbar { gap: 0; }
+  .bulkbar button { flex: 0 1 auto; padding: 6px 6px; font-size: .68rem; white-space: nowrap; }
+  /* Master All/Collected All/Missing All sit flush against each other, like one segmented control. */
+  .bulkbar button:nth-child(1) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .bulkbar button:nth-child(2) { border-radius: 0; border-left: none; }
+  .bulkbar button:nth-child(3) { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: none; }
+}
 
 .vbub.vb-cursed {
   position: relative; overflow: hidden; isolation: isolate; color: #fff; border-color: #3a2312;
