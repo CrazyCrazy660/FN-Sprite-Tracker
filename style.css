@@ -325,7 +325,7 @@ a.chip { text-decoration: none; color: var(--fg); display: inline-flex; align-it
 a.chip:hover { border-color: var(--muted); }
 
 .bulkbar { display: flex; flex-wrap: wrap; gap: 8px; }
-.bulkbar button { flex: 0 1 auto; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; color: var(--fg); font-weight: 700; font-size: .92rem; padding: 9px 16px; }
+.bulkbar button { flex: 0 1 auto; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; color: var(--fg); font-weight: 700; font-size: 1.02rem; padding: 11px 19px; }
 .bulkbar button:hover { border-color: var(--muted); }
 .bulkbar button.armed { border-color: #e5484d; color: #e5484d; }
 #lobbyHacksBtn { margin-left: auto; }
