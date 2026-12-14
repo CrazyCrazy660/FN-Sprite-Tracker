@@ -947,9 +947,8 @@
     if (state.set === "override") {
       var bulkbar2 = document.getElementById("bulkbar");
       if (bulkbar2) {
-        bulkbar2.append(h("button", {
-          id: "lobbyHacksBtn", class: "chip", type: "button",
-          onclick: function () { openLobbyPage(); }
+        bulkbar2.append(h("a", {
+          id: "lobbyHacksBtn", class: "chip", href: "lobby-hacks.html"
         }, "Lobby Hacks"));
       }
     }
@@ -1022,18 +1021,6 @@
       if (!menu.hidden) { closeSettingsMenu(); document.getElementById("settingsBtn").focus(); }
     }
   });
-
-  /* Lobby Hacks: a separate, placeholder page swapped in over the main view. */
-  function openLobbyPage() {
-    document.getElementById("mainView").hidden = true;
-    document.getElementById("lobbyPage").hidden = false;
-    document.getElementById("lobbyBackBtn").focus();
-  }
-  function closeLobbyPage() {
-    document.getElementById("lobbyPage").hidden = true;
-    document.getElementById("mainView").hidden = false;
-  }
-  document.getElementById("lobbyBackBtn").addEventListener("click", closeLobbyPage);
 
   /* Shown off by default; stays off across reloads, like the Show Unvaulted? toggle. */
   document.getElementById("showUnreleasedBtn").addEventListener("click", function (e) {
