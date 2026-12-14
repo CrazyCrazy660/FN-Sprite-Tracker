@@ -113,6 +113,7 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
   background-size: 220px 220px;
   mix-blend-mode: screen;
   opacity: .5;
+  filter: drop-shadow(0 0 2px rgba(110, 255, 150, .95)) drop-shadow(0 0 6px rgba(70, 255, 120, .6));
   animation: lobbyfall 11s linear infinite;
 }
 @keyframes lobbyfall { from { background-position: 0 0; } to { background-position: 0 220px; } }
