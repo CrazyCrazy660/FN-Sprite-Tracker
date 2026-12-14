@@ -129,6 +129,13 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 @keyframes lobbyfall { from { background-position: 0 0; } to { background-position: 0 220px; } }
 @media (prefers-reduced-motion: reduce) { .lobbyfall { animation: none; } }
 
+.cheatsec { margin-top: 28px; }
+.cheatsec h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; margin: 0 0 12px; color: var(--fg); }
+.cheatlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.cheatitem { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cheatcode { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: .9rem; color: var(--fg); word-break: break-word; }
+.cheatreward { color: var(--muted); font-size: .85rem; }
+
 .legend { margin: 0; color: var(--muted); font-size: .85rem; display: flex; flex-wrap: wrap; gap: 10px; }
 .vbub { display: flex; flex-direction: column; gap: 5px; flex: 1 1 250px; max-width: 340px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 11px 16px 12px; line-height: 1.35; box-shadow: 0 2px 8px rgba(0, 0, 0, .06); }
 .vbub b { font-size: 1rem; align-self: flex-start; padding: 0 2px; }
