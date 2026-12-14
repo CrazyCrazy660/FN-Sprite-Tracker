@@ -103,8 +103,17 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
 .lobbypage { min-height: 60vh; position: relative; z-index: 1; }
-.lobbypage .backbtn { margin-bottom: 14px; background: #389b5c; border-color: #389b5c; color: #06150b; }
-.lobbypage .backbtn:hover { background: #42aa68; border-color: #42aa68; }
+.lobbypage .backbtn {
+  margin-bottom: 14px;
+  background: rgba(56, 155, 92, .35);
+  border: 1px solid rgba(255, 255, 255, .3);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 14px rgba(0, 0, 0, .25);
+}
+.lobbypage .backbtn:hover { background: rgba(66, 170, 104, .45); }
 .lobbypage h1, .lobbypage .sub { text-shadow: 0 0 4px rgba(110, 255, 150, .85), 0 0 14px rgba(70, 255, 120, .5); }
 /* Falling symbols lifted from the Cheat Master bubble's code-rain motif; screen-blended
    white so they always read lighter than whatever is behind them, in either theme. */
