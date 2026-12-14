@@ -104,6 +104,7 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 
 .lobbypage { min-height: 60vh; position: relative; z-index: 1; }
 .lobbypage .backbtn { margin-bottom: 14px; }
+.lobbypage h1, .lobbypage .sub { text-shadow: 0 0 4px rgba(110, 255, 150, .85), 0 0 14px rgba(70, 255, 120, .5); }
 /* Falling symbols lifted from the Cheat Master bubble's code-rain motif; screen-blended
    white so they always read lighter than whatever is behind them, in either theme. */
 .lobbyfall {
