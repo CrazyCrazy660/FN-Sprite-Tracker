@@ -6,13 +6,14 @@
  *   2. Sprites, in release order: Runners (C7S3), Override (C7S4),
  *      Treasure Hunters (C7S5), Infinite (S1)
  *   3. Seasons
- *   4. Art files in img/
+ *   4. Art files in img/Sprites/
  *   5. The app: state, saving, rendering, toolbar, cloud sync
  *
  * Adding a Sprite: add one line to its season list in part 2. Use the season
  * prefix in the id: th- for Treasure Hunters, inf- for Infinite, ov- and ru- as before.
- * Adding art: save the image in img/ named after the id (img/<id>.webp for base art,
- * img/<id>-<variant>.webp for variants), then add the sprite to HAS_IMG or VARIANT_ART.
+ * Adding art: save the image in img/Sprites/ named after the id (img/Sprites/<id>.webp
+ * for base art, img/Sprites/<id>-<variant>.webp for variants), then add the sprite to
+ * HAS_IMG or VARIANT_ART.
  *
  * Sprite ids are saved with each player's progress. Never change an id that has
  * shipped; if you must rename one, add it to RENAMED_IDS so saved progress moves over.
@@ -277,13 +278,13 @@
     infinity: { label: "Infinite", tag: "C8S1", get sprites() { return INFINITE; } }
   };
 
-  /* ---------- 4. Art files (img/) ---------- */
+  /* ---------- 4. Art files (img/Sprites/) ---------- */
 
-  /* File names match the sprite id: img/<id>.webp for base art, img/<id>-<variant>.webp for variants. */
-  function baseArtSrc(id) { return "img/" + id + ".webp"; }
-  function variantArtSrc(id, key) { return "img/" + id + "-" + key + ".webp"; }
+  /* File names match the sprite id: img/Sprites/<id>.webp for base art, img/Sprites/<id>-<variant>.webp for variants. */
+  function baseArtSrc(id) { return "img/Sprites/" + id + ".webp"; }
+  function variantArtSrc(id, key) { return "img/Sprites/" + id + "-" + key + ".webp"; }
 
-  /* Sprites with base art: img/<id>.webp */
+  /* Sprites with base art: img/Sprites/<id>.webp */
   var HAS_IMG = {};
   [
     /* Treasure Hunters */
@@ -372,7 +373,7 @@
     "inf-fin"
   ].forEach(function (id) { HAS_IMG[id] = 1; });
 
-  /* Variant art: img/<id>-<variant>.webp. Lists the variants that have real art. */
+  /* Variant art: img/Sprites/<id>-<variant>.webp. Lists the variants that have real art. */
   var VARIANT_ART = {
     /* Treasure Hunters */
     "th-barry": ["cursed", "fortune", "gold"],
