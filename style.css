@@ -133,6 +133,9 @@ h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem
 .cheatsec h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; margin: 0 0 12px; color: var(--fg); }
 .cheatlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
 .cheatitem { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cheatitem.sprite { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+.cheatitem.sprite .cheattext { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cheatthumb { width: 44px; height: 44px; object-fit: contain; flex: none; border-radius: 8px; background: var(--surface-2); }
 .cheatcode { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: .9rem; color: var(--fg); word-break: break-word; }
 .cheatreward { color: var(--muted); font-size: .85rem; }
 
