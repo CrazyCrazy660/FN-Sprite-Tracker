@@ -566,7 +566,7 @@
   }
   /* Show Unvaulted? (Infinite only): Water, Ghost and Peely are pinned to the
      top there, with their variants. */
-  var PINNED_INFINITE_IDS = ["ru-water", "ru-ghost", "ru-peely"];
+  var PINNED_INFINITE_IDS = ["ru-water", "ru-ghost", "ru-zeropoint", "ru-aura", "ru-air", "ru-peely"];
   function pinnedInfiniteSprites() {
     return PINNED_INFINITE_IDS.map(function (id) {
       return RUNNERS.find(function (x) { return x.id === id; });
