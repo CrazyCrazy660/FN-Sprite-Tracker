@@ -452,16 +452,20 @@
     "ru-water": ["galaxy", "gem", "gold", "gummy", "holo", "quack"],
     "ru-zeropoint": ["cube", "galaxy", "gem", "gold", "gummy", "holo", "quack"],
     /* Infinite */
-    "inf-nox": ["infinite"],
-    "inf-specks": ["infinite"],
-    "inf-stitchup": ["infinite"],
-    "inf-fixem": ["infinite"],
-    "inf-burdie": ["infinite"],
-    "inf-durrry": ["infinite"],
-    "inf-maddival": ["infinite"],
-    "inf-cammo": ["infinite"],
-    "inf-dirk": ["infinite"],
-    "inf-fin": ["infinite"]
+    "inf-nox": ["infinite", "frozen"],
+    "inf-specks": ["infinite", "frozen"],
+    "inf-stitchup": ["infinite", "frozen"],
+    "inf-fixem": ["infinite", "frozen"],
+    "inf-burdie": ["infinite", "frozen"],
+    "inf-durrry": ["infinite", "frozen"],
+    "inf-maddival": ["infinite", "frozen"],
+    "inf-cammo": ["infinite", "frozen"],
+    "inf-dirk": ["infinite", "frozen"],
+    "inf-fin": ["infinite", "frozen"],
+    "inf-pepp": ["infinite", "frozen"],
+    "inf-chiri": ["infinite", "frozen"],
+    "inf-snowbud": ["infinite", "frozen"],
+    "inf-glitch": ["infinite", "frozen"]
   };
   var VIMG = {};
   Object.keys(VARIANT_ART).forEach(function (id) {
