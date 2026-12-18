@@ -70,7 +70,7 @@
   /* S1 Infinite */
   var INF_VARIANTS = [
     { key: "base", label: "Base" },
-    { key: "infinite", label: "Infinite" }
+    { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }
   ];
 
   var VNOTE = {
@@ -210,10 +210,10 @@
     { id: "th-repete", name: "Re-Pete", rarity: "rare", v: true, power: "Faster reloads, with a chance to refund ammo." },
     { id: "th-barry", name: "Barry O'Fish", rarity: "rare", v: true, power: "Less sprint stamina drain in water. Gains Slap at max level." },
     { id: "th-wayfinder", name: "Wayfinder", rarity: "rare", v: true, power: "Reveals nearby Sprites and gives more items from Buried Chests." },
-    { id: "inf-specks", name: "Specks", rarity: "rare", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "Sprites in your inventory gain a percentage of the Sprite XP you gain." },
-    { id: "inf-stitchup", name: "Stitchup", rarity: "rare", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "All healing effects now heal for more!" },
-    { id: "inf-fixem", name: "Fixem", rarity: "rare", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "Vehicles you ride have extra health and consume fuel more slowly." },
-    { id: "inf-pepp", name: "Pepp", rarity: "rare", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "When you sprint, gain Spicy for a few seconds." },
+    { id: "inf-specks", name: "Specks", rarity: "rare", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "Sprites in your inventory gain a percentage of the Sprite XP you gain." },
+    { id: "inf-stitchup", name: "Stitchup", rarity: "rare", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "All healing effects now heal for more!" },
+    { id: "inf-fixem", name: "Fixem", rarity: "rare", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "Vehicles you ride have extra health and consume fuel more slowly." },
+    { id: "inf-pepp", name: "Pepp", rarity: "rare", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "When you sprint, gain Spicy for a few seconds." },
     { id: "ru-duck", name: "Duck", rarity: "epic", v: true, vs: [{ key: "base", label: "Base" }, { key: "gold", label: "Gold" }, { key: "gummy", label: "Gummy" }, { key: "galaxy", label: "Galaxy" }, { key: "gem", label: "Gem" }], power: "Emoting or Jamming replenishes shields." },
     { id: "ru-ghost", name: "Ghost", rarity: "epic", v: true, vs: [{ key: "base", label: "Base" }, { key: "gold", label: "Gold" }, { key: "gummy", label: "Gummy" }, { key: "galaxy", label: "Galaxy" }, { key: "holo", label: "Holofoil" }], power: "Grants cloak for a duration upon reloading." },
     { id: "ru-demon", name: "Demon", rarity: "epic", v: true, vs: [{ key: "base", label: "Base" }, { key: "gold", label: "Gold" }, { key: "gummy", label: "Gummy" }, { key: "galaxy", label: "Galaxy" }, { key: "gem", label: "Gem" }], power: "Siphon some health and shields when you eliminate an opponent." },
@@ -233,10 +233,10 @@
     { id: "th-exmarks", name: "Exmarks", rarity: "epic", v: true, power: "Reveals Treasure Maps and Wanted Posters." },
     { id: "th-squibbly", name: "Lil' Squibbly", rarity: "epic", v: true, power: "Jump into fishing holes to fish them for bonus loot." },
     { id: "th-squiplash", name: "Squiplash", rarity: "epic", v: true, power: "Healing Smoke Bomb at low health." },
-    { id: "inf-burdie", name: "Burdie", rarity: "epic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "Allies near you get a portion of any healing consumable you use." },
-    { id: "inf-durrry", name: "Durrry", rarity: "epic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "Chance to find food when looting containers and food grants bonus healing!" },
-    { id: "inf-maddival", name: "Maddival", rarity: "epic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "When your shield breaks, a shield bubble jr. spawns on top of you!" },
-    { id: "inf-chiri", name: "Chiri", rarity: "epic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "You get revived and revive your allies faster." },
+    { id: "inf-burdie", name: "Burdie", rarity: "epic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "Allies near you get a portion of any healing consumable you use." },
+    { id: "inf-durrry", name: "Durrry", rarity: "epic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "Chance to find food when looting containers and food grants bonus healing!" },
+    { id: "inf-maddival", name: "Maddival", rarity: "epic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "When your shield breaks, a shield bubble jr. spawns on top of you!" },
+    { id: "inf-chiri", name: "Chiri", rarity: "epic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "You get revived and revive your allies faster." },
     { id: "ru-dream", name: "Dream", rarity: "legendary", v: true, vs: [{ key: "base", label: "Base" }, { key: "gold", label: "Gold" }, { key: "gummy", label: "Gummy" }, { key: "galaxy", label: "Galaxy" }, { key: "cube", label: "Cube" }], power: "Grants a random item at each level, exploding with legendary loot at Max Level." },
     { id: "ru-punk", name: "Punk", rarity: "legendary", v: true, vs: [{ key: "base", label: "Base" }, { key: "gold", label: "Gold" }, { key: "gummy", label: "Gummy" }, { key: "galaxy", label: "Galaxy" }, { key: "cube", label: "Cube" }], power: "Possibly nothing... or infinitely something." },
     { id: "ru-boss", name: "Boss", rarity: "legendary", v: true, vs: [{ key: "base", label: "Base" }, { key: "gold", label: "Gold" }, { key: "gummy", label: "Gummy" }, { key: "galaxy", label: "Galaxy" }, { key: "cube", label: "Cube" }], power: "Grants an increase to your max HP and Shield." },
@@ -254,10 +254,10 @@
     { id: "th-uzi", name: "Lil' Uzi Vert Jr.", rarity: "legendary", v: true, power: "Chug Splash when you restore shields." },
     { id: "th-oscar", name: "Sir Oscar the Second", rarity: "legendary", v: true, power: "More Pickaxe damage and a speed burst when your shield breaks." },
     { id: "th-snail", name: "Transponder Snail", rarity: "legendary", v: false, power: "Extra resources on pickup, shared with teammates." },
-    { id: "inf-nox", name: "Nox", rarity: "legendary", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "All cooldown and recharge times are reduced!" },
-    { id: "inf-cammo", name: "Cammo", rarity: "legendary", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "Gain ammo with each Level Up!" },
-    { id: "inf-dirk", name: "Dirk", rarity: "legendary", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "Remaining crouched for a few seconds grants cloak for a duration." },
-    { id: "inf-snowbud", name: "Snowbud", rarity: "legendary", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "Power up your sliding with ice, allowing you to slide faster." },
+    { id: "inf-nox", name: "Nox", rarity: "legendary", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "All cooldown and recharge times are reduced!" },
+    { id: "inf-cammo", name: "Cammo", rarity: "legendary", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "Gain ammo with each Level Up!" },
+    { id: "inf-dirk", name: "Dirk", rarity: "legendary", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "Remaining crouched for a few seconds grants cloak for a duration." },
+    { id: "inf-snowbud", name: "Snowbud", rarity: "legendary", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "Power up your sliding with ice, allowing you to slide faster." },
     { id: "ru-johnwick", name: "John Wick", rarity: "mythic", v: false, power: "Knocking a player reveals nearby enemies for a duration." },
     { id: "ru-batman", name: "Batman", rarity: "mythic", v: true, vs: [{ key: "base", label: "Base" }, { key: "gold", label: "Gold" }, { key: "gummy", label: "Gummy" }, { key: "galaxy", label: "Galaxy" }, { key: "holo", label: "Holofoil" }, { key: "cube", label: "Cube" }], power: "Grants the ability to launch in the air and deploy the Bat Cape!" },
     { id: "ru-burntpeanut", name: "Burnt Peanut", rarity: "mythic", v: false, power: "Goop! When eliminating players, you may find more loot. Sometimes mythic!" },
@@ -272,8 +272,8 @@
     { id: "ov-willow", name: "One Wish Willow", rarity: "mythic", v: true, vs: [{ key: "base", label: "Base" }, { key: "gold", label: "Gold" }, { key: "cheat", label: "Cheat Master" }, { key: "loot", label: "Loot Hacker" }, { key: "bounty", label: "Bounty Hunter" }, { key: "trick", label: "Trick or Treat" }], power: "Extract other players equipped Sprites when eliminating them. Push everything away when damaged. Gets upset when removed and marks you on the map." },
     { id: "th-plundarrgh", name: "Plundarrgh", rarity: "mythic", v: true, power: "Opening a Chest boosts Pickaxe and movement speed." },
     { id: "th-miku", name: "Mini Miku", rarity: "mythic", v: true, power: "Friendship Bubble when you emote with others." },
-    { id: "inf-fin", name: "Fin", rarity: "mythic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "While you're an Infinite and at max level, you can equip 2 Infinite rarity items." },
-    { id: "inf-glitch", name: "Glitch", rarity: "mythic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }], power: "Upgrades a random item in the player's inventory with each Level Up!" },
+    { id: "inf-fin", name: "Fin", rarity: "mythic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "While you're an Infinite and at max level, you can equip 2 Infinite rarity items." },
+    { id: "inf-glitch", name: "Glitch", rarity: "mythic", v: true, vs: [{ key: "base", label: "Base" }, { key: "infinite", label: "Infinite" }, { key: "frozen", label: "Frozen", unreleased: true }], power: "Upgrades a random item in the player's inventory with each Level Up!" },
     { id: "inf-nox-time", name: "Nox (Out of Time)", rarity: "specialL", v: false, power: "All cooldown and recharge times are reduced!" },
     { id: "th-dreams", name: "Sweet Dreams", rarity: "specialM", v: false, power: "Random item each level, Mythic loot at max level." },
     { id: "th-zee", name: "Zee", rarity: "specialM", v: false, power: "Regenerates Zero Point dash charges." }
@@ -568,7 +568,10 @@
       return RUNNERS.find(function (x) { return x.id === id; });
     }).filter(Boolean);
   }
-  function rowsOf(s) { return s.vs || (s.v ? TH_VARIANTS : [TH_VARIANTS[0]]); }
+  function rowsOf(s) {
+    var all = s.vs || (s.v ? TH_VARIANTS : [TH_VARIANTS[0]]);
+    return filters.showUnreleased ? all : all.filter(function (v) { return !v.unreleased; });
+  }
   function keyOf(s, v) { return s.id + ":" + v.key; }
   function stat(key) { return state.status[key] | 0; }
 
