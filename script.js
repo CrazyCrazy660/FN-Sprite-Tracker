@@ -972,6 +972,17 @@
         }, "Lobby Hacks"));
       }
     }
+    /* Treasure Hunters only. */
+    var oldTreasures = document.getElementById("treasuresBtn");
+    if (oldTreasures) oldTreasures.remove();
+    if (state.set === "treasure") {
+      var bulkbar3 = document.getElementById("bulkbar");
+      if (bulkbar3) {
+        bulkbar3.append(h("a", {
+          id: "treasuresBtn", class: "chip", href: "treasures.html"
+        }, "Treasures"));
+      }
+    }
   }
 
   function seasonKeys() {

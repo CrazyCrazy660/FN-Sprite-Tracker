@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Treasures | Sprite Log</title>
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Dusty gold / deep-teal backdrop, just for this page. */
+  body { background: linear-gradient(180deg, #0c1420 0%, #35261a 100%); min-height: 100vh; }
+  .treasurepage { min-height: 60vh; position: relative; z-index: 1; }
+  .treasurepage .backbtn {
+    display: inline-flex; align-items: center; gap: 4px; margin-bottom: 10px;
+    background: rgba(255, 201, 60, .14); border: 1px solid rgba(255, 201, 60, .35); color: #ffdf8a;
+  }
+  .treasurepage .backbtn:hover { background: rgba(255, 201, 60, .26); }
+  .treasurepage h1, .treasurepage .sub { text-shadow: 0 0 4px rgba(255, 201, 60, .7), 0 0 14px rgba(255, 170, 60, .4); }
+
+  .tweek { margin-top: 30px; background: rgba(15, 13, 10, .35); border: 1px solid rgba(255, 201, 60, .25); border-radius: 20px; padding: 16px; }
+  .tweek-top { display: flex; gap: 16px; align-items: stretch; }
+  .thero { flex: none; width: 128px; height: 128px; border-radius: 16px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; font-family: var(--font-display); font-size: .85rem; line-height: 1.15; color: #fff8e6; text-shadow: 0 1px 2px rgba(0,0,0,.45); background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.5) 0%, transparent 45%), linear-gradient(145deg, #ffe49a 0%, #e8b94a 35%, #b9842a 70%, #ffe49a 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 4px 14px rgba(0,0,0,.35); }
+  .tweek-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .tweek-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .tweek-title { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; color: #ffe8ab; margin: 0; letter-spacing: .02em; }
+  .tweek-sub { color: #d9c9a8; font-size: .85rem; margin: 0; }
+  .tweek-found { font-weight: 800; font-size: .95rem; color: #ffe8ab; white-space: nowrap; }
+  .tweek-found b { color: #fff; }
+
+  .titems { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-top: 14px; }
+  .titem { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .titem.untracked { opacity: .9; }
+  .ttile { position: relative; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+  .ttile span { font-family: var(--font-display); font-weight: 400; font-size: .72rem; letter-spacing: .04em; color: rgba(255,255,255,.92); text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+  .ttype-outfit { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.5) 0%, transparent 45%), linear-gradient(145deg, #ffe49a 0%, #e8b94a 35%, #b9842a 70%, #ffe49a 100%); }
+  .ttype-car, .ttype-token { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35) 0%, transparent 45%), linear-gradient(145deg, #c79bff 0%, #8a4fe0 55%, #5c2faa 100%); }
+  .ttype-gear { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35) 0%, transparent 45%), linear-gradient(145deg, #7fc4ff 0%, #2f7fd1 55%, #1d4f8c 100%); }
+  .ttype-jam { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.15) 0%, transparent 45%), linear-gradient(145deg, #4a4a54 0%, #27262d 60%, #141318 100%); }
+  .ttype-loading { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35) 0%, transparent 45%), linear-gradient(145deg, #8be39f 0%, #2f8f4e 55%, #1c5c33 100%); }
+  .tcheck {
+    position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.85); background: rgba(0,0,0,.25); cursor: pointer; padding: 0;
+    display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .tcheck svg { width: 12px; height: 12px; opacity: 0; transition: opacity .12s ease; }
+  .titem.found .tcheck { background: var(--accent); border-color: var(--accent); }
+  .titem.found .tcheck svg { opacity: 1; }
+  .titem.found .ttile { filter: saturate(1.15); }
+  .titem:not(.found) .ttile { filter: grayscale(.55) brightness(.8); }
+  .ttext { padding: 8px 9px 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tname { font-weight: 700; font-size: .78rem; color: var(--fg); line-height: 1.2; }
+  .ttypelabel { color: var(--muted); font-size: .72rem; }
+  .todds { margin-top: 4px; display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: .68rem; }
+  .todds svg { width: 11px; height: 11px; flex: none; opacity: .75; }
+  @media (max-width: 520px) {
+    .tweek-top { flex-direction: column; }
+    .thero { width: 100%; height: 96px; }
+  }
+</style>
+<div class="lobbyfall" aria-hidden="true"></div>
+<div class="wrap treasurepage">
+  <header class="head">
+    <div>
+      <a href="index.html" class="chip backbtn" id="treasureBackBtn">&larr; Back</a>
+      <h1>Treasures</h1>
+      <p class="sub">Golden Week rewards, tracked by week. Tap an item to mark it found.</p>
+    </div>
+  </header>
+  <div id="weeks"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var LS_KEY = "sprite-log-treasures-v1";
+
+  var CHEST_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Zm0 4h16M9 6V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#052a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg>';
+
+  /* type -> tile class + short label */
+  var TYPES = {
+    outfit: { cls: "ttype-outfit", label: "Outfit" },
+    car: { cls: "ttype-car", label: "Car" },
+    gear: { cls: "ttype-gear", label: "Gear" },
+    jam: { cls: "ttype-jam", label: "Jam Track" },
+    loading: { cls: "ttype-loading", label: "Loading Screen" },
+    token: { cls: "ttype-token", label: "Item Shop Token" }
+  };
+
+  var WEEKS = [
+    {
+      num: 1, sub: "Back in chests during Golden Week", hero: "Solid Gold A$AP Rocky",
+      items: [
+        { id: "w1-outfit", name: "Solid Gold A$AP Rocky", type: "outfit", odds: "1 in 781,250", track: true },
+        { id: "w1-car", name: "Golden Llama Crew", type: "car", odds: "1 in 7,813", track: true },
+        { id: "w1-gear", name: "Solid Gold Rugahand", type: "gear", odds: "1 in 568", track: true },
+        { id: "w1-jam", name: "NO TRESPASSING", type: "jam", odds: "1 in 391", track: true },
+        { id: "w1-loading", name: "Plunder in Paradise", type: "loading", odds: "1 in 272", track: true },
+        { id: "w1-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2" }
+      ]
+    },
+    {
+      num: 2, sub: "Back in chests during Golden Week", hero: "Solid Gold Lil Uzi Vert",
+      items: [
+        { id: "w2-outfit", name: "Solid Gold Lil Uzi Vert", type: "outfit", odds: "1 in 781,250", track: true },
+        { id: "w2-car", name: "Golden Llama Crew", type: "car", odds: "1 in 7,813", track: true },
+        { id: "w2-gear", name: "Diamond and Gold", type: "gear", odds: "1 in 568", track: true },
+        { id: "w2-jam", name: "London", type: "jam", odds: "1 in 391", track: true },
+        { id: "w2-loading", name: "So Kawaii", type: "loading", odds: "1 in 272", track: true },
+        { id: "w2-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2" }
+      ]
+    },
+    {
+      num: 3, sub: "Back in chests during Golden Week", hero: "Solid Gold Miku",
+      items: [
+        { id: "w3-outfit", name: "Solid Gold Miku", type: "outfit", odds: "1 in 781,250", track: true },
+        { id: "w3-car", name: "Golden Llama Crew", type: "car", odds: "1 in 7,813", track: true },
+        { id: "w3-gear", name: "Miku's Takarabako", type: "gear", odds: "1 in 568", track: true },
+        { id: "w3-jam", name: "PPPP", type: "jam", odds: "1 in 391", track: true },
+        { id: "w3-loading", name: "May Fortune Find You", type: "loading", odds: "1 in 272", track: true },
+        { id: "w3-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2" }
+      ]
+    },
+    {
+      num: 4, sub: "Ends Sat, Dec 5, 1:00 PM", hero: "Solid Gold Kasane Teto",
+      items: [
+        { id: "w4-outfit", name: "Solid Gold Kasane Teto", type: "outfit", odds: "1 in 781,250", track: true },
+        { id: "w4-car", name: "Gold Lamborghini Urus SE", type: "car", odds: "1 in 7,813", track: true },
+        { id: "w4-gear", name: "Solid Gold High Tide and\u2026", type: "gear", odds: "1 in 568", track: true },
+        { id: "w4-jam", name: "Wellerman (Sea Shanty)", type: "jam", odds: "1 in 391", track: true },
+        { id: "w4-loading", name: "Oscar's Wraps", type: "loading", odds: "1 in 272", track: true },
+        { id: "w4-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2" }
+      ]
+    },
+    {
+      num: 5, sub: "Golden Week \u00b7 Ends Sat, Dec 5, 1:00 PM", hero: "Solid Gold Captain X",
+      items: [
+        { id: "w5-outfit", name: "Solid Gold Captain X", type: "outfit", odds: "1 in 781,250", track: true },
+        { id: "w5-car", name: "Golden Llama Crew - Sleek", type: "car", odds: "1 in 7,813", track: true },
+        { id: "w5-gear", name: "Solid Gold Roasted Meat", type: "gear", odds: "1 in 568", track: true },
+        { id: "w5-jam", name: "I Follow Rivers (The Magician Remix)", type: "jam", odds: "1 in 391", track: true },
+        { id: "w5-loading", name: "Jones and the Straw Hats", type: "loading", odds: "1 in 272", track: true },
+        { id: "w5-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2" }
+      ]
+    }
+  ];
+
+  var found = {};
+  try { found = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { found = {}; }
+  function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(found)); } catch (e) {} }
+
+  function h(tag, attrs, children) {
+    var el = document.createElement(tag);
+    for (var k in attrs || {}) {
+      if (k === "class") el.className = attrs[k];
+      else if (k.indexOf("on") === 0 && typeof attrs[k] === "function") el[k] = attrs[k];
+      else el.setAttribute(k, attrs[k]);
+    }
+    (Array.isArray(children) ? children : children == null ? [] : [children]).forEach(function (c) {
+      if (c == null) return;
+      el.append(c.nodeType ? c : document.createTextNode(c));
+    });
+    return el;
+  }
+  function frag(html) { var t = document.createElement("template"); t.innerHTML = html; return t.content.firstChild; }
+
+  function itemCard(it) {
+    var t = TYPES[it.type];
+    var isFound = !!found[it.id];
+    var card = h("div", { class: "titem" + (isFound ? " found" : "") + (it.track ? "" : " untracked") });
+    var tile = h("div", { class: "ttile " + t.cls });
+    if (it.track) {
+      var btn = h("button", {
+        class: "tcheck", type: "button", title: isFound ? "Mark not found" : "Mark found",
+        onclick: function () {
+          found[it.id] = !found[it.id];
+          save();
+          card.classList.toggle("found", !!found[it.id]);
+          updateCount(it.id);
+        }
+      }, frag(CHECK_SVG));
+      tile.append(btn);
+    }
+    card.append(tile);
+    var text = h("div", { class: "ttext" },
+      [h("span", { class: "tname" }, it.name), h("span", { class: "ttypelabel" }, it.note || t.label)]);
+    var odds = h("div", { class: "todds" }, [frag(CHEST_SVG), it.odds]);
+    text.append(odds);
+    card.append(text);
+    return card;
+  }
+
+  var weekCountEls = {};
+  function weekKeyOf(id) { return id.split("-")[0]; }
+  function updateCount(itemId) {
+    var wk = weekKeyOf(itemId);
+    var el = weekCountEls[wk];
+    if (!el) return;
+    el.textContent = "";
+    countFor(wk).forEach(function (c) { el.append(c.nodeType ? c : document.createTextNode(c)); });
+  }
+  function countFor(wk) {
+    var total = 0, got = 0;
+    WEEKS.forEach(function (w) {
+      if ("w" + w.num !== wk) return;
+      w.items.forEach(function (it) { if (it.track) { total++; if (found[it.id]) got++; } });
+    });
+    return [h("b", null, got + "/" + total), " found"];
+  }
+
+  var root = document.getElementById("weeks");
+  WEEKS.forEach(function (w) {
+    var section = h("section", { class: "tweek" });
+    var foundEl = h("div", { class: "tweek-found" }, countFor("w" + w.num));
+    weekCountEls["w" + w.num] = foundEl;
+    var top = h("div", { class: "tweek-top" }, [
+      h("div", { class: "thero" }, w.hero),
+      h("div", { class: "tweek-info" }, [
+        h("div", { class: "tweek-title-row" }, [
+          h("h2", { class: "tweek-title" }, "WEEK " + w.num),
+          foundEl
+        ]),
+        h("p", { class: "tweek-sub" }, w.sub)
+      ])
+    ]);
+    section.append(top);
+    var grid = h("div", { class: "titems" });
+    w.items.forEach(function (it) { grid.append(itemCard(it)); });
+    section.append(grid);
+    root.append(section);
+  });
+})();
+</script>
+
+</body></html>
