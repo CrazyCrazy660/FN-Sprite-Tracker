@@ -30,7 +30,7 @@
   .titem { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
   .titem.untracked { opacity: .9; }
   .ttile { position: relative; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
-  .ttile span { font-family: var(--font-display); font-weight: 400; font-size: .72rem; letter-spacing: .04em; color: rgba(255,255,255,.92); text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+  .ttile svg { width: 42%; height: 42%; opacity: .92; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
   .ttype-outfit { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.5) 0%, transparent 45%), linear-gradient(145deg, #ffe49a 0%, #e8b94a 35%, #b9842a 70%, #ffe49a 100%); }
   .ttype-car, .ttype-token { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35) 0%, transparent 45%), linear-gradient(145deg, #c79bff 0%, #8a4fe0 55%, #5c2faa 100%); }
   .ttype-gear { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35) 0%, transparent 45%), linear-gradient(145deg, #7fc4ff 0%, #2f7fd1 55%, #1d4f8c 100%); }
@@ -44,8 +44,6 @@
   .tcheck svg { width: 12px; height: 12px; opacity: 0; transition: opacity .12s ease; }
   .titem.found .tcheck { background: var(--accent); border-color: var(--accent); }
   .titem.found .tcheck svg { opacity: 1; }
-  .titem.found .ttile { filter: saturate(1.15); }
-  .titem:not(.found) .ttile { filter: grayscale(.55) brightness(.8); }
   .ttext { padding: 8px 9px 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .tname { font-weight: 700; font-size: .78rem; color: var(--fg); line-height: 1.2; }
   .ttypelabel { color: var(--muted); font-size: .72rem; }
@@ -74,6 +72,14 @@
 
   var CHEST_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Zm0 4h16M9 6V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#052a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg>';
+  var ICONS = {
+    outfit: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M6 21v-3a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v3"/></svg>',
+    car: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V11l2-5h12l2 5v5"/><path d="M4 16h16M7 16v2M17 16v2"/><circle cx="7.5" cy="16" r="1.4" fill="#fff"/><circle cx="16.5" cy="16" r="1.4" fill="#fff"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7Z"/></svg>',
+    jam: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>',
+    loading: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6" fill="#fff" stroke="none"/><path d="m4 16 5-4 4 3 3-3 4 5"/></svg>',
+    token: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9 9.3h3.5a1.7 1.7 0 0 1 0 3.4H9.8a1.7 1.7 0 0 0 0 3.4H15" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
 
   /* type -> tile class + short label */
   var TYPES = {
@@ -166,7 +172,7 @@
     var t = TYPES[it.type];
     var isFound = !!found[it.id];
     var card = h("div", { class: "titem" + (isFound ? " found" : "") + (it.track ? "" : " untracked") });
-    var tile = h("div", { class: "ttile " + t.cls });
+    var tile = h("div", { class: "ttile " + t.cls }, frag(ICONS[it.type]));
     if (it.track) {
       var btn = h("button", {
         class: "tcheck", type: "button", title: isFound ? "Mark not found" : "Mark found",
