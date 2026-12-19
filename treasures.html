@@ -31,6 +31,7 @@
   .titem.untracked { opacity: .9; }
   .ttile { position: relative; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
   .ttile svg { width: 42%; height: 42%; opacity: .92; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+  .ttokenimg { width: 68%; height: 68%; object-fit: contain; filter: drop-shadow(0 1px 3px rgba(0,0,0,.4)); }
   .ttype-outfit { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.5) 0%, transparent 45%), linear-gradient(145deg, #ffe49a 0%, #e8b94a 35%, #b9842a 70%, #ffe49a 100%); }
   .ttype-car, .ttype-token { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35) 0%, transparent 45%), linear-gradient(145deg, #c79bff 0%, #8a4fe0 55%, #5c2faa 100%); }
   .ttype-gear { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35) 0%, transparent 45%), linear-gradient(145deg, #7fc4ff 0%, #2f7fd1 55%, #1d4f8c 100%); }
@@ -172,7 +173,8 @@
     var t = TYPES[it.type];
     var isFound = !!found[it.id];
     var card = h("div", { class: "titem" + (isFound ? " found" : "") + (it.track ? "" : " untracked") });
-    var tile = h("div", { class: "ttile " + t.cls }, frag(ICONS[it.type]));
+    var tile = h("div", { class: "ttile " + t.cls },
+      it.type === "token" ? h("img", { src: "img/Locker/PirateShopToken.webp", alt: "", class: "ttokenimg" }) : frag(ICONS[it.type]));
     if (it.track) {
       var btn = h("button", {
         class: "tcheck", type: "button", title: isFound ? "Mark not found" : "Mark found",
