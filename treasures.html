@@ -30,8 +30,12 @@
   .titem { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
   .titem.untracked { opacity: .9; }
   .ttile { position: relative; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+  .ttile:has(.ttileimg) { padding: 0; }
+  .thero:has(.theroimg) { padding: 0; }
   .ttile svg { width: 42%; height: 42%; opacity: .92; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
-  .ttokenimg { width: 68%; height: 68%; object-fit: contain; filter: drop-shadow(0 1px 3px rgba(0,0,0,.4)); }
+  .ttileimg { width: 100%; height: 100%; object-fit: cover; }
+  .ttype-token .ttileimg { width: 68%; height: 68%; object-fit: contain; filter: drop-shadow(0 1px 3px rgba(0,0,0,.4)); }
+  .theroimg { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
   .ttype-outfit { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.5) 0%, transparent 45%), linear-gradient(145deg, #ffe49a 0%, #e8b94a 35%, #b9842a 70%, #ffe49a 100%); }
   .ttype-car, .ttype-token { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35) 0%, transparent 45%), linear-gradient(145deg, #c79bff 0%, #8a4fe0 55%, #5c2faa 100%); }
   .ttype-gear { background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35) 0%, transparent 45%), linear-gradient(145deg, #7fc4ff 0%, #2f7fd1 55%, #1d4f8c 100%); }
@@ -92,60 +96,61 @@
     token: { cls: "ttype-token", label: "Item Shop Token" }
   };
 
+  var TIMG = "img/Locker/Treasures/";
   var WEEKS = [
     {
-      num: 1, sub: "Back in chests during Golden Week", hero: "Solid Gold A$AP Rocky",
+      num: 1, sub: "Back in chests during Golden Week", hero: "Solid Gold A$AP Rocky", heroImg: TIMG + "solid-gold-rocky.webp",
       items: [
-        { id: "w1-outfit", name: "Solid Gold A$AP Rocky", type: "outfit", odds: "1 in 781,250", track: true },
-        { id: "w1-car", name: "Golden Llama Crew", type: "car", odds: "1 in 7,813", track: true },
-        { id: "w1-gear", name: "Solid Gold Rugahand", type: "gear", odds: "1 in 568", track: true },
-        { id: "w1-jam", name: "NO TRESPASSING", type: "jam", odds: "1 in 391", track: true },
-        { id: "w1-loading", name: "Plunder in Paradise", type: "loading", odds: "1 in 272", track: true },
-        { id: "w1-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2" }
+        { id: "w1-outfit", name: "Solid Gold A$AP Rocky", type: "outfit", odds: "1 in 781,250", track: true, img: TIMG + "solid-gold-rocky.webp" },
+        { id: "w1-car", name: "Golden Llama Crew", type: "car", odds: "1 in 7,813", track: true, img: TIMG + "golden-wagon.webp" },
+        { id: "w1-gear", name: "Solid Gold Rugahand", type: "gear", odds: "1 in 568", track: true, img: TIMG + "solid-gold-rugahand.webp" },
+        { id: "w1-jam", name: "NO TRESPASSING", type: "jam", odds: "1 in 391", track: true, img: TIMG + "no-trespassing.webp" },
+        { id: "w1-loading", name: "Plunder in Paradise", type: "loading", odds: "1 in 272", track: true, img: TIMG + "plunder-in-paradise.webp" },
+        { id: "w1-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
       ]
     },
     {
-      num: 2, sub: "Back in chests during Golden Week", hero: "Solid Gold Lil Uzi Vert",
+      num: 2, sub: "Back in chests during Golden Week", hero: "Solid Gold Lil Uzi Vert", heroImg: TIMG + "solid-gold-lil-uzi.webp",
       items: [
-        { id: "w2-outfit", name: "Solid Gold Lil Uzi Vert", type: "outfit", odds: "1 in 781,250", track: true },
-        { id: "w2-car", name: "Golden Llama Crew", type: "car", odds: "1 in 7,813", track: true },
-        { id: "w2-gear", name: "Diamond and Gold", type: "gear", odds: "1 in 568", track: true },
-        { id: "w2-jam", name: "London", type: "jam", odds: "1 in 391", track: true },
-        { id: "w2-loading", name: "So Kawaii", type: "loading", odds: "1 in 272", track: true },
-        { id: "w2-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2" }
+        { id: "w2-outfit", name: "Solid Gold Lil Uzi Vert", type: "outfit", odds: "1 in 781,250", track: true, img: TIMG + "solid-gold-lil-uzi.webp" },
+        { id: "w2-car", name: "Golden Llama Crew", type: "car", odds: "1 in 7,813", track: true, img: TIMG + "golden-wagon.webp" },
+        { id: "w2-gear", name: "Diamond and Gold", type: "gear", odds: "1 in 568", track: true, img: TIMG + "diamond-gold.webp" },
+        { id: "w2-jam", name: "London", type: "jam", odds: "1 in 391", track: true, img: TIMG + "london.webp" },
+        { id: "w2-loading", name: "So Kawaii", type: "loading", odds: "1 in 272", track: true, img: TIMG + "kawaii.webp" },
+        { id: "w2-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
       ]
     },
     {
-      num: 3, sub: "Back in chests during Golden Week", hero: "Solid Gold Miku",
+      num: 3, sub: "Back in chests during Golden Week", hero: "Solid Gold Miku", heroImg: TIMG + "solid-gold-miku.webp",
       items: [
-        { id: "w3-outfit", name: "Solid Gold Miku", type: "outfit", odds: "1 in 781,250", track: true },
-        { id: "w3-car", name: "Golden Llama Crew", type: "car", odds: "1 in 7,813", track: true },
-        { id: "w3-gear", name: "Miku's Takarabako", type: "gear", odds: "1 in 568", track: true },
-        { id: "w3-jam", name: "PPPP", type: "jam", odds: "1 in 391", track: true },
-        { id: "w3-loading", name: "May Fortune Find You", type: "loading", odds: "1 in 272", track: true },
-        { id: "w3-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2" }
+        { id: "w3-outfit", name: "Solid Gold Miku", type: "outfit", odds: "1 in 781,250", track: true, img: TIMG + "solid-gold-miku.webp" },
+        { id: "w3-car", name: "Golden Llama Crew", type: "car", odds: "1 in 7,813", track: true, img: TIMG + "golden-wagon.webp" },
+        { id: "w3-gear", name: "Miku's Takarabako", type: "gear", odds: "1 in 568", track: true, img: TIMG + "miku-chest.webp" },
+        { id: "w3-jam", name: "PPPP", type: "jam", odds: "1 in 391", track: true, img: TIMG + "pppp.webp" },
+        { id: "w3-loading", name: "May Fortune Find You", type: "loading", odds: "1 in 272", track: true, img: TIMG + "find-you.webp" },
+        { id: "w3-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
       ]
     },
     {
-      num: 4, sub: "Ends Sat, Dec 5, 1:00 PM", hero: "Solid Gold Kasane Teto",
+      num: 4, sub: "Ends Sat, Dec 5, 1:00 PM", hero: "Solid Gold Kasane Teto", heroImg: TIMG + "solid-gold-teto.webp",
       items: [
-        { id: "w4-outfit", name: "Solid Gold Kasane Teto", type: "outfit", odds: "1 in 781,250", track: true },
-        { id: "w4-car", name: "Gold Lamborghini Urus SE", type: "car", odds: "1 in 7,813", track: true },
-        { id: "w4-gear", name: "Solid Gold High Tide and\u2026", type: "gear", odds: "1 in 568", track: true },
-        { id: "w4-jam", name: "Wellerman (Sea Shanty)", type: "jam", odds: "1 in 391", track: true },
-        { id: "w4-loading", name: "Oscar's Wraps", type: "loading", odds: "1 in 272", track: true },
-        { id: "w4-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2" }
+        { id: "w4-outfit", name: "Solid Gold Kasane Teto", type: "outfit", odds: "1 in 781,250", track: true, img: TIMG + "solid-gold-teto.webp" },
+        { id: "w4-car", name: "Gold Lamborghini Urus SE", type: "car", odds: "1 in 7,813", track: true, img: TIMG + "golden-urus.webp" },
+        { id: "w4-gear", name: "Solid Gold High Tide and\u2026", type: "gear", odds: "1 in 568", track: true, img: TIMG + "gold-high-tide-webp.avif" },
+        { id: "w4-jam", name: "Wellerman (Sea Shanty)", type: "jam", odds: "1 in 391", track: true, img: TIMG + "wellerman.webp" },
+        { id: "w4-loading", name: "Oscar's Wraps", type: "loading", odds: "1 in 272", track: true, img: TIMG + "oscar.webp" },
+        { id: "w4-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
       ]
     },
     {
-      num: 5, sub: "Golden Week \u00b7 Ends Sat, Dec 5, 1:00 PM", hero: "Solid Gold Captain X",
+      num: 5, sub: "Golden Week \u00b7 Ends Sat, Dec 5, 1:00 PM", hero: "Solid Gold Captain X", heroImg: TIMG + "solid-gold-captain.webp",
       items: [
-        { id: "w5-outfit", name: "Solid Gold Captain X", type: "outfit", odds: "1 in 781,250", track: true },
-        { id: "w5-car", name: "Golden Llama Crew - Sleek", type: "car", odds: "1 in 7,813", track: true },
+        { id: "w5-outfit", name: "Solid Gold Captain X", type: "outfit", odds: "1 in 781,250", track: true, img: TIMG + "solid-gold-captain.webp" },
+        { id: "w5-car", name: "Golden Llama Crew - Sleek", type: "car", odds: "1 in 7,813", track: true, img: TIMG + "golden-corvette.webp" },
         { id: "w5-gear", name: "Solid Gold Roasted Meat", type: "gear", odds: "1 in 568", track: true },
         { id: "w5-jam", name: "I Follow Rivers (The Magician Remix)", type: "jam", odds: "1 in 391", track: true },
         { id: "w5-loading", name: "Jones and the Straw Hats", type: "loading", odds: "1 in 272", track: true },
-        { id: "w5-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2" }
+        { id: "w5-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
       ]
     }
   ];
@@ -174,7 +179,7 @@
     var isFound = !!found[it.id];
     var card = h("div", { class: "titem" + (isFound ? " found" : "") + (it.track ? "" : " untracked") });
     var tile = h("div", { class: "ttile " + t.cls },
-      it.type === "token" ? h("img", { src: "img/Locker/PirateShopToken.webp", alt: "", class: "ttokenimg" }) : frag(ICONS[it.type]));
+      it.img ? h("img", { src: it.img, alt: "", class: "ttileimg" }) : frag(ICONS[it.type]));
     if (it.track) {
       var btn = h("button", {
         class: "tcheck", type: "button", title: isFound ? "Mark not found" : "Mark found",
@@ -220,7 +225,7 @@
     var foundEl = h("div", { class: "tweek-found" }, countFor("w" + w.num));
     weekCountEls["w" + w.num] = foundEl;
     var top = h("div", { class: "tweek-top" }, [
-      h("div", { class: "thero" }, w.hero),
+      h("div", { class: "thero" }, w.heroImg ? h("img", { src: w.heroImg, alt: w.hero, class: "theroimg" }) : w.hero),
       h("div", { class: "tweek-info" }, [
         h("div", { class: "tweek-title-row" }, [
           h("h2", { class: "tweek-title" }, "WEEK " + w.num),
