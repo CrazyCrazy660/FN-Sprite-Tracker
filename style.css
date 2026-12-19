@@ -365,7 +365,7 @@ a.chip:hover { border-color: var(--muted); }
 .bulkbar button, .bulkbar a { flex: 0 1 auto; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; color: var(--fg); font-weight: 700; font-size: 1.02rem; padding: 11px 19px; }
 .bulkbar button:hover, .bulkbar a:hover { border-color: var(--muted); }
 .bulkbar button.armed { border-color: #e5484d; color: #e5484d; }
-#lobbyHacksBtn { margin-left: auto; }
+#lobbyHacksBtn, #treasuresBtn { margin-left: auto; }
 @media (max-width: 580px) {
   .bulkbar { gap: 0; }
   .bulkbar button, .bulkbar a { flex: 0 1 auto; padding: 6px 6px; font-size: .68rem; white-space: nowrap; }
