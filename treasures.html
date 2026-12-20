@@ -29,6 +29,9 @@
   .titems { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-top: 14px; }
   .titem { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
   .titem.untracked { opacity: .9; }
+  .titem.clickable { cursor: pointer; }
+  .titem.clickable:hover .ttile { filter: brightness(1.08); }
+  .titem.clickable:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .ttile { position: relative; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; }
   .ttile:has(.ttileimg) { padding: 0; }
   .thero:has(.theroimg) { padding: 0; }
@@ -177,19 +180,29 @@
   function itemCard(it) {
     var t = TYPES[it.type];
     var isFound = !!found[it.id];
-    var card = h("div", { class: "titem" + (isFound ? " found" : "") + (it.track ? "" : " untracked") });
+    var card = h("div", {
+      class: "titem" + (isFound ? " found" : "") + (it.track ? "" : " untracked")
+    });
     var tile = h("div", { class: "ttile " + t.cls },
       it.img ? h("img", { src: it.img, alt: "", class: "ttileimg" }) : frag(ICONS[it.type]));
     if (it.track) {
-      var btn = h("button", {
-        class: "tcheck", type: "button", title: isFound ? "Mark not found" : "Mark found",
-        onclick: function () {
-          found[it.id] = !found[it.id];
-          save();
-          card.classList.toggle("found", !!found[it.id]);
-          updateCount(it.id);
-        }
-      }, frag(CHECK_SVG));
+      card.classList.add("clickable");
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.title = isFound ? "Mark not found" : "Mark found";
+      function toggle() {
+        found[it.id] = !found[it.id];
+        save();
+        var nowFound = !!found[it.id];
+        card.classList.toggle("found", nowFound);
+        card.title = nowFound ? "Mark not found" : "Mark found";
+        updateCount(it.id);
+      }
+      card.onclick = toggle;
+      card.onkeydown = function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+      };
+      var btn = h("div", { class: "tcheck" }, frag(CHECK_SVG));
       tile.append(btn);
     }
     card.append(tile);
