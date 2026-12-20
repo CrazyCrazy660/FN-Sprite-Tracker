@@ -109,7 +109,7 @@
         { id: "w1-gear", name: "Solid Gold Rugahand", type: "gear", odds: "1 in 568", track: true, img: TIMG + "solid-gold-rugahand.webp" },
         { id: "w1-jam", name: "NO TRESPASSING", type: "jam", odds: "1 in 391", track: true, img: TIMG + "no-trespassing.webp" },
         { id: "w1-loading", name: "Plunder in Paradise", type: "loading", odds: "1 in 272", track: true, img: TIMG + "plunder-in-paradise.webp" },
-        { id: "w1-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
+        { id: "token-shared", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, shared: true, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
       ]
     },
     {
@@ -120,7 +120,7 @@
         { id: "w2-gear", name: "Diamond and Gold", type: "gear", odds: "1 in 568", track: true, img: TIMG + "diamond-gold.webp" },
         { id: "w2-jam", name: "London", type: "jam", odds: "1 in 391", track: true, img: TIMG + "london.webp" },
         { id: "w2-loading", name: "So Kawaii", type: "loading", odds: "1 in 272", track: true, img: TIMG + "kawaii.webp" },
-        { id: "w2-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
+        { id: "token-shared", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, shared: true, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
       ]
     },
     {
@@ -131,7 +131,7 @@
         { id: "w3-gear", name: "Miku's Takarabako", type: "gear", odds: "1 in 568", track: true, img: TIMG + "miku-chest.webp" },
         { id: "w3-jam", name: "PPPP", type: "jam", odds: "1 in 391", track: true, img: TIMG + "pppp.webp" },
         { id: "w3-loading", name: "May Fortune Find You", type: "loading", odds: "1 in 272", track: true, img: TIMG + "find-you.webp" },
-        { id: "w3-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
+        { id: "token-shared", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, shared: true, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
       ]
     },
     {
@@ -142,7 +142,7 @@
         { id: "w4-gear", name: "Solid Gold High Tide and\u2026", type: "gear", odds: "1 in 568", track: true, img: TIMG + "gold-high-tide-webp.avif" },
         { id: "w4-jam", name: "Wellerman (Sea Shanty)", type: "jam", odds: "1 in 391", track: true, img: TIMG + "wellerman.webp" },
         { id: "w4-loading", name: "Oscar's Wraps", type: "loading", odds: "1 in 272", track: true, img: TIMG + "oscar.webp" },
-        { id: "w4-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
+        { id: "token-shared", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, shared: true, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
       ]
     },
     {
@@ -153,7 +153,7 @@
         { id: "w5-gear", name: "Solid Gold Roasted Meat", type: "gear", odds: "1 in 568", track: true },
         { id: "w5-jam", name: "I Follow Rivers (The Magician Remix)", type: "jam", odds: "1 in 391", track: true },
         { id: "w5-loading", name: "Jones and the Straw Hats", type: "loading", odds: "1 in 272", track: true },
-        { id: "w5-token", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
+        { id: "token-shared", name: "Pirate Shop Access", type: "token", odds: "1 in 137,500", track: false, shared: true, note: "Item Shop Token x2", img: TIMG + "pirate-token.webp" }
       ]
     }
   ];
@@ -177,15 +177,23 @@
   }
   function frag(html) { var t = document.createElement("template"); t.innerHTML = html; return t.content.firstChild; }
 
+  var cardsById = {};
+  function setCardFound(card, nowFound) {
+    card.classList.toggle("found", nowFound);
+    card.title = nowFound ? "Mark not found" : "Mark found";
+  }
+
   function itemCard(it) {
     var t = TYPES[it.type];
     var isFound = !!found[it.id];
+    var clickable = it.track || it.shared;
     var card = h("div", {
       class: "titem" + (isFound ? " found" : "") + (it.track ? "" : " untracked")
     });
     var tile = h("div", { class: "ttile " + t.cls },
       it.img ? h("img", { src: it.img, alt: "", class: "ttileimg" }) : frag(ICONS[it.type]));
-    if (it.track) {
+    if (clickable) {
+      (cardsById[it.id] = cardsById[it.id] || []).push(card);
       card.classList.add("clickable");
       card.setAttribute("role", "button");
       card.setAttribute("tabindex", "0");
@@ -194,8 +202,7 @@
         found[it.id] = !found[it.id];
         save();
         var nowFound = !!found[it.id];
-        card.classList.toggle("found", nowFound);
-        card.title = nowFound ? "Mark not found" : "Mark found";
+        (cardsById[it.id] || []).forEach(function (c) { setCardFound(c, nowFound); });
         updateCount(it.id);
       }
       card.onclick = toggle;
