@@ -8,14 +8,84 @@
 <style>
   /* Deep purple-to-blue backdrop, just for this page. */
   body { background: linear-gradient(180deg, #0a0b1a 0%, #2a2560 100%); min-height: 100vh; }
+  .royalerow {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; margin-top: 10px; cursor: pointer;
+  }
+  .royalerow .rname { font-weight: 700; font-size: .95rem; color: var(--fg); }
+  .royalecheck {
+    width: 24px; height: 24px; border-radius: 50%; flex: none;
+    border: 2px solid rgba(255,255,255,.3); background: rgba(0,0,0,.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .royalecheck svg { width: 14px; height: 14px; opacity: 0; transition: opacity .12s ease; }
+  .royalerow.done { opacity: .75; }
+  .royalerow.done .royalecheck { background: var(--accent); border-color: var(--accent); }
+  .royalerow.done .royalecheck svg { opacity: 1; }
+  .royalerow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 <div class="wrap">
   <header class="head">
     <div>
       <a href="index.html" class="chip backbtn" id="royaleBackBtn">&larr; Back</a>
       <h1>Infinite Royale</h1>
-      <p class="sub">Tell me what should go on this page.</p>
+      <p class="sub">Tap a row to mark it done.</p>
     </div>
   </header>
+  <div id="royaleRows"></div>
 </div>
+
+<script>
+(function () {
+  "use strict";
+  var LS_KEY = "sprite-log-infinite-royale-v1";
+  var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#052a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg>';
+  var ROWS = [
+    { id: "win-infinite", name: "Win as an Infinite" },
+    { id: "eliminate-infinites", name: "Eliminate Infinites" }
+  ];
+
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { done = {}; }
+  function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(done)); } catch (e) {} }
+
+  function h(tag, attrs, children) {
+    var el = document.createElement(tag);
+    for (var k in attrs || {}) {
+      if (k === "class") el.className = attrs[k];
+      else if (k.indexOf("on") === 0 && typeof attrs[k] === "function") el[k] = attrs[k];
+      else el.setAttribute(k, attrs[k]);
+    }
+    (Array.isArray(children) ? children : children == null ? [] : [children]).forEach(function (c) {
+      if (c == null) return;
+      el.append(c.nodeType ? c : document.createTextNode(c));
+    });
+    return el;
+  }
+  function frag(html) { var t = document.createElement("template"); t.innerHTML = html; return t.content.firstChild; }
+
+  var root = document.getElementById("royaleRows");
+  ROWS.forEach(function (r) {
+    var isDone = !!done[r.id];
+    var row = h("div", {
+      class: "royalerow" + (isDone ? " done" : ""), role: "button", tabindex: "0",
+      title: isDone ? "Mark not done" : "Mark done"
+    });
+    row.onclick = function () {
+      done[r.id] = !done[r.id];
+      save();
+      var nowDone = !!done[r.id];
+      row.classList.toggle("done", nowDone);
+      row.title = nowDone ? "Mark not done" : "Mark done";
+    };
+    row.onkeydown = function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); row.click(); }
+    };
+    row.append(h("span", { class: "rname" }, r.name), h("span", { class: "royalecheck" }, frag(CHECK_SVG)));
+    root.append(row);
+  });
+})();
+</script>
+
 </body></html>
