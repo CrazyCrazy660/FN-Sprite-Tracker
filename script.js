@@ -989,8 +989,8 @@
     if (state.set === "infinity") {
       var bulkbar4 = document.getElementById("bulkbar");
       if (bulkbar4) {
-        bulkbar4.append(h("button", {
-          id: "infiniteRoyaleBtn", class: "chip", type: "button"
+        bulkbar4.append(h("a", {
+          id: "infiniteRoyaleBtn", class: "chip", href: "infinite-royale.html"
         }, "Infinite Royale"));
       }
     }
