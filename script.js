@@ -983,6 +983,17 @@
         }, "Treasures"));
       }
     }
+    /* Infinite only, for now a placeholder until its behavior is decided. */
+    var oldRoyale = document.getElementById("infiniteRoyaleBtn");
+    if (oldRoyale) oldRoyale.remove();
+    if (state.set === "infinity") {
+      var bulkbar4 = document.getElementById("bulkbar");
+      if (bulkbar4) {
+        bulkbar4.append(h("button", {
+          id: "infiniteRoyaleBtn", class: "chip", type: "button"
+        }, "Infinite Royale"));
+      }
+    }
   }
 
   function seasonKeys() {
