@@ -24,7 +24,12 @@
   }
   .rbadge svg { width: 20px; height: 20px; }
   .rtitle { font-family: "Anton", var(--font-display), sans-serif; line-height: 1; transform: skewX(-6deg); display: inline-block; }
-  .rtitle .line1 { display: block; font-size: .8rem; letter-spacing: .05em; color: rgba(255,255,255,.9); margin-bottom: 1px; }
+  .rtitle .line1 {
+    display: inline-block; font-size: .8rem; letter-spacing: .05em; color: #fff; margin-bottom: 3px;
+    padding: 2px 8px; border-radius: 4px;
+  }
+  .bg-blue .rtitle .line1 { background: #2f6fe0; }
+  .bg-red .rtitle .line1 { background: #d62238; }
   .rtitle .line2 { display: block; font-size: 1.65rem; letter-spacing: .01em; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
   .rsub { display: block; margin-top: 4px; font-size: .68rem; letter-spacing: .08em; color: rgba(255,255,255,.65); font-family: "Anton", sans-serif; transform: skewX(-6deg); }
 
