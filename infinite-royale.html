@@ -10,10 +10,16 @@
   body { background: linear-gradient(180deg, #0a0b1a 0%, #2a2560 100%); min-height: 100vh; }
   .royalerow {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    border: 1px solid var(--line); border-radius: 14px;
     padding: 14px 16px; margin-top: 10px; cursor: pointer;
   }
-  .royalerow .rname { font-weight: 700; font-size: .95rem; color: var(--fg); }
+  .royalerow.bg-blue { background: linear-gradient(145deg, #2f6fe0 0%, #1a3f99 100%); }
+  .royalerow.bg-red { background: linear-gradient(145deg, #e0402f 0%, #991a1a 100%); }
+  .royalerow .rname {
+    font-weight: 700; font-size: .95rem; color: #fff; line-height: 1.25;
+    text-shadow: 0 1px 2px rgba(0,0,0,.35);
+    display: flex; flex-direction: column;
+  }
   .royalecheck {
     width: 24px; height: 24px; border-radius: 50%; flex: none;
     border: 2px solid rgba(255,255,255,.3); background: rgba(0,0,0,.2);
@@ -42,8 +48,8 @@
   var LS_KEY = "sprite-log-infinite-royale-v1";
   var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#052a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg>';
   var ROWS = [
-    { id: "win-infinite", name: "Win as an Infinite" },
-    { id: "eliminate-infinites", name: "Eliminate Infinites" }
+    { id: "win-infinite", line1: "Win as an", line2: "Infinite", bg: "bg-blue" },
+    { id: "eliminate-infinites", line1: "Eliminate", line2: "Infinites", bg: "bg-red" }
   ];
 
   var done = {};
@@ -69,7 +75,7 @@
   ROWS.forEach(function (r) {
     var isDone = !!done[r.id];
     var row = h("div", {
-      class: "royalerow" + (isDone ? " done" : ""), role: "button", tabindex: "0",
+      class: "royalerow " + r.bg + (isDone ? " done" : ""), role: "button", tabindex: "0",
       title: isDone ? "Mark not done" : "Mark done"
     });
     row.onclick = function () {
@@ -82,7 +88,10 @@
     row.onkeydown = function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); row.click(); }
     };
-    row.append(h("span", { class: "rname" }, r.name), h("span", { class: "royalecheck" }, frag(CHECK_SVG)));
+    row.append(
+      h("span", { class: "rname" }, [h("span", null, r.line1), h("span", null, r.line2)]),
+      h("span", { class: "royalecheck" }, frag(CHECK_SVG))
+    );
     root.append(row);
   });
 })();
