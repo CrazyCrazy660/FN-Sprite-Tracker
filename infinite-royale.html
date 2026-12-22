@@ -16,13 +16,11 @@
   .royalerow.bg-blue { box-shadow: inset 0 0 60px 0 rgba(47,111,224,.35); }
   .royalerow.bg-red { box-shadow: inset 0 0 60px 0 rgba(214,34,56,.35); }
 
-  .rhead { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
-  .rbadge {
-    flex: none; width: 36px; height: 36px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.5);
-  }
-  .rbadge svg { width: 20px; height: 20px; }
+  .rhead { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .rbadge { flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+  .rbadge svg { width: 40px; height: 40px; }
+  .bg-blue .rbadge svg { filter: drop-shadow(0 0 6px rgba(79,163,255,.8)); }
+  .bg-red .rbadge svg { filter: drop-shadow(0 0 6px rgba(255,60,90,.8)); }
   .rtitle { font-family: "Anton", var(--font-display), sans-serif; line-height: 1; transform: skewX(-6deg); display: inline-block; }
   .rtitle .line1 {
     display: inline-block; font-size: .8rem; letter-spacing: .05em; color: #fff; margin-bottom: 3px;
@@ -49,14 +47,19 @@
   }
   .rcheck svg { width: 10px; height: 10px; }
   .rstep.done .rcheck { display: flex; }
-  .rline { position: absolute; top: 26px; left: -33px; width: 66px; height: 3px; background: rgba(255,255,255,.25); z-index: -1; }
+  .rarrow { margin-top: 4px; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid rgba(255,255,255,.35); }
+  .rstep.done .rarrow { border-top-color: rgba(255,255,255,.85); }
+  .rline { position: absolute; top: 68px; left: -33px; width: 66px; height: 4px; background: rgba(255,255,255,.25); z-index: -1; }
   .rstep:first-child .rline { display: none; }
-  .rstep.done .rline, .rstep.done + .rstep .rline { background: rgba(255,255,255,.7); }
+  .rstep.done .rline, .rstep.done + .rstep .rline { background: rgba(255,255,255,.75); }
   .rnum {
-    margin-top: 8px; font-family: "Anton", sans-serif; font-size: .78rem; color: rgba(255,255,255,.55);
-    background: rgba(0,0,0,.22); border-radius: 6px; padding: 2px 9px; transform: skewX(-6deg);
+    margin-top: 4px; font-family: "Anton", sans-serif; font-size: .78rem; color: rgba(255,255,255,.55);
+    background: rgba(0,0,0,.25); border-radius: 6px; padding: 3px 10px; transform: skewX(-6deg);
   }
-  .rstep.done .rnum { color: #fff; background: rgba(0,0,0,.35); }
+  .bg-blue .rstep.done .rnum { color: #fff; background: #2f6fe0; }
+  .bg-red .rstep.done .rnum { color: #fff; background: #d62238; }
+  .bg-blue .rstep.done .rline { background: #2f6fe0; }
+  .bg-red .rstep.done .rline { background: #d62238; }
 
   .rcount {
     margin-top: 14px; display: flex; align-items: center; gap: 8px;
@@ -89,8 +92,8 @@
   "use strict";
   var LS_KEY = "sprite-log-infinite-royale-v1";
 
-  var INF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8.5c-2.2 0-4 1.6-4 3.5s1.8 3.5 4 3.5c2.6 0 3.6-1.7 5.5-3.5 1.9 1.8 2.9 3.5 5.5 3.5 2.2 0 4-1.6 4-3.5s-1.8-3.5-4-3.5c-2.6 0-3.6 1.7-5.5 3.5-1.9-1.8-2.9-3.5-5.5-3.5Z"/></svg>';
-  var SKULL_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2.8C7.9 2.8 5 5.9 5 9.5c0 2.1.9 3.8 2 5.1v2c0 .66.54 1.2 1.2 1.2H9v1.4c0 .66.54 1.2 1.2 1.2h.3c.66 0 1.2-.54 1.2-1.2v-1.4h.6v1.4c0 .66.54 1.2 1.2 1.2h.3c.66 0 1.2-.54 1.2-1.2v-1.4h.8c.66 0 1.2-.54 1.2-1.2v-2c1.1-1.3 2-3 2-5.1 0-3.6-2.9-6.7-7-6.7Z" fill="#fff"/><ellipse cx="9.3" cy="9.6" rx="1.5" ry="1.9" fill="rgba(0,0,0,.55)"/><ellipse cx="14.7" cy="9.6" rx="1.5" ry="1.9" fill="rgba(0,0,0,.55)"/><path d="M12 10.6l-1.1 2.1h2.2L12 10.6Z" fill="rgba(0,0,0,.55)"/></svg>';
+  var INF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#5fb4ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8.5c-2.2 0-4 1.6-4 3.5s1.8 3.5 4 3.5c2.6 0 3.6-1.7 5.5-3.5 1.9 1.8 2.9 3.5 5.5 3.5 2.2 0 4-1.6 4-3.5s-1.8-3.5-4-3.5c-2.6 0-3.6 1.7-5.5 3.5-1.9-1.8-2.9-3.5-5.5-3.5Z"/></svg>';
+  var SKULL_SVG = '<svg viewBox="0 0 24 24"><path d="M12 1.3 21.8 8l-2.2 11.7L12 23.7 4.4 19.7 2.2 8Z" fill="#e8346a"/><path d="M7.3 9.6 10 8.3l.6 1.7-1 2 1-.3.6 2-1.4.5-.4 1.8-.8-1.6-.8 1.6-.4-1.8-1.4-.5.6-2 1-.3-1-2Z" fill="#1a0a12"/><path d="M16.7 9.6 14 8.3l-.6 1.7 1 2-1-.3-.6 2 1.4.5.4 1.8.8-1.6.8 1.6.4-1.8 1.4-.5-.6-2-1-.3 1-2Z" fill="#1a0a12"/><path d="M12 12.6l-1 2h2l-1-2Z" fill="#1a0a12"/></svg>';
   var GIFT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3.5 13h17M12 9v11"/><path d="M12 9c-1.2-3-3-4-4.3-3.4C6 6.3 6.4 9 12 9Zm0 0c1.2-3 3-4 4.3-3.4C18 6.3 17.6 9 12 9Z"/></svg>';
   var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#052a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg>';
 
@@ -151,7 +154,7 @@
           renderTrack();
           renderCount();
         };
-        step.append(tile, h("div", { class: "rnum" }, String(m)));
+        step.append(tile, h("div", { class: "rarrow" }), h("div", { class: "rnum" }, String(m)));
         track.append(step);
       });
     }
