@@ -564,12 +564,22 @@
     var set = SETS[state.set] || SETS.treasure;
     return set.sprites.concat(set === SETS.treasure || set === SETS.all ? custom : []);
   }
-  /* Show Unvaulted? (Infinite only): Water, Ghost and Peely are pinned to the
-     top there, with their variants. */
-  var PINNED_INFINITE_IDS = ["ru-water", "ru-ghost", "ru-zeropoint", "ru-aura", "ru-air", "ru-peely"];
+  /* Show Unvaulted? (Infinite only): these sprites are pinned to the top
+     there, with their variants. The lineup rotates on a schedule. */
+  var UNVAULT_PHASES = [
+    { from: new Date(2024, 0, 1), ids: ["ru-water", "ru-ghost", "ru-zeropoint", "ru-aura", "ru-air", "ru-peely"] },
+    { from: new Date(2027, 0, 9), ids: ["ov-klombo", "ov-jackrabbit", "ov-xray", "ov-pond", "ov-8bit", "ov-onigiri"] },
+    { from: new Date(2027, 1, 4), ids: ["th-dreams", "th-squibbly", "th-chester", "th-barry", "th-halfpeeld"] },
+    { from: new Date(2027, 1, 18), ids: ["th-dreams", "th-squibbly", "th-chester", "th-barry", "th-halfpeeld", "th-zee"] }
+  ];
+  function currentPinnedInfiniteIds() {
+    var now = new Date(), ids = UNVAULT_PHASES[0].ids;
+    UNVAULT_PHASES.forEach(function (p) { if (now >= p.from) ids = p.ids; });
+    return ids;
+  }
   function pinnedInfiniteSprites() {
-    return PINNED_INFINITE_IDS.map(function (id) {
-      return RUNNERS.find(function (x) { return x.id === id; });
+    return currentPinnedInfiniteIds().map(function (id) {
+      return ALL_SPRITES.find(function (x) { return x.id === id; });
     }).filter(Boolean);
   }
   function rowsOf(s) {
