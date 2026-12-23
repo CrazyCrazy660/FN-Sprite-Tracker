@@ -573,7 +573,7 @@
     { from: new Date(2027, 1, 18), ids: ["th-dreams", "th-squibbly", "th-chester", "th-barry", "th-halfpeeld", "th-zee"] }
   ];
   function currentPinnedInfiniteIds() {
-    var now = new Date(), ids = UNVAULT_PHASES[0].ids;
+    var now = devNow(), ids = UNVAULT_PHASES[0].ids;
     UNVAULT_PHASES.forEach(function (p) { if (now >= p.from) ids = p.ids; });
     return ids;
   }
@@ -653,11 +653,13 @@
   var DEV_SALT = "5e3168da6bd1f8fb4536994a801ff893";
   var DEV_HASH = "17c1c8a24380303dfe56c54d7e5f055e943b5516066d6d719d810857707017ad";
   var devUnlocked = false; /* the panel hides again on every reload */
-  var devFlags = { showIds: false }; /* Dev Panel switches; they reset on reload */
+  var devFlags = { showIds: false, timeOverride: null }; /* Dev Panel switches; they reset on reload */
+  function devNow() { return devFlags.timeOverride ? new Date(devFlags.timeOverride) : new Date(); }
   var DEV_TOGGLES = [
     { label: "Show Sprite id", get: function () { return devFlags.showIds; },
       set: function (on) { devFlags.showIds = on; render(); } }
   ];
+  function refreshDateDependent() { buildAll(); buildLegend(); render(); }
   function renderDev() {
     var old = document.getElementById("devView");
     if (old) old.remove();
@@ -669,8 +671,28 @@
         onclick: function () { t.set(!on); renderDev(); } }, t.label)));
     });
 
+    var now = devNow();
+    var pad = function (n) { return String(n).length < 2 ? "0" + n : String(n); };
+    var dateVal = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    var dateInput = h("input", { type: "date", value: dateVal, class: "devdate", "aria-label": "Site date override" });
+    dateInput.addEventListener("change", function () {
+      if (!dateInput.value) return;
+      var parts = dateInput.value.split("-").map(Number);
+      devFlags.timeOverride = new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+      refreshDateDependent(); renderDev();
+    });
+    var resetBtn = h("button", { type: "button", class: "devpill" }, "Reset to real date");
+    resetBtn.addEventListener("click", function () {
+      devFlags.timeOverride = null;
+      refreshDateDependent(); renderDev();
+    });
+    var timeRow = h("div", { class: "devtime" },
+      h("label", { style: "margin-right:8px;font-weight:700;" }, "Site date"),
+      dateInput, resetBtn,
+      devFlags.timeOverride ? h("span", { class: "sub", style: "margin-left:8px;" }, "Overridden — used in place of today's date everywhere on the site.") : null);
+
     var panel = h("section", { id: "devView", class: "devview", "aria-label": "Dev Panel" },
-      h("h2", null, "Dev Panel"), list);
+      h("h2", null, "Dev Panel"), list, timeRow);
     var grid = document.getElementById("grid");
     grid.parentNode.insertBefore(panel, grid);
   }
