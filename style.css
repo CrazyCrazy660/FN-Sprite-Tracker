@@ -368,7 +368,7 @@ a.chip:hover { border-color: var(--muted); }
 #lobbyHacksBtn, #treasuresBtn { margin-left: auto; }
 @media (max-width: 580px) {
   .bulkbar { gap: 0; flex-wrap: nowrap; }
-  .bulkbar button, .bulkbar a { flex: 1 1 0; padding: 9px 4px; font-size: .72rem; white-space: nowrap; text-align: center; justify-content: center; }
+  .bulkbar button, .bulkbar a { flex: 1 1 0; padding: 8px 3px; font-size: .62rem; line-height: 1.15; white-space: normal; word-break: break-word; text-align: center; justify-content: center; }
   /* All of the bar's buttons (3, 4 or 5 depending on season) sit flush together, like one segmented control, on a single row. */
   .bulkbar > :first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
   .bulkbar > :last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; }
