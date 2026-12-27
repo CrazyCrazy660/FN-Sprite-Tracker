@@ -77,6 +77,19 @@
     cursor: pointer;
   }
   .rcount button:active { background: rgba(255,255,255,.28); }
+
+  /* Bigger reward tiles once there's room for them (desktop/tablet). */
+  @media (min-width: 640px) {
+    .rstep { width: 92px; }
+    .rtile { width: 76px; height: 76px; border-radius: 14px; }
+    .rtile svg { width: 36px; height: 36px; }
+    .rtile img { width: 64px; height: 64px; }
+    .rcheck { width: 24px; height: 24px; top: -8px; right: 8px; }
+    .rcheck svg { width: 13px; height: 13px; }
+    .rarrow { border-left-width: 7px; border-right-width: 7px; border-top-width: 8px; margin-top: 6px; }
+    .rline { top: 96px; left: -46px; width: 92px; height: 5px; }
+    .rnum { margin-top: 6px; font-size: .92rem; padding: 4px 14px; }
+  }
 </style>
 <div class="wrap">
   <header class="head">
