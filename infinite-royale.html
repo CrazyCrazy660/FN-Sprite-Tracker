@@ -114,7 +114,11 @@
 
   var RIMG = "img/InfiniteRoyale/";
   var ROWS = [
-    { id: "win-infinite", line1: "WIN AS AN", line2: "INFINITE", bg: "bg-blue", icon: INF_SVG, label: "WON AS AN INFINITE", milestones: [1,2,3,4,5,6,7,8,9,10] },
+    {
+      id: "win-infinite", line1: "WIN AS AN", line2: "INFINITE", bg: "bg-blue", icon: INF_SVG, label: "WON AS AN INFINITE", milestones: [1,2,3,4,5,6,7,8,9,10],
+      rewardImg: { 1: RIMG + "anchor-gizmo.webp", 4: RIMG + "anchor-gizmo.webp", 7: RIMG + "anchor-gizmo.webp" },
+      rewardName: { 1: "Infinite Anchor Gizmo", 4: "Infinite Anchor Gizmo", 7: "Infinite Anchor Gizmo" }
+    },
     {
       id: "eliminate-infinites", line1: "ELIMINATE", line2: "INFINITES", bg: "bg-red", icon: SKULL_SVG, label: "INFINITES ELIMINATED", milestones: [10,20,30,40,50,60,70,80,90,100],
       rewardImg: {
