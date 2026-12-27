@@ -39,6 +39,8 @@
     display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
   .rtile svg { width: 26px; height: 26px; opacity: .85; }
+  .rtile img { width: 42px; height: 42px; object-fit: contain; border-radius: 6px; opacity: .85; }
+  .rstep.done .rtile img { opacity: 1; }
   .rstep.done .rtile { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.6); }
   .rcheck {
     position: absolute; top: -6px; right: 6px; width: 18px; height: 18px; border-radius: 50%;
@@ -97,9 +99,30 @@
   var GIFT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3.5 13h17M12 9v11"/><path d="M12 9c-1.2-3-3-4-4.3-3.4C6 6.3 6.4 9 12 9Zm0 0c1.2-3 3-4 4.3-3.4C18 6.3 17.6 9 12 9Z"/></svg>';
   var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#052a24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg>';
 
+  var RIMG = "img/InfiniteRoyale/";
   var ROWS = [
     { id: "win-infinite", line1: "WIN AS AN", line2: "INFINITE", bg: "bg-blue", icon: INF_SVG, label: "WON AS AN INFINITE", milestones: [1,2,3,4,5,6,7,8,9,10] },
-    { id: "eliminate-infinites", line1: "ELIMINATE", line2: "INFINITES", bg: "bg-red", icon: SKULL_SVG, label: "INFINITES ELIMINATED", milestones: [10,20,30,40,50,60,70,80,90,100] }
+    {
+      id: "eliminate-infinites", line1: "ELIMINATE", line2: "INFINITES", bg: "bg-red", icon: SKULL_SVG, label: "INFINITES ELIMINATED", milestones: [10,20,30,40,50,60,70,80,90,100],
+      rewardImg: {
+        10: RIMG + "anchor-gizmo.webp",
+        20: RIMG + "loading-screen.webp",
+        30: RIMG + "anchor-gizmo.webp",
+        40: RIMG + "rebloomed-night-rose.webp",
+        50: RIMG + "anchor-gizmo.webp",
+        60: RIMG + "broken-demons-chains.webp",
+        70: RIMG + "anchor-gizmo.webp",
+        80: RIMG + "infinite-bloom-rose.webp",
+        90: RIMG + "anchor-gizmo.webp",
+        100: RIMG + "radiant-thorns-pickaxe.webp"
+      },
+      rewardName: {
+        10: "Infinite Anchor Gizmo", 20: "Infinite Loading Screen", 30: "Infinite Anchor Gizmo",
+        40: "Rebloomed Night Rose Skin", 50: "Infinite Anchor Gizmo", 60: "Broken Demon's Chains Back Bling",
+        70: "Infinite Anchor Gizmo", 80: "Infinite Bloom Rose Skin Style", 90: "Infinite Anchor Gizmo",
+        100: "Radiant Thorns Pickaxe"
+      }
+    }
   ];
 
   var progress = {};
@@ -145,7 +168,12 @@
         var isDone = count >= m;
         var step = h("div", { class: "rstep" + (isDone ? " done" : "") });
         step.append(h("div", { class: "rline" }));
-        var tile = h("div", { class: "rtile" }, [frag(GIFT_SVG), h("div", { class: "rcheck" }, frag(CHECK_SVG))]);
+        var rewardSrc = r.rewardImg && r.rewardImg[m];
+        var rewardName = (r.rewardName && r.rewardName[m]) || "";
+        var tileArt = rewardSrc ? h("img", { src: rewardSrc, alt: rewardName, title: rewardName }) : frag(GIFT_SVG);
+        var tileAttrs = { class: "rtile" };
+        if (rewardName) tileAttrs.title = rewardName;
+        var tile = h("div", tileAttrs, [tileArt, h("div", { class: "rcheck" }, frag(CHECK_SVG))]);
         tile.onclick = function () {
           count = (count === m) ? m - 1 : m;
           if (count < 0) count = 0;
